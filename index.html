@@ -1644,16 +1644,38 @@
       }
 
       let raf = 0;
+      let footerVisible = false;
       const footerEl = document.getElementById('footer');
       function loop(now) {
-        if (!document.hidden && !footerEl?.classList.contains('is-offscreen') && !motionQuery.matches) {
-          paintFooterOrb(now);
+        if (document.hidden || !footerVisible || motionQuery.matches) {
+          raf = 0;
+          return;
         }
+        paintFooterOrb(now);
         raf = requestAnimationFrame(loop);
       }
+      function ensureFooterLoop() {
+        if (motionQuery.matches || document.hidden || !footerVisible) return;
+        if (!raf) raf = requestAnimationFrame(loop);
+      }
       paintFooterOrb(0);
-      if (!motionQuery.matches) raf = requestAnimationFrame(loop);
-      addEventListener('pagehide', () => cancelAnimationFrame(raf));
+      if (footerEl && 'IntersectionObserver' in window) {
+        const footerObs = new IntersectionObserver(entries => {
+          footerVisible = entries[0]?.isIntersecting ?? false;
+          if (footerVisible) ensureFooterLoop();
+        }, { rootMargin: '120px' });
+        footerObs.observe(footerEl);
+      } else {
+        footerVisible = true;
+        ensureFooterLoop();
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && footerVisible) ensureFooterLoop();
+      });
+      addEventListener('pagehide', () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      });
     })();
 
     /* 9. Preserved Interactive 3D Acer Nitro 5 Hero inside Onda Circular Aperture */
@@ -1728,7 +1750,7 @@
 
       try {
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.18;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1883,12 +1905,17 @@
         });
 
         let raf = 0;
+        let heroVisible = true;
         const clock = new THREE.Clock();
         const heroEl = document.getElementById('hero');
         function renderLoop() {
+          if (document.hidden || (!heroVisible && !needsRender)) {
+            raf = 0;
+            return;
+          }
           const reduced = motionQuery.matches;
           const elapsed = reduced ? 0 : clock.getElapsedTime();
-          if (!reduced && !heroEl?.classList.contains('is-offscreen')) {
+          if (!reduced && heroVisible) {
             smoothX += (ptrX - smoothX) * 0.06;
             smoothY += (ptrY - smoothY) * 0.06;
             needsRender = true;
@@ -1901,9 +1928,30 @@
             renderer.render(scene, camera);
             needsRender = false;
           }
+          if (reduced && !moved) {
+            raf = 0;
+            return;
+          }
           raf = requestAnimationFrame(renderLoop);
         }
-        raf = requestAnimationFrame(renderLoop);
+        function ensureRenderLoop() {
+          if (document.hidden || (!heroVisible && !needsRender)) return;
+          if (!raf) raf = requestAnimationFrame(renderLoop);
+        }
+        if (heroEl && 'IntersectionObserver' in window) {
+          const heroObs = new IntersectionObserver(entries => {
+            heroVisible = entries[0]?.isIntersecting ?? true;
+            if (heroVisible) {
+              needsRender = true;
+              ensureRenderLoop();
+            }
+          }, { rootMargin: '120px' });
+          heroObs.observe(heroEl);
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && heroVisible) ensureRenderLoop();
+        });
+        ensureRenderLoop();
 
         addEventListener('pagehide', () => {
           cancelAnimationFrame(raf);
@@ -2116,7 +2164,9 @@
         el: document.querySelector(tab.getAttribute('href'))
       })).filter(item => item.el);
 
-      function syncActiveFromScroll() {
+      let scrollSpyRaf = 0;
+      function runScrollSpy() {
+        scrollSpyRaf = 0;
         if (performance.now() < clickLockUntil || !sectionMap.length) return;
         const mid = window.innerHeight * 0.36;
         let chosen = 0;
@@ -2128,6 +2178,9 @@
           setActiveTab(chosen);
           ensureLoop();
         }
+      }
+      function syncActiveFromScroll() {
+        if (!scrollSpyRaf) scrollSpyRaf = requestAnimationFrame(runScrollSpy);
       }
 
       const ro = new ResizeObserver(() => {
@@ -2152,6 +2205,7 @@
       motionQuery.addEventListener?.('change', ensureLoop);
       addEventListener('pagehide', () => {
         if (rafId) cancelAnimationFrame(rafId);
+        if (scrollSpyRaf) cancelAnimationFrame(scrollSpyRaf);
         ro.disconnect();
         removeEventListener('scroll', syncActiveFromScroll);
       });
@@ -3586,7 +3640,7 @@
         minMoveDistance: 24,
         movementRippleStrength: 0.75,
         clickRippleStrength: 1,
-        maxDpr: 2,
+        maxDpr: 1.5,
       };
 
       const finePointerQuery = matchMedia('(pointer: fine)');
@@ -3605,8 +3659,32 @@
       let dpr = 1;
       let rafId = 0;
       let lastTs = 0;
+      let lastRingCount = -1;
       let entranceFactor = document.getElementById('ea-splash')?.hidden ? 1 : 0.28;
       let entranceDone = entranceFactor >= 1;
+
+      const gridCache = document.createElement('canvas');
+      const gridCacheCtx = gridCache.getContext('2d', { alpha: true });
+
+      function rebuildGridCache() {
+        const step = getStep();
+        const cw = Math.max(1, vw);
+        const ch = Math.max(1, vh + step);
+        gridCache.width = Math.max(1, Math.round(cw * dpr));
+        gridCache.height = Math.max(1, Math.round(ch * dpr));
+        if (!gridCacheCtx) return;
+        gridCacheCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        gridCacheCtx.clearRect(0, 0, cw, ch);
+        gridCacheCtx.fillStyle = `rgba(${primaryRgb[0]}, ${primaryRgb[1]}, ${primaryRgb[2]}, ${sonarConfig.baseOpacity})`;
+        gridCacheCtx.beginPath();
+        for (let y = step * 0.5; y < ch; y += step) {
+          for (let x = step * 0.5; x < cw + step; x += step) {
+            gridCacheCtx.moveTo(x + sonarConfig.dotRadius, y);
+            gridCacheCtx.arc(x, y, sonarConfig.dotRadius, 0, Math.PI * 2);
+          }
+        }
+        gridCacheCtx.fill();
+      }
 
       addEventListener('ea:entrance-done', () => {
         entranceDone = true;
@@ -3652,13 +3730,18 @@
       }
 
       function syncSize() {
-        vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-        vh = window.innerHeight || document.documentElement.clientHeight || 800;
-        dpr = Math.min(window.devicePixelRatio || 1, sonarConfig.maxDpr);
+        const nw = window.innerWidth || document.documentElement.clientWidth || 1280;
+        const nh = window.innerHeight || document.documentElement.clientHeight || 800;
+        const ndpr = Math.min(window.devicePixelRatio || 1, sonarConfig.maxDpr);
+        if (nw === vw && nh === vh && ndpr === dpr) return;
+        vw = nw;
+        vh = nh;
+        dpr = ndpr;
         canvas.width = Math.max(1, Math.round(vw * dpr));
         canvas.height = Math.max(1, Math.round(vh * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (motionQuery.matches) renderFrame(0);
+        rebuildGridCache();
+        if (motionQuery.matches) renderStaticGrid();
       }
 
       function renderStaticGrid() {
@@ -3666,17 +3749,12 @@
         const scrollY = window.scrollY || 0;
         const offsetY = -((scrollY % step + step) % step);
         ctx.clearRect(0, 0, vw, vh);
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${primaryRgb[0]}, ${primaryRgb[1]}, ${primaryRgb[2]}, ${sonarConfig.baseOpacity})`;
-        for (let y = offsetY + step * 0.5; y < vh + step; y += step) {
-          for (let x = step * 0.5; x < vw + step; x += step) {
-            ctx.moveTo(x + sonarConfig.dotRadius, y);
-            ctx.arc(x, y, sonarConfig.dotRadius, 0, Math.PI * 2);
-          }
+        ctx.drawImage(gridCache, 0, offsetY, vw, vh + step);
+        if (lastRingCount !== 0) {
+          lastRingCount = 0;
+          canvas.dataset.rings = '0';
+          canvas.dataset.litDots = '0';
         }
-        ctx.fill();
-        canvas.dataset.rings = '0';
-        canvas.dataset.litDots = '0';
       }
 
       function renderFrame(nowMs) {
@@ -3734,6 +3812,12 @@
         const cRadius = sonarConfig.cursorRadius;
         const cAlphaEff = ptrAlpha * entranceFactor;
 
+        // Pass 1: Blit pre-rendered base dot grid in a single GPU call
+        ctx.save();
+        ctx.globalAlpha = 0.68 + 0.32 * entranceFactor;
+        ctx.drawImage(gridCache, 0, offsetY, vw, vh + step);
+        ctx.restore();
+
         // Soft cursor proximity halo
         if (cAlphaEff > 0.02) {
           const glow = ctx.createRadialGradient(smoothPtrX, smoothPtrY, 4, smoothPtrX, smoothPtrY, cRadius);
@@ -3746,48 +3830,65 @@
           ctx.fill();
         }
 
-        // Pass 1 (Batched resting dots) + Pass 2 queue (illuminated dots)
-        const litDots = [];
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${primaryRgb[0]}, ${primaryRgb[1]}, ${primaryRgb[2]}, ${(sonarConfig.baseOpacity * (0.68 + 0.32 * entranceFactor)).toFixed(3)})`;
+        // Pass 2: Evaluate ONLY grid cells within active cursor or wave bounding boxes
+        const cols = Math.ceil((vw + step) / step);
+        const rows = Math.ceil((vh + step) / step);
+        const activeSignals = new Map();
 
-        for (let y = offsetY + step * 0.5; y < vh + step; y += step) {
-          for (let x = step * 0.5; x < vw + step; x += step) {
-            let sig = 0;
-
-            if (cAlphaEff > 0.01) {
+        if (cAlphaEff > 0.01 && smoothPtrX > -500) {
+          const c0 = Math.max(0, Math.floor((smoothPtrX - cRadius - step * 0.5) / step));
+          const c1 = Math.min(cols - 1, Math.ceil((smoothPtrX + cRadius - step * 0.5) / step));
+          const r0 = Math.max(0, Math.floor((smoothPtrY - cRadius - offsetY - step * 0.5) / step));
+          const r1 = Math.min(rows - 1, Math.ceil((smoothPtrY + cRadius - offsetY - step * 0.5) / step));
+          for (let r = r0; r <= r1; r++) {
+            const y = offsetY + step * (r + 0.5);
+            for (let c = c0; c <= c1; c++) {
+              const x = step * (c + 0.5);
               const cd = Math.hypot(x - smoothPtrX, y - smoothPtrY);
               if (cd < cRadius) {
                 const p = 1 - cd / cRadius;
-                sig = Math.max(sig, p * p * sonarConfig.cursorStrength * cAlphaEff * 1.45);
+                const sig = p * p * sonarConfig.cursorStrength * cAlphaEff * 1.45;
+                if (sig > 0.03) activeSignals.set(r * cols + c, Math.min(1, sig));
               }
-            }
-
-            for (let ri = 0; ri < rings.length; ri++) {
-              const r = rings[ri];
-              const ry = r.worldY - scrollY;
-              const d = Math.hypot(x - r.x, y - ry);
-              const delta = Math.abs(d - r.radius);
-              if (delta < halfBand) {
-                const life = clamp(1 - r.radius / r.maxRadius, 0, 1);
-                const wave = Math.cos((delta / halfBand) * (Math.PI * 0.5));
-                sig = Math.max(sig, wave * life * r.strength * entranceFactor);
-              }
-            }
-
-            if (sig > 0.03) {
-              litDots.push([x, y, Math.min(1, sig)]);
-            } else {
-              ctx.moveTo(x + sonarConfig.dotRadius, y);
-              ctx.arc(x, y, sonarConfig.dotRadius, 0, Math.PI * 2);
             }
           }
         }
-        ctx.fill();
 
-        // Pass 2: Dynamic illuminated dots (size + opacity + selective emerald highlight)
-        for (let i = 0; i < litDots.length; i++) {
-          const [dx, dy, s] = litDots[i];
+        for (let ri = 0; ri < rings.length; ri++) {
+          const ring = rings[ri];
+          const ry = ring.worldY - scrollY;
+          const outer = ring.radius + halfBand;
+          const inner = Math.max(0, ring.radius - halfBand);
+          if (ry + outer < 0 || ry - outer > vh || ring.x + outer < 0 || ring.x - outer > vw) continue;
+          const life = clamp(1 - ring.radius / ring.maxRadius, 0, 1);
+          const c0 = Math.max(0, Math.floor((ring.x - outer - step * 0.5) / step));
+          const c1 = Math.min(cols - 1, Math.ceil((ring.x + outer - step * 0.5) / step));
+          const r0 = Math.max(0, Math.floor((ry - outer - offsetY - step * 0.5) / step));
+          const r1 = Math.min(rows - 1, Math.ceil((ry + outer - offsetY - step * 0.5) / step));
+          for (let r = r0; r <= r1; r++) {
+            const y = offsetY + step * (r + 0.5);
+            const dy = y - ry;
+            for (let c = c0; c <= c1; c++) {
+              const x = step * (c + 0.5);
+              const d = Math.hypot(x - ring.x, dy);
+              if (d < inner || d > outer) continue;
+              const delta = Math.abs(d - ring.radius);
+              const wave = Math.cos((delta / halfBand) * (Math.PI * 0.5));
+              const sig = wave * life * ring.strength * entranceFactor;
+              if (sig > 0.03) {
+                const key = r * cols + c;
+                const prev = activeSignals.get(key) || 0;
+                if (sig > prev) activeSignals.set(key, Math.min(1, sig));
+              }
+            }
+          }
+        }
+
+        activeSignals.forEach((s, key) => {
+          const r = Math.floor(key / cols);
+          const c = key - r * cols;
+          const dx = step * (c + 0.5);
+          const dy = offsetY + step * (r + 0.5);
           const rad = sonarConfig.dotRadius + s * sonarConfig.amplitude;
           const op = clamp(sonarConfig.baseOpacity + s * 0.68, 0, 0.92);
           const emMix = clamp((s - 0.38) / 0.52, 0, 1);
@@ -3798,7 +3899,7 @@
           ctx.beginPath();
           ctx.arc(dx, dy, rad, 0, Math.PI * 2);
           ctx.fill();
-        }
+        });
 
         // Subtle expanding signal wave echoes
         for (let i = 0; i < rings.length; i++) {
@@ -3816,8 +3917,11 @@
           ctx.stroke();
         }
 
-        canvas.dataset.rings = String(rings.length);
-        canvas.dataset.litDots = String(litDots.length);
+        if (lastRingCount !== rings.length) {
+          lastRingCount = rings.length;
+          canvas.dataset.rings = String(rings.length);
+          canvas.dataset.litDots = String(activeSignals.size);
+        }
         rafId = requestAnimationFrame(renderFrame);
       }
 
@@ -3897,12 +4001,8 @@
         ensureLoop();
       });
 
-      const ro = new ResizeObserver(syncSize);
-      ro.observe(document.documentElement);
-
       addEventListener('pagehide', () => {
         if (rafId) cancelAnimationFrame(rafId);
-        ro.disconnect();
         removeEventListener('pointermove', onPointerMove);
         document.documentElement.removeEventListener('pointerleave', onPointerLeave);
         removeEventListener('pointerdown', onPointerDown);
@@ -3916,6 +4016,98 @@
         spawnRing(vw * 0.48, vh * 0.42, 0.72, 'ambient');
       }
       ensureLoop();
+    })();
+
+    /* 15. Lightweight Smooth Wheel & Anchor Scroll Controller */
+    (() => {
+      const finePointer = matchMedia('(pointer: fine)');
+      let curY = window.scrollY || 0;
+      let targetY = curY;
+      let rafId = 0;
+      let lastTs = 0;
+
+      const maxScrollY = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      function stepScroll(now) {
+        const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
+        lastTs = now;
+        const limit = maxScrollY();
+        targetY = clamp(targetY, 0, limit);
+        const k = 1 - Math.exp(-12 * dt);
+        curY += (targetY - curY) * k;
+
+        if (Math.abs(targetY - curY) < 0.6) {
+          curY = targetY;
+          window.scrollTo(0, Math.round(curY));
+          rafId = 0;
+          lastTs = 0;
+          return;
+        }
+        window.scrollTo(0, curY);
+        rafId = requestAnimationFrame(stepScroll);
+      }
+
+      function scrollToTarget(y) {
+        if (motionQuery.matches) {
+          curY = targetY = clamp(y, 0, maxScrollY());
+          window.scrollTo(0, curY);
+          return;
+        }
+        if (!rafId) curY = window.scrollY || 0;
+        targetY = clamp(y, 0, maxScrollY());
+        if (!rafId) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(stepScroll);
+        }
+      }
+
+      addEventListener('wheel', e => {
+        if (motionQuery.matches || !finePointer.matches || e.ctrlKey || e.metaKey) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const t = e.target;
+        if (t && typeof t.closest === 'function') {
+          if (t.closest('dialog[open]')) return;
+          let node = t;
+          while (node && node !== document.body && node !== document.documentElement) {
+            const st = getComputedStyle(node);
+            if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 2) {
+              return;
+            }
+            node = node.parentElement;
+          }
+        }
+        e.preventDefault();
+        const delta = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaMode === 2 ? e.deltaY * window.innerHeight * 0.85 : e.deltaY;
+        if (!rafId) {
+          curY = window.scrollY || 0;
+          targetY = curY;
+        }
+        scrollToTarget(targetY + delta);
+      }, { passive: false });
+
+      document.addEventListener('click', e => {
+        const link = e.target.closest?.('a[href^="#"]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + (window.scrollY || 0);
+        history.pushState?.(null, '', hash);
+        scrollToTarget(top);
+      });
+
+      addEventListener('scroll', () => {
+        if (!rafId) {
+          curY = targetY = window.scrollY || 0;
+        }
+      }, { passive: true });
+
+      addEventListener('pagehide', () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      });
     })();
   </script>
 </body>
