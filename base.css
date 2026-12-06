@@ -1,38 +1,45 @@
-/* Locally hosted WOFF2 typography system: Archivo + IBM Plex Sans + JetBrains Mono */
+/* Locally hosted WOFF2 typography system: Space Grotesk + Manrope + JetBrains Mono */
 @font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("./assets/fonts/archivo-600.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("./assets/fonts/archivo-700.woff2") format("woff2");
-}
-@font-face {
-  font-family: "IBM Plex Sans";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/ibm-plex-sans-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "IBM Plex Sans";
+  font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("./assets/fonts/ibm-plex-sans-500.woff2") format("woff2");
+  src: url("./assets/fonts/space-grotesk-500.woff2") format("woff2");
 }
 @font-face {
-  font-family: "IBM Plex Sans";
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/space-grotesk-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/manrope-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/manrope-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("./assets/fonts/ibm-plex-sans-600.woff2") format("woff2");
+  src: url("./assets/fonts/manrope-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/manrope-700.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrains Mono";
@@ -49,7 +56,6 @@
   src: url("./assets/fonts/jetbrains-mono-500.woff2") format("woff2");
 }
 
-@layer base {
 *,
 *::before,
 *::after {
@@ -60,7 +66,6 @@ html {
   text-size-adjust: 100%;
   scroll-behavior: smooth;
   scrollbar-color: var(--border) var(--background);
-  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -151,7 +156,7 @@ main {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  padding: 8px 16px;
+  padding: 10px 16px;
   border-radius: var(--radius);
   border: 1px solid var(--accent-1);
   background: var(--surface-1);
@@ -162,4 +167,7 @@ main {
   text-decoration: none;
   transform: translateY(-180%);
 }
+
+.skip:focus-visible {
+  transform: none;
 }
