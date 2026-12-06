@@ -28,7 +28,6 @@
   <header id="navigation" class="nav">
     <a class="m-shiny-btn nav__brand" href="#hero" aria-label="Syed Muzammil Ansar, back to the top"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Muzammil<span class="m-dot" aria-hidden="true"></span></span></a>
     <nav class="nav__links" id="spotlight-nav" aria-label="Main">
-      <canvas class="nav__spot-canvas" id="spotlight-nav-canvas" aria-hidden="true"></canvas>
       <span class="nav__spot-hover" id="spotlight-nav-hover" aria-hidden="true"></span>
       <span class="nav__spot-pill" id="spotlight-nav-pill" aria-hidden="true"></span>
       <ul>
@@ -1921,22 +1920,13 @@
       }
     })();
 
-    /* 10. Scoped Spotlight Tabs Controller (#spotlight-nav only, no auto-demo loop) */
+    /* 10. Scoped Navigation Tabs Controller (#spotlight-nav only, sliding pill without overhead falling light) */
     (() => {
       const nav = document.getElementById('spotlight-nav');
-      const canvas = document.getElementById('spotlight-nav-canvas');
-      if (!nav || !canvas) return;
+      if (!nav) return;
       const tabs = [...nav.querySelectorAll('a[href^="#"]')];
       if (!tabs.length) return;
 
-      const ctx = canvas.getContext('2d');
-      const bleedX = 36;
-      const bleedTop = 42;
-      const floorDrop = 50;
-
-      let barW = 0;
-      let barH = 0;
-      let dpr = 1;
       let activeIdx = 0;
       let hoverIdx = -1;
       let rects = [];
@@ -1957,46 +1947,11 @@
       let hoverRightV = 0;
       let hoverAlpha = 0;
 
-      // Beam lag, lean, narrowing & arrival bloom
-      let beamX = 0;
-      let beamV = 0;
-      let bloom = 0.65;
-      let needsPhysics = true;
       let rafId = 0;
       let lastTs = 0;
 
-      // 9 breathing light ray descriptors
-      const rays = Array.from({ length: 9 }, (_, i) => ({
-        offset: (i - 4) / 4,
-        freq: 0.9 + (i % 4) * 0.37,
-        phase: i * 0.85,
-        width: i === 4 ? 0.16 : 0.08 + ((i * 7) % 3) * 0.03,
-        isEmerald: i % 4 === 1
-      }));
-
-      // 46 ambient dust particles in deterministic seeded positions
-      const particles = Array.from({ length: 46 }, (_, i) => {
-        const s1 = Math.sin(i * 12.9898 + 1.23) * 43758.5453;
-        const s2 = Math.sin(i * 78.233 + 4.56) * 24634.6345;
-        const s3 = Math.sin(i * 39.425 + 7.89) * 19531.1921;
-        const r1 = s1 - Math.floor(s1);
-        const r2 = s2 - Math.floor(s2);
-        const r3 = s3 - Math.floor(s3);
-        return {
-          u: r1,
-          v: r2,
-          r: 0.75 + r3 * 1.35,
-          vx: (r2 - 0.5) * 10,
-          vy: -(6 + r3 * 10),
-          phase: r1 * Math.PI * 2,
-          emerald: i % 5 === 0
-        };
-      });
-
       function measureTabs() {
         const nr = nav.getBoundingClientRect();
-        barW = Math.max(1, nav.clientWidth);
-        barH = Math.max(1, nav.clientHeight);
         rects = tabs.map(a => {
           const r = a.getBoundingClientRect();
           return {
@@ -2013,24 +1968,13 @@
             trailX = targetLeft;
             hoverLeft = targetLeft;
             hoverRight = targetRight;
-            beamX = (targetLeft + targetRight) * 0.5;
           }
         }
-        if (ctx) {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const cw = barW + bleedX * 2;
-          const ch = barH + bleedTop + floorDrop;
-          canvas.width = Math.round(cw * dpr);
-          canvas.height = Math.round(ch * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        needsPhysics = true;
         applyCssVars();
       }
 
-      function setActiveTab(idx, triggerBloom = true) {
+      function setActiveTab(idx) {
         if (idx < 0 || idx >= tabs.length) return;
-        const changed = idx !== activeIdx;
         activeIdx = idx;
         tabs.forEach((a, i) => {
           const on = i === activeIdx;
@@ -2042,8 +1986,6 @@
           targetLeft = rects[activeIdx].left;
           targetRight = rects[activeIdx].right;
         }
-        if (changed && triggerBloom) bloom = 1;
-        needsPhysics = true;
       }
 
       function applyCssVars() {
@@ -2064,171 +2006,6 @@
         return [nextPos, nextVel];
       }
 
-      function drawCanvas(timeSec) {
-        if (!ctx || barW <= 1) return;
-        const cw = barW + bleedX * 2;
-        const ch = barH + bleedTop + floorDrop;
-        ctx.clearRect(0, 0, cw, ch);
-        if (getComputedStyle(nav).display === 'none') return;
-
-        const pillLeft = Math.min(trailX, leadX);
-        const pillRight = Math.max(trailX, leadX);
-        const pillW = Math.max(24, pillRight - pillLeft);
-        const pillCX = bleedX + (pillLeft + pillRight) * 0.5;
-        const cx = bleedX + beamX;
-
-        const speed = Math.abs(leadV) + Math.abs(trailV);
-        const lagDelta = pillCX - cx;
-        const lean = clamp(lagDelta * 0.42 + (leadV + trailV) * 0.014, -26, 26);
-        const narrowFactor = 1 / (1 + speed * 0.0018);
-
-        const emitterY = 0;
-        const strikeY = bleedTop + 5;
-        const pillBotY = bleedTop + barH - 4;
-        const coneEndY = strikeY + 3;
-        const floorY = bleedTop + barH + 22;
-
-        const sourceX = cx - lean * 0.65;
-        const hitX = cx * 0.58 + pillCX * 0.42;
-        const sourceHalfW = Math.max(3, pillW * 0.08 * narrowFactor);
-        const strikeHalfW = Math.max(18, (pillW * 0.39 + bloom * 9) * narrowFactor);
-
-        // 1. Soft floor light spill + top-bezel halo
-        const floorGrad = ctx.createRadialGradient(
-          hitX,
-          pillBotY + 12,
-          4,
-          hitX,
-          pillBotY + 12,
-          strikeHalfW * 1.55
-        );
-        floorGrad.addColorStop(0, `rgba(34, 211, 238, ${(0.24 + bloom * 0.16).toFixed(3)})`);
-        floorGrad.addColorStop(0.5, `rgba(52, 211, 153, ${(0.09 + bloom * 0.06).toFixed(3)})`);
-        floorGrad.addColorStop(1, 'rgba(8, 9, 11, 0)');
-        ctx.fillStyle = floorGrad;
-        ctx.beginPath();
-        ctx.ellipse(hitX, pillBotY + 12, strikeHalfW * 1.55, 22, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        const topHalo = ctx.createRadialGradient(
-          hitX,
-          strikeY,
-          2,
-          hitX,
-          strikeY,
-          strikeHalfW * 1.25
-        );
-        topHalo.addColorStop(0, `rgba(34, 211, 238, ${(0.22 + bloom * 0.14).toFixed(3)})`);
-        topHalo.addColorStop(0.55, 'rgba(22, 78, 99, 0.1)');
-        topHalo.addColorStop(1, 'rgba(8, 9, 11, 0)');
-        ctx.fillStyle = topHalo;
-        ctx.beginPath();
-        ctx.ellipse(hitX, strikeY, strikeHalfW * 1.25, 16, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 2. Overhead volumetric spotlight cone descending cleanly onto pill crown
-        const coneGrad = ctx.createLinearGradient(sourceX, emitterY, hitX, coneEndY);
-        coneGrad.addColorStop(0, 'rgba(34, 211, 238, 0.05)');
-        coneGrad.addColorStop(0.45, 'rgba(34, 211, 238, 0.15)');
-        coneGrad.addColorStop(0.84, 'rgba(52, 211, 153, 0.16)');
-        coneGrad.addColorStop(1, 'rgba(34, 211, 238, 0)');
-        ctx.fillStyle = coneGrad;
-        ctx.beginPath();
-        ctx.moveTo(sourceX - sourceHalfW, emitterY);
-        ctx.lineTo(sourceX + sourceHalfW, emitterY);
-        ctx.lineTo(hitX + strikeHalfW, coneEndY);
-        ctx.lineTo(hitX - strikeHalfW, coneEndY);
-        ctx.closePath();
-        ctx.fill();
-
-        // 3. Nine breathing overhead light rays
-        ctx.save();
-        for (let i = 0; i < rays.length; i++) {
-          const r = rays[i];
-          const breath = motionQuery.matches ? 0.78 : 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * r.freq + r.phase));
-          const rxTop = sourceX + r.offset * sourceHalfW * 0.8;
-          const rxBot = hitX + r.offset * strikeHalfW * 0.84;
-          const halfRayW = pillW * r.width * (0.42 + 0.24 * breath);
-          const rg = ctx.createLinearGradient(rxTop, emitterY, rxBot, coneEndY);
-          const col = r.isEmerald ? '52, 211, 153' : '34, 211, 238';
-          rg.addColorStop(0, `rgba(${col}, ${(0.04 * breath).toFixed(3)})`);
-          rg.addColorStop(0.7, `rgba(${col}, ${(0.16 * breath).toFixed(3)})`);
-          rg.addColorStop(1, `rgba(${col}, 0)`);
-          ctx.fillStyle = rg;
-          ctx.beginPath();
-          ctx.moveTo(rxTop - halfRayW * 0.2, emitterY);
-          ctx.lineTo(rxTop + halfRayW * 0.2, emitterY);
-          ctx.lineTo(rxBot + halfRayW * 0.68, coneEndY);
-          ctx.lineTo(rxBot - halfRayW * 0.68, coneEndY);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
-
-        // 4. Bright core thread descending into the active pill top rim
-        const coreGrad = ctx.createLinearGradient(sourceX, emitterY, hitX, strikeY + 8);
-        coreGrad.addColorStop(0, 'rgba(34, 211, 238, 0.16)');
-        coreGrad.addColorStop(0.55, 'rgba(34, 211, 238, 0.46)');
-        coreGrad.addColorStop(0.92, `rgba(245, 247, 250, ${(0.68 + bloom * 0.24).toFixed(3)})`);
-        coreGrad.addColorStop(1, 'rgba(34, 211, 238, 0)');
-        ctx.strokeStyle = coreGrad;
-        ctx.lineWidth = 1.6 + bloom * 1.1;
-        ctx.beginPath();
-        ctx.moveTo(sourceX, emitterY);
-        ctx.lineTo(hitX, strikeY + 6);
-        ctx.stroke();
-
-        // 5. Crisp top caustic rim strike + subtle emerald bottom refraction
-        const topCaustic = ctx.createLinearGradient(pillCX - pillW * 0.46, 0, pillCX + pillW * 0.46, 0);
-        topCaustic.addColorStop(0, 'rgba(34, 211, 238, 0)');
-        topCaustic.addColorStop(0.28, 'rgba(52, 211, 153, 0.55)');
-        topCaustic.addColorStop(0.5, `rgba(245, 247, 250, ${(0.88 + bloom * 0.12).toFixed(3)})`);
-        topCaustic.addColorStop(0.72, 'rgba(34, 211, 238, 0.72)');
-        topCaustic.addColorStop(1, 'rgba(34, 211, 238, 0)');
-        ctx.strokeStyle = topCaustic;
-        ctx.lineWidth = 1.75;
-        ctx.beginPath();
-        ctx.moveTo(pillCX - pillW * 0.42, strikeY - 0.5);
-        ctx.lineTo(pillCX + pillW * 0.42, strikeY - 0.5);
-        ctx.stroke();
-
-        const botCaustic = ctx.createLinearGradient(pillCX - pillW * 0.4, 0, pillCX + pillW * 0.4, 0);
-        botCaustic.addColorStop(0, 'rgba(34, 211, 238, 0)');
-        botCaustic.addColorStop(0.5, 'rgba(52, 211, 153, 0.36)');
-        botCaustic.addColorStop(1, 'rgba(34, 211, 238, 0)');
-        ctx.strokeStyle = botCaustic;
-        ctx.lineWidth = 1.25;
-        ctx.beginPath();
-        ctx.moveTo(pillCX - pillW * 0.36, pillBotY);
-        ctx.lineTo(pillCX + pillW * 0.36, pillBotY);
-        ctx.stroke();
-
-        // 6. Forty-six ambient dust particles illuminated by overhead beam cone
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          const dtTime = motionQuery.matches ? 0 : timeSec;
-          const px = bleedX + ((p.u * barW + Math.sin(dtTime * 0.55 + p.phase) * 14 + dtTime * p.vx + barW * 4) % barW);
-          const pySpan = floorY + 12;
-          const py = ((p.v * pySpan + dtTime * p.vy + pySpan * 8) % pySpan);
-
-          const depthRatio = clamp((py - emitterY) / Math.max(1, strikeY - emitterY), 0, 1);
-          const coneCenterAtY = sourceX + (hitX - sourceX) * depthRatio;
-          const coneHalfAtY = sourceHalfW + (strikeHalfW - sourceHalfW) * depthRatio;
-          const dist = Math.abs(px - coneCenterAtY);
-          const verticalFade = py > strikeY ? clamp(1 - (py - strikeY) / 36, 0, 1) : 1;
-          const inBeam = clamp(1 - dist / Math.max(1, coneHalfAtY * 1.18), 0, 1) * verticalFade;
-          const flicker = 0.55 + 0.45 * Math.sin(dtTime * 2.1 + p.phase);
-          const alpha = 0.03 + inBeam * (0.62 + bloom * 0.2) * flicker;
-
-          ctx.fillStyle = p.emerald
-            ? `rgba(52, 211, 153, ${alpha.toFixed(3)})`
-            : `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(px, py, p.r * (0.85 + inBeam * 0.45), 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
       function tick(nowMs) {
         const dt = lastTs ? Math.min(0.032, (nowMs - lastTs) / 1000) : 0.016;
         lastTs = nowMs;
@@ -2239,14 +2016,10 @@
           trailX = targetLeft;
           leadV = 0;
           trailV = 0;
-          beamX = (targetLeft + targetRight) * 0.5;
-          beamV = 0;
           hoverLeft = hoverIdx >= 0 && rects[hoverIdx] ? rects[hoverIdx].left : targetLeft;
           hoverRight = hoverIdx >= 0 && rects[hoverIdx] ? rects[hoverIdx].right : targetRight;
           hoverAlpha = hoverIdx >= 0 ? 1 : 0;
-          bloom = 0.25;
           applyCssVars();
-          drawCanvas(0);
           rafId = 0;
           return;
         }
@@ -2255,7 +2028,6 @@
         const nextCenter = (targetLeft + targetRight) * 0.5;
         const movingRight = nextCenter >= currCenter;
 
-        // Asymmetric springs: leading edge leads, trailing edge follows & stretches
         [leadX, leadV] = stepSpring(
           leadX, leadV, targetRight,
           movingRight ? 420 : 270,
@@ -2269,9 +2041,6 @@
           dt
         );
 
-        const pillCenter = (leadX + trailX) * 0.5;
-        [beamX, beamV] = stepSpring(beamX, beamV, pillCenter, 195, 21, dt);
-
         const hTargetL = hoverIdx >= 0 && rects[hoverIdx] ? rects[hoverIdx].left : targetLeft;
         const hTargetR = hoverIdx >= 0 && rects[hoverIdx] ? rects[hoverIdx].right : targetRight;
         [hoverLeft, hoverLeftV] = stepSpring(hoverLeft, hoverLeftV, hTargetL, 310, 26, dt);
@@ -2279,10 +2048,30 @@
         const hOpacityTarget = hoverIdx >= 0 && hoverIdx !== activeIdx ? 1 : 0;
         hoverAlpha += (hOpacityTarget - hoverAlpha) * clamp(dt * 14, 0, 1);
 
-        if (bloom > 0) bloom = Math.max(0, bloom - dt * 1.15);
-
         applyCssVars();
-        drawCanvas(nowMs * 0.001);
+
+        const settled =
+          Math.abs(targetRight - leadX) < 0.05 && Math.abs(leadV) < 0.2 &&
+          Math.abs(targetLeft - trailX) < 0.05 && Math.abs(trailV) < 0.2 &&
+          Math.abs(hTargetL - hoverLeft) < 0.05 && Math.abs(hoverLeftV) < 0.2 &&
+          Math.abs(hTargetR - hoverRight) < 0.05 && Math.abs(hoverRightV) < 0.2 &&
+          Math.abs(hOpacityTarget - hoverAlpha) < 0.005;
+
+        if (settled) {
+          leadX = targetRight;
+          trailX = targetLeft;
+          leadV = 0;
+          trailV = 0;
+          hoverLeft = hTargetL;
+          hoverRight = hTargetR;
+          hoverLeftV = 0;
+          hoverRightV = 0;
+          hoverAlpha = hOpacityTarget;
+          applyCssVars();
+          rafId = 0;
+          return;
+        }
+
         rafId = requestAnimationFrame(tick);
       }
 
@@ -2295,7 +2084,7 @@
         }
       }
 
-      // Pointer & keyboard listeners (strictly real user interactions)
+      // Pointer & keyboard listeners
       tabs.forEach((tab, idx) => {
         tab.addEventListener('pointerenter', () => {
           hoverIdx = idx;
@@ -2307,10 +2096,11 @@
         });
         tab.addEventListener('blur', () => {
           if (hoverIdx === idx) hoverIdx = -1;
+          ensureLoop();
         });
         tab.addEventListener('click', () => {
           clickLockUntil = performance.now() + 1500;
-          setActiveTab(idx, true);
+          setActiveTab(idx);
           ensureLoop();
         });
       });
@@ -2334,7 +2124,10 @@
           const r = item.el.getBoundingClientRect();
           if (r.top <= mid) chosen = item.idx;
         }
-        if (chosen !== activeIdx) setActiveTab(chosen, false);
+        if (chosen !== activeIdx) {
+          setActiveTab(chosen);
+          ensureLoop();
+        }
       }
 
       const ro = new ResizeObserver(() => {
