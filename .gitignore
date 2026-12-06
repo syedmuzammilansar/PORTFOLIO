@@ -1,0 +1,12 @@
+.env
+.env.*
+*.pem
+*.key
+*.log
+.DS_Store
+Thumbs.db
+.agents/
+skills-lock.json
+.playwright-cli/
+.hallmark/
+annnimate-starter-pack/
