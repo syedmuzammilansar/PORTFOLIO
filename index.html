@@ -193,7 +193,7 @@
                   <div class="ea-note-tabs" role="group" aria-label="Select build log entry">
                     <button type="button" class="ea-note-tab is-active" data-note-idx="0" aria-pressed="true">01 · FlyRank AI</button>
                     <button type="button" class="ea-note-tab" data-note-idx="1" aria-pressed="false">02 · Future Interns</button>
-                    <button type="button" class="ea-note-tab" data-note-idx="2" aria-pressed="false">03 · ECET Tracker</button>
+                    <button type="button" class="ea-note-tab" data-note-idx="2" aria-pressed="false">03 · Smart CMS</button>
                   </div>
                   <button type="button" class="ea-note-inspect" id="ea-note-inspect" data-project="exp-flyrank">Inspect <span aria-hidden="true">-></span></button>
                 </div>
@@ -221,12 +221,12 @@
           <div>
             <h2 class="m-text-3" id="work-title" data-8b-motion="rise">Selected work<span class="m-dot" aria-hidden="true"></span></h2>
           </div>
-          <p class="m-text-5 work__lead">Deployed full-stack software built and maintained on GitHub, Render, and Vercel.</p>
+          <p class="m-text-5 work__lead">Full-stack software engineered with Python, Flask, PostgreSQL, and Gemini AI — built on GitHub and deployed live on Render.</p>
         </div>
-        <div class="work__coverflow" id="work-coverflow">
-          <div class="cf-stage" id="cf-stage" role="region" aria-roledescription="carousel" aria-label="Selected engineering projects carousel" tabindex="0">
+        <div class="work__coverflow work__coverflow--single" id="work-coverflow">
+          <div class="cf-stage" id="cf-stage" role="region" aria-label="Selected flagship project" tabindex="0">
             <ul class="cf-track" id="cf-track">
-              <li class="case cf-card" data-cf-index="0" data-repo="https://github.com/syedmuzammilansar/Smart-college-complaint-management-system" data-live="https://smart-college-complaint-management-system.onrender.com">
+              <li class="case cf-card is-center" data-cf-index="0" data-repo="https://github.com/syedmuzammilansar/Smart-college-complaint-management-system" data-live="https://smart-college-complaint-management-system.onrender.com">
                 <div class="cf-spotlight-card">
                   <div class="cf-spot-border" aria-hidden="true"></div>
                   <div class="cf-card-head">
@@ -243,34 +243,16 @@
                   </div>
                 </div>
               </li>
-
-              <li class="case cf-card" data-cf-index="1" data-repo="https://github.com/syedmuzammilansar/ECET-COUNSELLING-2026" data-live="https://ecet-counselling-2026.vercel.app">
-                <div class="cf-spotlight-card">
-                  <div class="cf-spot-border" aria-hidden="true"></div>
-                  <div class="cf-card-head">
-                    <span class="m-badge case__tag">React · Vercel Live</span>
-                    <button class="m-shiny-btn case__trigger cf-inspect-btn" type="button" data-project="tracker" aria-haspopup="dialog" aria-label="Open project details for ECET Counselling 2026"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
-                  </div>
-                  <div class="case__media">
-                    <img class="case__img" src="./assets/projects/ecet-tracker-desktop.webp" width="1440" height="900" alt="TG ECET 2026 Admission Tracker live React web app on Vercel comparing Hyderabad engineering college cutoffs and fees" draggable="false">
-                  </div>
-                  <div class="case__text">
-                    <h3 class="m-text-4 case__name">ECET Counselling 2026</h3>
-                    <p class="m-text-5 case__line">Live admission feasibility tracker comparing Telangana ECET cutoffs, fees, placements, and counselling timelines.</p>
-                    <p class="cf-card-stack">React 19 · Vite · GitHub · Vercel Live</p>
-                  </div>
-                </div>
-              </li>
             </ul>
           </div>
 
-          <div class="cf-dock" id="cf-dock">
-            <div class="cf-dock__nav">
+          <div class="cf-dock cf-dock--single" id="cf-dock">
+            <div class="cf-dock__nav" hidden>
               <button type="button" class="m-shiny-btn cf-nav-btn" id="cf-prev" aria-label="Previous project">
                 <span class="m-shiny-btn__dots" aria-hidden="true"></span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
               </button>
-              <span class="cf-dock__count" id="cf-sync-index">01 / 02</span>
+              <span class="cf-dock__count" id="cf-sync-index">01 / 01</span>
               <button type="button" class="m-shiny-btn cf-nav-btn" id="cf-next" aria-label="Next project">
                 <span class="m-shiny-btn__dots" aria-hidden="true"></span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8l-4.5 4.5"/></svg>
@@ -280,9 +262,8 @@
               <span class="cf-dock__title" id="cf-sync-title">Smart College Complaint System</span>
               <span class="cf-dock__meta" id="cf-sync-meta">Flask · Render Live</span>
             </div>
-            <div class="cf-dock__dots" id="cf-dots" role="tablist" aria-label="Choose project slide">
+            <div class="cf-dock__dots" id="cf-dots" role="tablist" aria-label="Choose project slide" hidden>
               <button type="button" class="cf-dot is-active" role="tab" data-cf-dot="0" aria-label="Select project 1: Smart College Complaint System" aria-selected="true"></button>
-              <button type="button" class="cf-dot" role="tab" data-cf-dot="1" aria-label="Select project 2: ECET Counselling 2026" aria-selected="false"></button>
             </div>
             <div class="cf-dock__actions">
               <button type="button" class="m-shiny-btn cf-dock__inspect" id="cf-dock-inspect"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
@@ -529,19 +510,19 @@
           <span class="sp-spot-border" aria-hidden="true"></span>
           <div class="service__text">
             <div class="service__head">
-              <h3 class="m-text-4">Counselling &amp; Decision UI</h3>
-              <button type="button" class="m-shiny-btn cf-inspect-btn service__inspect" data-project="cap-academic" aria-label="Inspect Counselling and Decision UI capability details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+              <h3 class="m-text-4">Campus Workflows &amp; Triage UI</h3>
+              <button type="button" class="m-shiny-btn cf-inspect-btn service__inspect" data-project="cap-academic" aria-label="Inspect Campus Workflows and Triage UI capability details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
             </div>
-            <p class="m-text-5 service__line">Student-focused admission comparison matrices, rank feasibility calculators, and sortable checklists shipped on Vercel.</p>
+            <p class="m-text-5 service__line">Role-separated student portals, anonymous 12-character tracking codes, notice boards, and priority-tagged administrative review queues.</p>
             <ul class="service__tags">
-              <li class="m-badge">React 19</li>
-              <li class="m-badge">Vite</li>
-              <li class="m-badge">GitHub</li>
-              <li class="m-badge">Vercel</li>
+              <li class="m-badge">Student Intake</li>
+              <li class="m-badge">Tracking Codes</li>
+              <li class="m-badge">Admin Triage</li>
+              <li class="m-badge">Render Live</li>
             </ul>
           </div>
           <div class="service__media">
-            <img src="./assets/projects/ecet-tracker-desktop.webp" width="1440" height="900" alt="ECET Counselling 2026 admission comparison portal deployed on Vercel" loading="lazy">
+            <img src="./assets/projects/smart-cms-anonymous.webp" width="1440" height="900" alt="QQGPT Smart College Complaint System anonymous submission workflow deployed on Render" loading="lazy">
           </div>
           <span class="service__shade" aria-hidden="true"></span>
         </li>
@@ -636,7 +617,7 @@
         <ol class="method__steps">
           <li class="step" style="--i: 0; --n: 4;">
             <h3 class="m-text-4">Scope</h3>
-            <p class="m-text-5 step__text">Map who uses the workflow first, whether it is students filing campus issues or comparing live ECET college cutoffs.</p>
+            <p class="m-text-5 step__text">Map who uses the workflow first, from anonymous student intake to administrative resolution queues.</p>
           </li>
           <li class="step" style="--i: 1; --n: 4;">
             <h3 class="m-text-4">Prototype</h3>
@@ -666,16 +647,16 @@
           <img src="./assets/projects/smart-cms-dashboard.webp" width="1440" height="900" alt="QQGPT Smart College Complaint Management System student dashboard deployed on Render" loading="lazy">
         </figure>
         <figure class="shot shot--tall" style="--studio-x: 50px; --studio-y: 126px; --studio-tilt: 6deg; --studio-a: 0.18; --studio-b: 0.94;">
-          <img src="./assets/projects/ecet-tracker-portrait.webp" width="720" height="900" alt="ECET Counselling 2026 admission comparison portal deployed on Vercel" loading="lazy">
+          <img src="./assets/projects/smart-cms-track-portrait.webp" width="720" height="900" alt="QQGPT Smart College Complaint System anonymous tracking code lookup deployed on Render" loading="lazy">
         </figure>
         <figure class="shot shot--tall" style="--studio-x: 456px; --studio-y: -202px; --studio-tilt: -4deg; --studio-a: 0.12; --studio-b: 0.88;">
           <img src="./assets/projects/smart-cms-portrait.webp" width="1440" height="1800" alt="Smart College Complaint System mobile issue intake view deployed on Render" loading="lazy">
         </figure>
         <figure class="shot shot--wide" style="--studio-x: -420px; --studio-y: 154px; --studio-tilt: 9deg; --studio-a: 0.06; --studio-b: 0.82;">
-          <img src="./assets/projects/ecet-tracker-desktop.webp" width="1440" height="900" alt="ECET Counselling 2026 college feasibility table deployed on Vercel" loading="lazy">
+          <img src="./assets/projects/smart-cms-portal.webp" width="1440" height="900" alt="QQGPT Smart College Complaint System login and portal gateway deployed on Render" loading="lazy">
         </figure>
         <figure class="shot shot--wide" style="--studio-x: 14px; --studio-y: -231px; --studio-tilt: -6deg; --studio-a: 0; --studio-b: 0.76;">
-          <img src="./assets/projects/ecet-tracker-cards.webp" width="1440" height="900" alt="ECET Counselling 2026 college cutoff and recruiter notes deployed on Vercel" loading="lazy">
+          <img src="./assets/projects/smart-cms-anonymous.webp" width="1440" height="900" alt="QQGPT Smart College Complaint System anonymous intake with AI write suggestion on Render" loading="lazy">
         </figure>
         <div class="studio__roles">
           <h3 class="m-text-7">Academic track<span class="m-dot" aria-hidden="true"></span></h3>
@@ -807,11 +788,11 @@
         </details>
         <details class="faq__item" style="--i: 2; --n: 5;">
           <summary class="m-text-7">Are the projects shown here built from real source code?<span class="faq__mark" aria-hidden="true"></span></summary>
-          <div class="faq__panel"><p class="m-text faq__answer">Yes. Every interface preview and architecture shown on this page reflects my deployed GitHub builds — Smart College Complaint System (Flask/PostgreSQL on Render), ECET Counselling 2026 (React/Vite on Vercel), and this interactive 3D Acer Nitro 5 workstation portfolio.</p></div>
+          <div class="faq__panel"><p class="m-text faq__answer">Yes. Every interface screenshot shown on this page reflects my live GitHub build — QQGPT Smart College Complaint System (Flask, PostgreSQL, Gemini AI deployed on Render) alongside this interactive 3D Acer Nitro 5 portfolio.</p></div>
         </details>
         <details class="faq__item" style="--i: 3; --n: 5;">
           <summary class="m-text-7">How did you transition from a Diploma to B.E. CSE?<span class="faq__mark" aria-hidden="true"></span></summary>
-          <div class="faq__panel"><p class="m-text faq__answer">After completing my Diploma in Computer Science Engineering at QQGPT Polytechnic (2023 to 2026) and taking ECET, I entered Muffakham Jah College of Engineering &amp; Technology (MJCET) via lateral entry in 2026.</p></div>
+          <div class="faq__panel"><p class="m-text faq__answer">After completing my Diploma in Computer Science Engineering at QQGPT Polytechnic (2023 to 2026), I entered Muffakham Jah College of Engineering &amp; Technology (MJCET) via lateral entry in 2026.</p></div>
         </details>
         <details class="faq__item" style="--i: 4; --n: 5;">
           <summary class="m-text-7">Where are you based and how do teams reach you?<span class="faq__mark" aria-hidden="true"></span></summary>
@@ -928,7 +909,7 @@
       <a class="m-shiny-btn dialog-live-btn" id="detail-live-link" href="https://smart-college-complaint-management-system.onrender.com" target="_blank" rel="noopener noreferrer" hidden><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Open Live Demo</span><svg class="m-shiny-btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
       <div class="dialog-step" aria-label="Browse items">
         <button type="button" class="m-shiny-btn dialog-step__btn" id="detail-prev" aria-label="Previous item"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">← Prev</span></button>
-        <span class="dialog-step__count" id="detail-count">01 / 13</span>
+        <span class="dialog-step__count" id="detail-count">01 / 12</span>
         <button type="button" class="m-shiny-btn dialog-step__btn" id="detail-next" aria-label="Next item"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Next →</span></button>
       </div>
     </div>

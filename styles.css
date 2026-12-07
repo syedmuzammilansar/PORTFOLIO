@@ -2232,6 +2232,8 @@
     border-color: color-mix(in srgb, var(--accent-2) 48%, var(--border));
   }
 
+  #work .cf-dock__nav[hidden],
+  #work .cf-dock__dots[hidden],
   #work .cf-dock__repo[hidden],
   #work .cf-dock__live[hidden] {
     display: none;
@@ -2243,8 +2245,17 @@
       --cf-card-h: clamp(380px, 44vh, 450px);
     }
 
+    #work .work__coverflow--single {
+      --cf-card-w: clamp(380px, 58vw, 660px);
+      --cf-card-h: clamp(400px, 50vh, 470px);
+    }
+
     #work .cf-dock {
       grid-template-columns: auto minmax(0, 1fr) auto auto;
+    }
+
+    #work .cf-dock--single {
+      grid-template-columns: minmax(0, 1fr) auto;
     }
   }
 

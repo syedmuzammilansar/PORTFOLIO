@@ -180,25 +180,6 @@ const projectDetails = Object.assign(Object.create(null), {
     liveLabel: 'Open Live Demo',
     liveHref: 'https://smart-college-complaint-management-system.onrender.com'
   },
-  tracker: {
-    category: 'React 19 · Vite · GitHub · Vercel Live (2026)',
-    title: 'ECET Counselling 2026',
-    tags: ['React 19', 'Vite', 'Cutoff Feasibility', 'Deployed on Vercel'],
-    preview: { src: './assets/projects/ecet-tracker-desktop.webp', alt: 'TG ECET 2026 Admission Tracker live React app on Vercel' },
-    specs: [
-      { label: 'Target', value: 'Telangana ECET admission tracking' },
-      { label: 'Views', value: 'Compare -> Checklist -> Timeline -> Notes' },
-      { label: 'Deployment', value: 'GitHub repo + Live on Vercel' }
-    ],
-    paragraphs: [
-      'Live React web app built for Telangana Engineering Common Entrance Test counselling, comparing Safe, Borderline, and Reach colleges against closing rank margins.',
-      'Tracks annual/4-year fees, placement percentages, packages, NAAC status, and counselling phase deadlines at ecet-counselling-2026.vercel.app.'
-    ],
-    linkLabel: 'View repo on GitHub',
-    linkHref: 'https://github.com/syedmuzammilansar/ECET-COUNSELLING-2026',
-    liveLabel: 'Open Live Demo',
-    liveHref: 'https://ecet-counselling-2026.vercel.app'
-  },
   'exp-flyrank': {
     category: 'Jul 2026 to present · Machine Learning Intern',
     title: 'FlyRank AI',
@@ -319,29 +300,29 @@ const projectDetails = Object.assign(Object.create(null), {
     preview: { src: './assets/projects/smart-cms-dashboard.webp', alt: 'Full-stack student complaint portal dashboard' },
     specs: [
       { label: 'Backend', value: 'Python (Flask) & REST triage queues' },
-      { label: 'Frontend', value: 'React, Vite, semantic HTML/CSS' },
-      { label: 'Hosting', value: 'PostgreSQL on Render & static CDN' }
+      { label: 'Frontend', value: 'React, HTML/CSS & responsive portals' },
+      { label: 'Hosting', value: 'PostgreSQL on Render' }
     ],
     paragraphs: [
       'Shipping complete web applications from relational tables and API routes up to keyboard-accessible dashboards.',
-      'Demonstrated live in QQGPT Smart CMS (Flask + PostgreSQL on Render) and React-based decision tools deployed on Vercel.'
+      'Demonstrated live in QQGPT Smart College Complaint System (Flask + PostgreSQL deployed on Render).'
     ]
   },
   'cap-academic': {
-    category: 'CAPABILITIES · ADMISSION & DECISION UI',
-    title: 'Counselling & Decision UI',
-    tags: ['React 19', 'Vite', 'GitHub', 'Vercel'],
-    preview: { src: './assets/projects/ecet-tracker-desktop.webp', alt: 'ECET Counselling 2026 live React application on Vercel' },
+    category: 'CAPABILITIES · CAMPUS WORKFLOWS & TRIAGE UI',
+    title: 'Campus Workflows & Triage UI',
+    tags: ['Student Intake', 'Tracking Codes', 'Admin Triage', 'Render Live'],
+    preview: { src: './assets/projects/smart-cms-anonymous.webp', alt: 'QQGPT Smart College Complaint System anonymous intake deployed on Render' },
     specs: [
-      { label: 'Flagship', value: 'ECET Counselling 2026' },
-      { label: 'Features', value: 'Rank margins, fee matrix, checklists' },
-      { label: 'Deployment', value: 'GitHub & live on Vercel' }
+      { label: 'Portal', value: 'QQGPT Smart CMS on Render' },
+      { label: 'Features', value: '12-char anonymous tracking, priority & notices' },
+      { label: 'Deployment', value: 'GitHub source + live Render service' }
     ],
     paragraphs: [
-      'Interactive React tools built around real student admission decisions: closing-rank feasibility calculators, fee comparisons, placement metrics, and counselling phase timelines.',
-      'Hosted live on Vercel from public GitHub source so students can sort and compare Hyderabad engineering options quickly.'
+      'Student and administrator workflows built around real college operations: anonymous intake protection, 12-character complaint tracking codes, notices, and review status updates.',
+      'Backed by Flask routing, database persistence, and Gemini-assisted complaint drafting.'
     ],
-    linkLabel: 'Inspect ECET Counselling in Selected Work',
+    linkLabel: 'Inspect Smart CMS in Selected Work',
     linkHref: '#work'
   },
   'cap-systems': {
@@ -773,19 +754,19 @@ if (dialog) {
 
     ctx.fillStyle = '#22d3ee';
     ctx.font = '500 20px "JetBrains Mono", monospace';
-    ctx.fillText('GITHUB  /  DEPLOYED WORK', 44, 39);
+    ctx.fillText('QQGPT SMART CMS  /  RENDER LIVE', 44, 39);
 
     ctx.fillStyle = '#f5f7fa';
     ctx.font = '700 54px "Space Grotesk", system-ui, sans-serif';
-    ctx.fillText('Live releases', 44, 152);
+    ctx.fillText('Production monitor', 44, 152);
 
     ctx.font = '500 21px "JetBrains Mono", monospace';
     ctx.fillStyle = '#9ca3af';
-    ctx.fillText('PROJECT', 46, 232);
-    ctx.fillText('HOSTING', 350, 232);
-    ctx.fillText('TELEMETRY', 720, 232);
+    ctx.fillText('SERVICE', 46, 232);
+    ctx.fillText('STACK', 350, 232);
+    ctx.fillText('SIGNAL', 720, 232);
 
-    for (const [idx, name, data] of [[0, 'Smart CMS', 'Render · Flask'], [1, 'ECET 2026', 'Vercel · React']]) {
+    for (const [idx, name, data] of [[0, 'QQGPT Portal', 'Flask · Postgres'], [1, 'Gemini Triage', 'AI Draft · Live']]) {
       const y = 290 + idx * 102;
       ctx.fillStyle = '#272b33';
       ctx.fillRect(44, y - 28, 936, 1);
@@ -1801,11 +1782,11 @@ if (dialog) {
       alt: 'AI-assisted structured complaint drafting workflow snapshot'
     },
     {
-      text: 'Comparing live TG ECET college cutoffs and feasibility margins on Vercel.',
-      tag: 'ECET 2026',
-      detailKey: 'tracker',
-      img: './assets/projects/ecet-tracker-desktop.webp',
-      alt: 'ECET Counselling 2026 live React application deployed on Vercel'
+      text: 'Maintaining Smart College Complaint System with Flask, PostgreSQL, and Gemini AI on Render.',
+      tag: 'SMART CMS LIVE',
+      detailKey: 'campus',
+      img: './assets/projects/smart-cms-anonymous.webp',
+      alt: 'QQGPT Smart College Complaint System anonymous intake with Gemini AI suggestion on Render'
     }
   ];
   const noteMessages = noteItems.map(n => n.text);
@@ -2155,7 +2136,7 @@ if (dialog) {
 
   /* Pointer drag + velocity-sensitive momentum flick */
   stage.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || e.target.closest('button, a')) return;
+    if (cards.length <= 1 || e.button !== 0 || e.target.closest('button, a')) return;
     ptrDown = true;
     isDragging = false;
     ptrId = e.pointerId;
