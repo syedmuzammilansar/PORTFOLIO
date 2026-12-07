@@ -2452,16 +2452,28 @@
   #again .partner__logo-box--square .partner__logo {
     width: 68px;
     height: 68px;
+    max-height: none;
     object-fit: contain;
   }
 
+  #again .partner__logo-box--aws {
+    padding: 12px 22px;
+  }
+
   #again .partner__logo-box--aws .partner__logo {
-    max-height: 54px;
-    width: auto;
+    width: 112px;
+    height: 67px;
+    max-height: none;
+  }
+
+  #again .partner__logo--flyrank {
+    width: 170px;
+    height: 56px;
+    max-height: none;
   }
 
   #again .partner__logo-box--stack {
-    gap: 8px;
+    gap: 10px;
     padding: 16px 20px;
   }
 
@@ -2473,7 +2485,7 @@
   #again .partner__logo {
     display: block;
     max-width: 100%;
-    max-height: 58px;
+    max-height: 56px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -2484,7 +2496,9 @@
   }
 
   #again .partner__logo--bracket {
-    max-height: 34px;
+    width: 58px;
+    height: 31px;
+    max-height: none;
   }
 
   #again .partner__logo-sub {
