@@ -162,81 +162,42 @@ if ('IntersectionObserver' in window) {
 /* 6. Project Detail Dialog Modal (Structured component schema, Public projects only) */
 const projectDetails = Object.assign(Object.create(null), {
   campus: {
-    category: 'Flask · Gemini AI · PostgreSQL · QQGPT Polytechnic (May 2026)',
+    category: 'Flask · Gemini AI · PostgreSQL · Render Live (May 2026)',
     title: 'Smart College Complaint Management System',
-    tags: ['Python & Flask', 'Gemini AI', 'PostgreSQL', 'Admin Triage UI'],
+    tags: ['Python & Flask', 'Gemini AI', 'PostgreSQL', 'Deployed on Render'],
     preview: { src: './assets/projects/smart-cms-dashboard.webp', alt: 'QQGPT Smart College Complaint System student dashboard preview' },
     specs: [
       { label: 'Role', value: 'Full-stack & AI drafting flow' },
       { label: 'Workflow', value: 'Submit -> Classify -> Admin Queue' },
-      { label: 'Outcome', value: 'Live ticket tracking & status updates' }
+      { label: 'Deployment', value: 'GitHub repo + Live on Render' }
     ],
     paragraphs: [
-      'Built for Quli Qutub Shah Government Polytechnic so students have one clear place to file, track, and follow up on campus issues.',
-      'Includes Gemini-assisted draft suggestions during submission and an administrative triage queue for categorizing priority, updating resolution status, and posting responses.'
+      'Built for Quli Qutub Shah Government Polytechnic so students have one clear place to file, track, and follow up on campus issues — including anonymous tracking codes.',
+      'Includes QQGPT Live Assistant powered by Google Gemini AI during submission and a dedicated administrative triage dashboard deployed on Render with PostgreSQL.'
     ],
     linkLabel: 'View repo on GitHub',
-    linkHref: 'https://github.com/syedmuzammilansar/Smart-college-complaint-management-system'
-  },
-  training: {
-    category: 'Systems Experiment · Two-Client CPU Prototype',
-    title: 'Distributed Model Training',
-    tags: ['Python Workers', 'CPU Federation', 'Socket Coordinator', 'Diagnostics'],
-    specs: [
-      { label: 'Topology', value: '2 CPU clients -> Central coordinator' },
-      { label: 'Workloads', value: 'Client A (PDF) & Client B (Iris)' },
-      { label: 'Finding', value: 'Local convergence vs. timeout boundary' }
-    ],
-    paragraphs: [
-      'Explored a server coordinator paired with two CPU-based worker clients on Windows: Client A running on PDF document features and Client B training on the Iris dataset.',
-      'Local worker training loops executed reliably, while central weight aggregation surfaced practical network timeout boundaries between standalone training and distributed coordination.'
-    ]
-  },
-  atracker: {
-    category: 'Vite · Tailwind CSS · IndexedDB (MJCET B.E. III CSE)',
-    title: 'Academic OS · Semester & Attendance Tracker',
-    tags: ['Vite & ESM', 'Tailwind CSS', 'IndexedDB', 'Vitest'],
-    preview: { src: './assets/projects/atracker-analytics.webp', alt: 'Academic OS analytics and attendance module preview' },
-    specs: [
-      { label: 'Storage', value: 'Offline-first IndexedDB persistence' },
-      { label: 'Modules', value: 'Timetable, Attendance, Syllabus, Labs' },
-      { label: 'Testing', value: 'Deterministic core unit-tested in Vitest' }
-    ],
-    paragraphs: [
-      'Local-first personal semester planner storing timetable periods, daily attendance targets, unit-by-unit CSE syllabi, lab manuals, and study streaks cleanly in IndexedDB.',
-      'Built with pure deterministic core modules unit-tested with Vitest and packaged for desktop and mobile views.'
-    ]
+    linkHref: 'https://github.com/syedmuzammilansar/Smart-college-complaint-management-system',
+    liveLabel: 'Open Live Demo',
+    liveHref: 'https://smart-college-complaint-management-system.onrender.com'
   },
   tracker: {
-    category: 'Personal project · GitHub · Vercel',
-    title: 'ECET Tracker',
-    tags: ['Revision Workflow', 'GitHub', 'Vercel', 'Node Tooling'],
+    category: 'React 19 · Vite · GitHub · Vercel Live (2026)',
+    title: 'ECET Counselling 2026',
+    tags: ['React 19', 'Vite', 'Cutoff Feasibility', 'Deployed on Vercel'],
+    preview: { src: './assets/projects/ecet-tracker-desktop.webp', alt: 'TG ECET 2026 Admission Tracker live React app on Vercel' },
     specs: [
-      { label: 'Target', value: 'Telangana ECET lateral-entry prep' },
-      { label: 'Cadence', value: 'Concepts -> Mock sets -> Mistake review' },
-      { label: 'Delivery', value: 'Versioned on GitHub & deployed to Vercel' }
+      { label: 'Target', value: 'Telangana ECET admission tracking' },
+      { label: 'Views', value: 'Compare -> Checklist -> Timeline -> Notes' },
+      { label: 'Deployment', value: 'GitHub repo + Live on Vercel' }
     ],
     paragraphs: [
-      'Built while preparing for the Telangana Engineering Common Entrance Test, giving my web-development practice a concrete study workflow I used firsthand.',
-      'Practiced end-to-end delivery from a GitHub repository to a Vercel deployment and resolved Node.js version compatibility issues along the way.'
+      'Live React web app built for Telangana Engineering Common Entrance Test counselling, comparing Safe, Borderline, and Reach colleges against closing rank margins.',
+      'Tracks annual/4-year fees, placement percentages, packages, NAAC status, and counselling phase deadlines at ecet-counselling-2026.vercel.app.'
     ],
     linkLabel: 'View repo on GitHub',
-    linkHref: 'https://github.com/syedmuzammilansar/ECET-COUNSELLING-2026'
-  },
-  drafting: {
-    category: 'Prompting · Multi-Turn Form Workflow',
-    title: 'AI Complaint Drafting Flow',
-    tags: ['Prompt Design', 'Gemini Refinement', 'Priority Classification', 'Accessible Forms'],
-    preview: { src: './assets/projects/smart-cms-submit.webp', alt: 'QQGPT Smart CMS AI complaint drafting submission form' },
-    specs: [
-      { label: 'Input', value: 'Short unstructured student issue text' },
-      { label: 'Output', value: 'Categorized draft with facility tag' },
-      { label: 'Guardrail', value: 'User reviews before ticket submission' }
-    ],
-    paragraphs: [
-      'Focused student submission workflow translating brief issue descriptions into clear complaint tickets categorized by classroom, lab, library, or facility priority.',
-      'Designed to reduce friction for students while keeping structured metadata consistent for reviewers.'
-    ]
+    linkHref: 'https://github.com/syedmuzammilansar/ECET-COUNSELLING-2026',
+    liveLabel: 'Open Live Demo',
+    liveHref: 'https://ecet-counselling-2026.vercel.app'
   },
   'exp-flyrank': {
     category: 'Jul 2026 to present · Machine Learning Intern',
@@ -258,7 +219,6 @@ const projectDetails = Object.assign(Object.create(null), {
     category: 'Oct 2026 to present · Prompt Engineering Intern',
     title: 'Future Interns',
     tags: ['Prompt Engineering', 'Structured JSON', 'Instruction Design', 'Review Workflows'],
-    preview: { src: './assets/projects/smart-cms-submit.webp', alt: 'AI-assisted structured form workflow preview' },
     specs: [
       { label: 'Role', value: 'Prompt Engineering Intern' },
       { label: 'Tenure', value: 'Oct 2026 to present' },
@@ -275,7 +235,6 @@ const projectDetails = Object.assign(Object.create(null), {
     category: 'Sep 2026 to present · MJCET Developer Community',
     title: 'GDG On Campus (MJCET)',
     tags: ['Web Engineering', 'Applied AI', 'MJCET', 'Peer Workshops'],
-    preview: { src: './assets/projects/atracker-syllabus-portrait.webp', alt: 'Academic OS syllabus module built during B.E. CSE at MJCET' },
     specs: [
       { label: 'Affiliation', value: 'Member · MJCET Chapter' },
       { label: 'Tenure', value: 'Sep 2026 to present' },
@@ -292,7 +251,6 @@ const projectDetails = Object.assign(Object.create(null), {
     category: 'Earlier in 2026 · Agentic AI Intern',
     title: 'Innomatics Research Labs',
     tags: ['Agentic Pipelines', 'Tool Calling', 'Python Prototypes', 'Task Routing'],
-    preview: { src: './assets/projects/atracker-analytics-portrait.webp', alt: 'Applied prototyping and analytics interface preview' },
     specs: [
       { label: 'Role', value: 'Agentic AI Intern' },
       { label: 'Timeline', value: 'Earlier in 2026' },
@@ -309,7 +267,6 @@ const projectDetails = Object.assign(Object.create(null), {
     category: 'Forage · 2025 · Virtual Engineering Simulations',
     title: 'Skyscanner & Electronic Arts',
     tags: ['React UI', 'Backpack Components', 'C++ Debugging', 'Patch Specs'],
-    preview: { src: './assets/projects/atracker-attendance.webp', alt: 'Interactive UI component workflow preview' },
     specs: [
       { label: 'Skyscanner', value: 'Front-End React travel UI task' },
       { label: 'Electronic Arts', value: 'C++ subsystem bugfix & feature spec' },
@@ -326,7 +283,6 @@ const projectDetails = Object.assign(Object.create(null), {
     category: 'Forage · 2025 · Cloud Architecture Simulation',
     title: 'AWS APAC Solutions Architecture',
     tags: ['AWS Elastic Beanstalk', 'Cost Trade-Offs', 'Scaling Architecture', 'System Proposals'],
-    preview: { src: './assets/projects/atracker-timetable.webp', alt: 'Structured system layout and scheduling preview' },
     specs: [
       { label: 'Platform', value: 'AWS Elastic Beanstalk' },
       { label: 'Deliverable', value: 'Architecture & cost proposal' },
@@ -346,12 +302,12 @@ const projectDetails = Object.assign(Object.create(null), {
     preview: { src: './assets/projects/smart-cms-submit.webp', alt: 'AI-assisted issue drafting inside QQGPT Smart CMS' },
     specs: [
       { label: 'Core Loop', value: 'Prompt -> Tool Call -> Human Review' },
-      { label: 'Applied Build', value: 'Smart College CMS Drafting Flow' },
+      { label: 'Applied Build', value: 'Smart College CMS Live Assistant' },
       { label: 'Runtimes', value: 'Gemini API, Claude & local Ollama' }
     ],
     paragraphs: [
       'Building multi-turn prompt workflows that turn rough user input into structured, schema-validated drafts before submission.',
-      'Applied directly inside Smart College CMS with Gemini drafting and explored locally with Ollama models and evaluation scripts.'
+      'Shipped inside Smart College CMS on Render with Gemini-assisted drafting and evaluated alongside Claude and Ollama workflows.'
     ],
     linkLabel: 'Inspect Smart CMS in Selected Work',
     linkHref: '#work'
@@ -359,54 +315,53 @@ const projectDetails = Object.assign(Object.create(null), {
   'cap-fullstack': {
     category: 'CAPABILITIES · END-TO-END SYSTEMS',
     title: 'Full-Stack Web Apps',
-    tags: ['Python & Flask', 'React & Vite', 'PostgreSQL', 'IndexedDB'],
+    tags: ['Python & Flask', 'React & Vite', 'PostgreSQL', 'Render'],
     preview: { src: './assets/projects/smart-cms-dashboard.webp', alt: 'Full-stack student complaint portal dashboard' },
     specs: [
       { label: 'Backend', value: 'Python (Flask) & REST triage queues' },
       { label: 'Frontend', value: 'React, Vite, semantic HTML/CSS' },
-      { label: 'Persistence', value: 'PostgreSQL & offline IndexedDB' }
+      { label: 'Hosting', value: 'PostgreSQL on Render & static CDN' }
     ],
     paragraphs: [
       'Shipping complete web applications from relational tables and API routes up to keyboard-accessible dashboards.',
-      'Pairs server-backed portals (QQGPT Smart CMS in Flask + PostgreSQL) with fast client-first interfaces built in React and Vite.'
+      'Demonstrated live in QQGPT Smart CMS (Flask + PostgreSQL on Render) and React-based decision tools deployed on Vercel.'
     ]
   },
   'cap-academic': {
-    category: 'CAPABILITIES · STUDENT ENGINEERING SOFTWARE',
-    title: 'Academic & Study Tooling',
-    tags: ['JavaScript ESM', 'Tailwind CSS', 'Vitest', 'Vercel'],
-    preview: { src: './assets/projects/atracker-timetable.webp', alt: 'Academic OS timetable and syllabus tracker grid' },
+    category: 'CAPABILITIES · ADMISSION & DECISION UI',
+    title: 'Counselling & Decision UI',
+    tags: ['React 19', 'Vite', 'GitHub', 'Vercel'],
+    preview: { src: './assets/projects/ecet-tracker-desktop.webp', alt: 'ECET Counselling 2026 live React application on Vercel' },
     specs: [
-      { label: 'Flagship', value: 'Academic OS · MJCET B.E. III CSE' },
-      { label: 'Study Tool', value: 'ECET Tracker deployed on Vercel' },
-      { label: 'Verification', value: 'Deterministic core logic in Vitest' }
+      { label: 'Flagship', value: 'ECET Counselling 2026' },
+      { label: 'Features', value: 'Rank margins, fee matrix, checklists' },
+      { label: 'Deployment', value: 'GitHub & live on Vercel' }
     ],
     paragraphs: [
-      'Offline-first tools built around real semester constraints: class timetables, attendance minimums, CSE syllabus unit checklists, and lab manuals.',
-      'Core attendance and calculation modules stay pure and deterministic so Vitest unit suites catch edge cases offline.'
-    ]
+      'Interactive React tools built around real student admission decisions: closing-rank feasibility calculators, fee comparisons, placement metrics, and counselling phase timelines.',
+      'Hosted live on Vercel from public GitHub source so students can sort and compare Hyderabad engineering options quickly.'
+    ],
+    linkLabel: 'Inspect ECET Counselling in Selected Work',
+    linkHref: '#work'
   },
   'cap-systems': {
-    category: 'CAPABILITIES · FOUNDATIONS & DISTRIBUTED ML',
-    title: 'Systems & Distributed ML',
-    tags: ['Python', 'Java OOP', 'SQLite', 'Client-Server'],
+    category: 'CAPABILITIES · BACKEND & DATA WORKFLOWS',
+    title: 'Backend APIs & Persistence',
+    tags: ['Python & FastAPI', 'Java OOP', 'PostgreSQL', 'SQLite'],
     specs: [
-      { label: 'Prototype', value: 'Two-client CPU federated training' },
-      { label: 'Core Skills', value: 'Python workers, Java threads, SQLite' },
-      { label: 'Discipline', value: 'Failure boundary & timeout testing' }
+      { label: 'Web & ML APIs', value: 'Flask portals & FastAPI endpoints' },
+      { label: 'Core CS', value: 'Java OOP, JDBC SQLite, REST validation' },
+      { label: 'Discipline', value: 'Auth guards, schema checks & status flows' }
     ],
     paragraphs: [
-      'Investigating how distributed workers coordinate over local sockets under realistic CPU and Windows timeout constraints.',
-      'Combines hands-on client-server prototypes with coursework in Operating Systems, Computer Organization, and Java OOP concurrency.'
-    ],
-    linkLabel: 'Inspect Systems experiment in Selected Work',
-    linkHref: '#work'
+      'Designing structured backend request flows across Python (Flask and FastAPI inference endpoints) and Java 17 OOP + SQLite systems.',
+      'Focused on deterministic validation, safe database transactions, and clear error states between server routes and UI clients.'
+    ]
   },
   'cap-ui3d': {
     category: 'CAPABILITIES · INTERACTIVE WEBGL & A11Y',
     title: '3D Web & UI Engineering',
     tags: ['Three.js & GLB', 'HTML & CSS', 'View Timelines', 'WCAG A11y'],
-    preview: { src: './assets/projects/atracker-attendance.webp', alt: 'Dark-mode responsive interface layout' },
     specs: [
       { label: '3D Pipeline', value: 'Self-hosted Three.js & GLB loader' },
       { label: 'Motion', value: 'CSS View Timelines & coverflow physics' },
@@ -420,8 +375,10 @@ const projectDetails = Object.assign(Object.create(null), {
 });
 
 const dialog = document.getElementById('project-dialog');
-const dialogActionLink = dialog?.querySelector('.dialog-links a');
+const dialogActionLink = document.getElementById('detail-repo-link') || dialog?.querySelector('.dialog-links a');
 const dialogActionLabel = dialogActionLink?.querySelector('.m-btn__label');
+const dialogLiveLink = document.getElementById('detail-live-link');
+const dialogLiveLabel = dialogLiveLink?.querySelector('.m-btn__label');
 const dialogPrevBtn = document.getElementById('detail-prev');
 const dialogNextBtn = document.getElementById('detail-next');
 const dialogCountEl = document.getElementById('detail-count');
@@ -457,6 +414,16 @@ function openProjectDetail(key, triggerEl) {
     } else {
       dialogActionLink.hidden = true;
       dialogActionLink.removeAttribute('href');
+    }
+  }
+  if (dialogLiveLink && dialogLiveLabel) {
+    if (item.liveHref) {
+      dialogLiveLink.hidden = false;
+      dialogLiveLink.href = item.liveHref;
+      dialogLiveLabel.textContent = item.liveLabel || 'Open Live Demo';
+    } else {
+      dialogLiveLink.hidden = true;
+      dialogLiveLink.removeAttribute('href');
     }
   }
   const body = document.getElementById('detail-body');
@@ -806,19 +773,19 @@ if (dialog) {
 
     ctx.fillStyle = '#22d3ee';
     ctx.font = '500 20px "JetBrains Mono", monospace';
-    ctx.fillText('DISTRIBUTED TRAINING  /  EXPERIMENT', 44, 39);
+    ctx.fillText('GITHUB  /  DEPLOYED WORK', 44, 39);
 
     ctx.fillStyle = '#f5f7fa';
     ctx.font = '700 54px "Space Grotesk", system-ui, sans-serif';
-    ctx.fillText('Training monitor', 44, 152);
+    ctx.fillText('Live releases', 44, 152);
 
     ctx.font = '500 21px "JetBrains Mono", monospace';
     ctx.fillStyle = '#9ca3af';
-    ctx.fillText('CLIENT', 46, 232);
-    ctx.fillText('LOCAL DATA', 310, 232);
-    ctx.fillText('SIGNAL', 720, 232);
+    ctx.fillText('PROJECT', 46, 232);
+    ctx.fillText('HOSTING', 350, 232);
+    ctx.fillText('TELEMETRY', 720, 232);
 
-    for (const [idx, name, data] of [[0, 'Client A', 'PDF documents'], [1, 'Client B', 'Iris dataset']]) {
+    for (const [idx, name, data] of [[0, 'Smart CMS', 'Render · Flask'], [1, 'ECET 2026', 'Vercel · React']]) {
       const y = 290 + idx * 102;
       ctx.fillStyle = '#272b33';
       ctx.fillRect(44, y - 28, 936, 1);
@@ -827,7 +794,7 @@ if (dialog) {
       ctx.fillText(name, 46, y + 22);
       ctx.fillStyle = '#d1d5db';
       ctx.font = '26px "Manrope", system-ui, sans-serif';
-      ctx.fillText(data, 310, y + 22);
+      ctx.fillText(data, 350, y + 22);
 
       ctx.strokeStyle = idx === 0 ? '#22d3ee' : '#34d399';
       ctx.lineWidth = 2.8;
@@ -844,7 +811,7 @@ if (dialog) {
     ctx.fillRect(46, 536, 10, 10);
     ctx.fillStyle = '#d1d5db';
     ctx.font = '500 22px "JetBrains Mono", monospace';
-    ctx.fillText('SERVER AGGREGATION PENDING', 72, 549);
+    ctx.fillText('PRODUCTION BUILDS ONLINE', 72, 549);
 
     const tex = new THREE.CanvasTexture(panel);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -1834,11 +1801,11 @@ if (dialog) {
       alt: 'AI-assisted structured complaint drafting workflow snapshot'
     },
     {
-      text: 'Studying CPU worker federation and offline-first React systems at MJCET.',
-      tag: 'ACADEMIC OS',
-      detailKey: 'atracker',
-      img: './assets/projects/atracker-analytics.webp',
-      alt: 'Academic OS analytics and study tracking dashboard snapshot'
+      text: 'Comparing live TG ECET college cutoffs and feasibility margins on Vercel.',
+      tag: 'ECET 2026',
+      detailKey: 'tracker',
+      img: './assets/projects/ecet-tracker-desktop.webp',
+      alt: 'ECET Counselling 2026 live React application deployed on Vercel'
     }
   ];
   const noteMessages = noteItems.map(n => n.text);
@@ -2036,6 +2003,7 @@ if (dialog) {
   const syncTitleEl = document.getElementById('cf-sync-title');
   const syncMetaEl = document.getElementById('cf-sync-meta');
   const dockInspectBtn = document.getElementById('cf-dock-inspect');
+  const dockLiveBtn = document.getElementById('cf-dock-live');
   const dockRepoBtn = document.getElementById('cf-dock-repo');
   const dotBtns = [...root.querySelectorAll('[data-cf-dot]')];
 
@@ -2043,6 +2011,7 @@ if (dialog) {
     title: c.querySelector('.case__name')?.textContent.trim() || 'Project',
     meta: c.querySelector('.case__tag')?.textContent.trim() || '',
     repo: c.dataset.repo || '',
+    live: c.dataset.live || '',
     trigger: c.querySelector('.case__trigger')
   }));
 
@@ -2069,6 +2038,16 @@ if (dialog) {
     if (syncIndexEl) syncIndexEl.textContent = `${String(i + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
     if (syncTitleEl) syncTitleEl.textContent = cardMeta[i].title;
     if (syncMetaEl) syncMetaEl.textContent = cardMeta[i].meta;
+    if (dockLiveBtn) {
+      const live = cardMeta[i].live;
+      if (live) {
+        dockLiveBtn.href = live;
+        dockLiveBtn.hidden = false;
+      } else {
+        dockLiveBtn.hidden = true;
+        dockLiveBtn.removeAttribute('href');
+      }
+    }
     if (dockRepoBtn) {
       const repo = cardMeta[i].repo;
       if (repo) {
@@ -2094,7 +2073,12 @@ if (dialog) {
 
   function renderCoverflow() {
     const w = Math.max(300, stage.clientWidth || 1000);
-    const spreadX = w < 640 ? clamp(w * 0.56, 150, 240) : clamp(w * 0.28, 220, 340);
+    const twoCardCompact = cards.length <= 2;
+    const spreadX = w < 640
+      ? clamp(w * 0.56, 150, 240)
+      : twoCardCompact
+        ? clamp(w * 0.25, 220, 310)
+        : clamp(w * 0.28, 220, 340);
     const depthZ = w < 640 ? 95 : clamp(w * 0.14, 110, 170);
     const maxRot = w < 640 ? 40 : 48;
 

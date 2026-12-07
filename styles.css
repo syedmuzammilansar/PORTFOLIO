@@ -1991,6 +1991,8 @@
     font-size: 11.5px;
     font-weight: 500;
     letter-spacing: 0.03em;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   #work .case__media {
@@ -2205,6 +2207,7 @@
 
   #work .cf-dock__actions {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
   }
@@ -2224,7 +2227,13 @@
     cursor: pointer;
   }
 
-  #work .cf-dock__repo[hidden] {
+  #work .cf-dock__live {
+    color: var(--accent-2);
+    border-color: color-mix(in srgb, var(--accent-2) 48%, var(--border));
+  }
+
+  #work .cf-dock__repo[hidden],
+  #work .cf-dock__live[hidden] {
     display: none;
   }
 
@@ -2383,6 +2392,12 @@
       radial-gradient(circle at 50% 28%, rgba(52, 211, 153, 0.14), transparent 60%),
       linear-gradient(160deg, #0c141a 0%, #111922 100%);
     pointer-events: none;
+  }
+
+  #again .partner__diagram svg {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
   }
 
   #again .partner__card::after {
@@ -2803,6 +2818,10 @@
 
     #studio .shot {
       position: absolute;
+    }
+
+    #studio .shot--tall {
+      aspect-ratio: 3 / 4;
     }
 
     #studio .shot:nth-child(1) {
@@ -3571,6 +3590,23 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+  }
+
+  dialog#project-dialog .dialog-live-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-decoration: none;
+    color: var(--accent-2);
+    border-color: color-mix(in srgb, var(--accent-2) 48%, var(--border));
+  }
+
+  dialog#project-dialog .dialog-live-btn[hidden] {
+    display: none;
   }
 
   dialog#project-dialog .dialog-step__btn {
