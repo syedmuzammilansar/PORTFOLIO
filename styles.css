@@ -192,6 +192,11 @@
     transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .m-shiny-btn[hidden],
+  .m-btn[hidden] {
+    display: none;
+  }
+
   /* Cursor-following border illumination (inactive when cursor leaves) */
   .m-shiny-btn::before {
     content: "";
@@ -801,53 +806,9 @@
     }
   }
 
-  #navigation .nav__actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  #navigation .nav__cmdk {
-    min-height: 44px;
-    padding: 0 13px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--muted-1);
-    flex-shrink: 0;
-  }
-
-  #navigation .nav__cmdk .m-btn__label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  #navigation .nav__kbd {
-    padding: 2px 6px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(8, 9, 11, 0.72);
-    color: var(--accent-1);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.2;
-  }
-
   #navigation .nav__cta {
     flex-shrink: 0;
     white-space: nowrap;
-  }
-
-  @media (min-width: 900px) and (max-width: 1120px) {
-    #navigation .nav__cmdk-label {
-      display: none;
-    }
-
-    #navigation .nav__cmdk {
-      padding: 0 10px;
-    }
   }
 
   @media (min-width: 900px) and (max-width: 1023px) {
@@ -857,13 +818,13 @@
     }
 
     #navigation .nav__links a {
-      padding: 0 10px;
-      font-size: 13px;
+      padding: 0 11px;
+      font-size: 13.5px;
       gap: 5px;
     }
 
     #navigation .nav__cta {
-      padding: 0 14px;
+      padding: 0 15px;
       font-size: 14px;
     }
   }
@@ -917,7 +878,7 @@
 
   @media (max-width: 899px) {
     #navigation .nav__links,
-    #navigation .nav__actions {
+    #navigation .nav__cta {
       display: none;
     }
 
@@ -1050,29 +1011,6 @@
 
   #hero .ea-slash {
     color: var(--ea-accent);
-  }
-
-  #hero .ea-splash-skip {
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 999px;
-    border: 1px solid var(--ea-border);
-    background: rgba(17, 19, 23, 0.88);
-    color: var(--ea-muted);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-
-  #hero .ea-splash-skip:hover,
-  #hero .ea-splash-skip:focus-visible {
-    color: var(--ea-ink);
-    border-color: var(--ea-accent);
-    outline: none;
   }
 
   #hero .ea-splash-center {
@@ -1785,8 +1723,7 @@
 
     #statement .ea-letter-sheet,
     #statement .ea-letter-packet,
-    dialog#project-dialog,
-    dialog#cmdk-dialog {
+    dialog#project-dialog {
       transition: none !important;
     }
   }
@@ -2317,11 +2254,13 @@
   }
 
   #again .again__head {
+    position: relative;
+    z-index: 4;
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     justify-content: space-between;
-    gap: 16px 40px;
+    gap: 12px 32px;
   }
 
   #again .again__lead {
@@ -2334,21 +2273,21 @@
     flex-wrap: wrap;
     gap: 8px;
     flex-basis: 100%;
-    margin-top: 8px;
+    margin-top: 2px;
   }
 
   #again .again__chip {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 40px;
-    padding: 6px 14px;
+    min-height: 36px;
+    padding: 4px 12px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    background: rgba(8, 9, 11, 0.72);
+    background: rgba(8, 9, 11, 0.82);
     color: var(--foreground);
     font-family: var(--font-2);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
     cursor: pointer;
     transition: border-color 0.2s ease, transform 0.16s ease;
@@ -3164,8 +3103,7 @@
 
   #contact .contact__copy-btn,
   #contact .contact__copy-msg,
-  #footer .footer__copy-btn,
-  #footer .footer__cmdk-btn {
+  #footer .footer__copy-btn {
     min-height: 44px;
     padding: 0 16px;
     font-size: 13px;
@@ -3594,154 +3532,6 @@
     min-width: 56px;
     text-align: center;
   }
-
-  /* Quick Command Palette (Ctrl+K / Cmd+K) */
-  dialog#cmdk-dialog {
-    margin: min(12svh, 96px) auto auto;
-    max-width: min(600px, calc(100vw - 24px));
-    width: 100%;
-    padding: 0;
-    border-radius: 18px;
-    border: 1px solid color-mix(in srgb, var(--accent-1) 30%, var(--border));
-    background: var(--surface-1);
-    color: var(--foreground);
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(-10px) scale(0.985);
-    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.2s allow-discrete, display 0.2s allow-discrete;
-  }
-
-  dialog#cmdk-dialog[open] {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  @starting-style {
-    dialog#cmdk-dialog[open] {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.985);
-    }
-  }
-
-  dialog#cmdk-dialog::backdrop {
-    background: rgba(8, 9, 11, 0.78);
-  }
-
-  dialog#cmdk-dialog .cmdk__head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-2);
-  }
-
-  dialog#cmdk-dialog .cmdk__icon {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-    fill: none;
-    stroke: var(--accent-1);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-  }
-
-  dialog#cmdk-dialog .cmdk__input {
-    flex: 1 1 auto;
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    color: var(--foreground);
-    font-family: var(--font-2);
-    font-size: 15px;
-    outline: none;
-  }
-
-  dialog#cmdk-dialog .cmdk__input::placeholder {
-    color: var(--muted-2);
-  }
-
-  dialog#cmdk-dialog .cmdk__esc {
-    min-height: 32px;
-    padding: 4px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface-1);
-    color: var(--muted-2);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    cursor: pointer;
-  }
-
-  dialog#cmdk-dialog .cmdk__esc:hover {
-    border-color: var(--accent-1);
-    color: var(--foreground);
-  }
-
-  dialog#cmdk-dialog .cmdk__list {
-    max-height: min(56svh, 420px);
-    overflow-y: auto;
-    padding: 8px;
-    display: grid;
-    gap: 2px;
-  }
-
-  dialog#cmdk-dialog .cmdk__item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: background-color 0.14s ease, border-color 0.14s ease;
-  }
-
-  dialog#cmdk-dialog .cmdk__item.is-selected {
-    background: rgba(34, 211, 238, 0.1);
-    border-color: rgba(34, 211, 238, 0.34);
-  }
-
-  dialog#cmdk-dialog .cmdk__left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  dialog#cmdk-dialog .cmdk__group {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent-2);
-    flex-shrink: 0;
-    min-width: 68px;
-  }
-
-  dialog#cmdk-dialog .cmdk__label {
-    font-size: 14px;
-    color: var(--foreground);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  dialog#cmdk-dialog .cmdk__hint {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted-2);
-    flex-shrink: 0;
-  }
-
-  dialog#cmdk-dialog .cmdk__empty {
-    padding: 24px 12px;
-    text-align: center;
-    color: var(--muted-2);
-    font-size: 14px;
-  }
 }
 
 /* ==========================================================================
@@ -4074,7 +3864,7 @@
       height: 100svh;
       min-height: 560px;
       overflow: clip;
-      padding-top: clamp(84px, 13svh, 120px);
+      padding-top: clamp(76px, 9.5svh, 96px);
     }
 
     [data-8b-live] #again .again__swing {
