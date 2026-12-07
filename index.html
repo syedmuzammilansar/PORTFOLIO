@@ -130,9 +130,6 @@
                         <canvas class="model-surface" id="hero-canvas" aria-hidden="true"></canvas>
                         <span class="hero__model-status" id="model-status" role="status" aria-live="polite">Loading 3D workstation…</span>
                       </div>
-                      <div class="hero__stage-ui">
-                        <button type="button" class="m-shiny-btn hero__reset-btn" id="hero-reset-btn"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Reset 3D view</span></button>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -1667,7 +1664,6 @@
       const stageHost = document.getElementById('hero-model');
       const canvas = document.getElementById('hero-canvas');
       const statusEl = document.getElementById('model-status');
-      const resetBtn = document.getElementById('hero-reset-btn');
       if (!stageHost || !canvas) return;
 
       function createScreenTexture() {
@@ -1866,12 +1862,6 @@
         resizeCanvas();
 
         controls.addEventListener('change', () => { needsRender = true; });
-        resetBtn?.addEventListener('click', () => {
-          controls.reset();
-          yaw = 0;
-          pitch = 0;
-          needsRender = true;
-        });
 
         stageHost.addEventListener('keydown', e => {
           if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home'].includes(e.key)) return;

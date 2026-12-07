@@ -1183,32 +1183,6 @@
     height: 100%;
   }
 
-  #hero .hero__stage-ui {
-    position: absolute;
-    inset: auto 0 10px 0;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-  }
-
-  #hero .hero__aperture:hover .hero__stage-ui,
-  #hero .hero__aperture:focus-within .hero__stage-ui {
-    opacity: 1;
-  }
-
-  #hero .hero__reset-btn {
-    pointer-events: auto;
-    min-height: 44px;
-    padding: 0 14px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    line-height: 1;
-  }
-
   #hero .hero__model-status {
     position: absolute;
     inset: 0;
