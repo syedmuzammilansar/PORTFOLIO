@@ -65,6 +65,7 @@
 html {
   text-size-adjust: 100%;
   scroll-behavior: auto;
+  scroll-padding-top: 92px;
   scrollbar-color: var(--border) var(--background);
 }
 
@@ -130,6 +131,10 @@ input[type="radio"],
 :focus-visible {
   outline: 3px solid var(--accent-1);
   outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .visually-hidden {

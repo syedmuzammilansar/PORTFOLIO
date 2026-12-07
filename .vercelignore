@@ -1,10 +1,13 @@
 .agents
+.fast
 skills-lock.json
 vendor/string-tune
 .git
 .playwright-cli
 .hallmark
 annnimate-starter-pack
+_headers
+README.md
 *.log
 .env
 .env.*

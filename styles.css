@@ -423,6 +423,8 @@
     align-items: center;
     gap: 0.45em;
     min-height: 44px;
+    max-width: 100%;
+    min-width: 0;
     font-family: var(--font-2);
     font-size: clamp(17px, 1.45vw, 21px);
     font-weight: 600;
@@ -434,6 +436,8 @@
 
   .m-link__label {
     position: relative;
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding-block: 3px;
   }
 
@@ -652,7 +656,7 @@
     white-space: nowrap;
     font-family: var(--font-1);
     font-size: 25px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1;
     letter-spacing: -0.05em;
   }
@@ -866,7 +870,7 @@
     min-height: 48px;
     font-family: var(--font-1);
     font-size: clamp(38px, 11vw, 72px);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.05em;
     text-decoration: none;
@@ -949,6 +953,11 @@
     z-index: 2;
   }
 
+  main#main > section[id],
+  footer#footer {
+    scroll-margin-top: 92px;
+  }
+
   #hero .ea-wrap {
     width: var(--ea-w);
     margin-inline: auto;
@@ -959,7 +968,7 @@
     position: absolute;
     inset: 0;
     z-index: 25;
-    display: flex;
+    display: none;
     flex-direction: column;
     padding-top: var(--ea-nav-clear);
     background: var(--ea-bg);
@@ -974,6 +983,10 @@
       #000 var(--ea-hole, 0px)
     );
     cursor: pointer;
+  }
+
+  [data-8b-splash="1"] #hero .ea-splash:not([hidden]) {
+    display: flex;
   }
 
   #hero .ea-splash[hidden] {
@@ -1300,8 +1313,8 @@
   }
 
   #statement .ea-note-pill {
-    min-height: 32px;
-    padding: 4px 12px;
+    min-height: 44px;
+    padding: 6px 14px;
     border-radius: 999px;
     border: 1px solid var(--ea-border);
     background: rgba(8, 9, 11, 0.55);
@@ -1332,7 +1345,7 @@
     display: grid;
     place-items: center;
     padding: 6px 14px;
-    border: 1px solid rgba(34, 211, 238, 0.45);
+    border: 1px solid rgba(34, 211, 238, 0.58);
     border-radius: 999px;
     color: var(--ea-accent);
     font-family: var(--font-mono);
@@ -1340,7 +1353,7 @@
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    opacity: 0.45;
+    opacity: 0.9;
     transform: rotate(4deg);
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
   }
@@ -1411,8 +1424,8 @@
 
   #statement .ea-note-tab,
   #statement .ea-note-inspect {
-    min-height: 36px;
-    padding: 5px 12px;
+    min-height: 44px;
+    padding: 6px 14px;
     border-radius: 999px;
     border: 1px solid var(--ea-border);
     background: rgba(8, 9, 11, 0.48);
@@ -2162,7 +2175,7 @@
     position: relative;
     display: inline-grid;
     place-items: center;
-    min-width: 28px;
+    min-width: 44px;
     min-height: 44px;
     padding: 0 4px;
     border: 0;
@@ -2211,6 +2224,10 @@
     cursor: pointer;
   }
 
+  #work .cf-dock__repo[hidden] {
+    display: none;
+  }
+
   @media (min-width: 760px) {
     #work .work__coverflow {
       --cf-card-w: clamp(380px, 50vw, 560px);
@@ -2250,7 +2267,7 @@
 
   #again .again__stage {
     position: relative;
-    padding: calc(var(--space-2) * 0.7) var(--space-1) var(--space-2);
+    padding: max(92px, calc(var(--space-2) * 0.7)) var(--space-1) var(--space-2);
   }
 
   #again .again__head {
@@ -2280,8 +2297,8 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 36px;
-    padding: 4px 12px;
+    min-height: 44px;
+    padding: 6px 14px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     background: rgba(8, 9, 11, 0.82);
@@ -2424,7 +2441,7 @@
   /* Capabilities Stacked Deck (#capabilities) */
   #capabilities {
     position: relative;
-    padding: calc(var(--space-2) * 0.6) var(--space-1) var(--space-2);
+    padding: max(92px, calc(var(--space-2) * 0.6)) var(--space-1) var(--space-2);
     background: rgba(23, 26, 31, 0.82);
     color: var(--foreground);
     border-top: 1px solid var(--border-subtle);
@@ -2727,6 +2744,8 @@
     display: grid;
     align-content: start;
     gap: 18px;
+    min-width: 0;
+    max-width: 100%;
     padding-top: 24px;
   }
 
@@ -2756,8 +2775,30 @@
     }
 
     #studio .studio__collage {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    #studio .shot--wide {
+      grid-column: span 2;
+      aspect-ratio: 3 / 2;
+    }
+
+    #studio .shot--tall {
+      grid-column: span 2;
+      aspect-ratio: 4 / 3;
+    }
+
+    #studio .studio__roles {
+      grid-column: 1 / -1;
+      padding-top: 28px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    #studio .studio__collage {
       display: block;
-      aspect-ratio: 1.85 / 1;
+      aspect-ratio: 1.68 / 1;
     }
 
     #studio .shot {
@@ -2791,14 +2832,14 @@
     #studio .shot:nth-child(5) {
       left: 31%;
       top: 53.3%;
-      width: 36%;
+      width: 34%;
     }
 
     #studio .studio__roles {
       position: absolute;
-      left: 71%;
-      top: 55%;
-      width: 29%;
+      left: 68%;
+      top: 48%;
+      width: 32%;
       padding-top: 0;
     }
   }
@@ -2806,7 +2847,7 @@
   /* Credentials & Notes Section (#journal) */
   #journal {
     position: relative;
-    padding: calc(var(--space-2) * 0.6) var(--space-1) var(--space-2);
+    padding: max(92px, calc(var(--space-2) * 0.6)) var(--space-1) var(--space-2);
     background: rgba(17, 19, 23, 0.82);
     color: var(--foreground);
     border-top: 1px solid var(--border-subtle);
@@ -2890,6 +2931,20 @@
     background: rgba(28, 32, 38, 0.42);
   }
 
+  #journal .story__toggle {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
   #journal .story__copy-row {
     display: flex;
     flex-wrap: wrap;
@@ -2898,8 +2953,8 @@
   }
 
   #journal .story__copy-btn {
-    min-height: 36px;
-    padding: 4px 12px;
+    min-height: 44px;
+    padding: 6px 14px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     background: var(--surface-2);
@@ -3728,8 +3783,8 @@
 }
 
 @keyframes contact-weight {
-  0% { font-weight: 400; }
-  100% { font-weight: 800; }
+  0% { font-weight: 500; }
+  100% { font-weight: 700; }
 }
 
 @keyframes contact-scale {
@@ -3852,72 +3907,74 @@
       padding-bottom: clamp(48px, 8svh, 96px);
     }
 
-    /* Again spinning experience wheel */
-    [data-8b-live] #again {
-      height: calc(100svh + var(--spin, 0px));
-      view-timeline: --again-t1 0px;
-    }
+    /* Again spinning experience wheel (desktop viewports tall enough for sticky wheel) */
+    @media (min-width: 900px) and (min-height: 680px) {
+      [data-8b-live] #again {
+        height: calc(100svh + var(--spin, 0px));
+        view-timeline: --again-t1 0px;
+      }
 
-    [data-8b-live] #again .again__stage {
-      position: sticky;
-      top: 0;
-      height: 100svh;
-      min-height: 560px;
-      overflow: clip;
-      padding-top: clamp(76px, 9.5svh, 96px);
-    }
+      [data-8b-live] #again .again__stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        min-height: 640px;
+        overflow: clip;
+        padding-top: clamp(92px, 11svh, 112px);
+      }
 
-    [data-8b-live] #again .again__swing {
-      position: absolute;
-      left: 50%;
-      top: calc(var(--arc-top, 280px) + var(--radius, 1200px));
-      width: 0;
-      height: 0;
-      margin: 0;
-      animation-name: again-swing-turn, again-swing-rise;
-      animation-range: cover cover 70vh;
-      animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), cubic-bezier(0.3333, 0, 0.6667, 0);
-    }
+      [data-8b-live] #again .again__swing {
+        position: absolute;
+        left: 50%;
+        top: calc(var(--arc-top, 280px) + var(--radius, 1200px));
+        width: 0;
+        height: 0;
+        margin: 0;
+        animation-name: again-swing-turn, again-swing-rise;
+        animation-range: cover cover 70vh;
+        animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), cubic-bezier(0.3333, 0, 0.6667, 0);
+      }
 
-    [data-8b-live] #again .again__wheel {
-      position: absolute;
-      left: 0;
-      top: 0;
-      display: block;
-      width: 0;
-      height: 0;
-      animation-name: again-wheel-turn;
-      animation-range: cover 70vh cover calc(100% - 100vh);
-      animation-timing-function: linear;
-    }
+      [data-8b-live] #again .again__wheel {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: block;
+        width: 0;
+        height: 0;
+        animation-name: again-wheel-turn;
+        animation-range: cover 70vh cover calc(100% - 100vh);
+        animation-timing-function: linear;
+      }
 
-    [data-8b-live] #again .again__head {
-      animation-name: again-head-rise;
-      animation-range: cover cover 70vh;
-      animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1);
-    }
+      [data-8b-live] #again .again__head {
+        animation-name: again-head-rise;
+        animation-range: cover cover 70vh;
+        animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1);
+      }
 
-    [data-8b-live] #again .again__wheel,
-    [data-8b-live] #again .again__swing,
-    [data-8b-live] #again .again__head {
-      animation-timeline: --again-t1;
-      animation-fill-mode: both;
-    }
+      [data-8b-live] #again .again__wheel,
+      [data-8b-live] #again .again__swing,
+      [data-8b-live] #again .again__head {
+        animation-timeline: --again-t1;
+        animation-fill-mode: both;
+      }
 
-    [data-8b-live] #again .partner {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 0;
-      height: 0;
-      rotate: calc(var(--i) * var(--step));
-    }
+      [data-8b-live] #again .partner {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        rotate: calc(var(--i) * var(--step));
+      }
 
-    [data-8b-live] #again .partner__card {
-      position: absolute;
-      left: calc(var(--card) / -2);
-      top: calc(var(--radius) * -1);
-      width: var(--card);
+      [data-8b-live] #again .partner__card {
+        position: absolute;
+        left: calc(var(--card) / -2);
+        top: calc(var(--radius) * -1);
+        width: var(--card);
+      }
     }
 
     /* Capabilities sticky stacking deck */
