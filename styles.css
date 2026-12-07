@@ -2290,25 +2290,6 @@
     transition: opacity 0.26s ease;
   }
 
-  /* Jahed cursor-following ambient card glow */
-  #work .cf-spot-glow,
-  .sp-spot-glow {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      340px circle at var(--sp-x) var(--sp-y),
-      rgba(34, 211, 238, 0.22),
-      rgba(52, 211, 153, 0.1) 44%,
-      rgba(22, 78, 99, 0.05) 68%,
-      transparent 82%
-    );
-    opacity: calc(var(--sp-o) + var(--sp-prox) * 0.55);
-    pointer-events: none;
-    transition: opacity 0.28s ease;
-  }
-
   #work .cf-card:not(.is-center) .cf-inspect-btn {
     visibility: hidden;
     pointer-events: none;
@@ -2589,9 +2570,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     #work .cf-spot-border,
-    #work .cf-spot-glow,
-    .sp-spot-border,
-    .sp-spot-glow {
+    .sp-spot-border {
       transition: none;
     }
   }
@@ -2642,10 +2621,6 @@
     aspect-ratio: 4 / 5;
     cursor: pointer;
     transition: border-color 0.28s ease, box-shadow 0.28s ease;
-  }
-
-  #again .partner__card .sp-spot-glow {
-    z-index: 2;
   }
 
   #again .partner__card .sp-spot-border {
@@ -2783,10 +2758,6 @@
     box-shadow: var(--shadow-layered);
     cursor: pointer;
     transition: border-color 0.28s ease, box-shadow 0.28s ease;
-  }
-
-  #capabilities .service .sp-spot-glow {
-    z-index: 1;
   }
 
   #capabilities .service .sp-spot-border {
