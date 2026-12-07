@@ -72,6 +72,9 @@ Syed_Muzammil_Ansar_Portfolio/
 ├── base.css                            # Self-hosted @font-face declarations & base reset
 ├── styles.css                          # Responsive layouts, grid cards & View Timelines
 ├── laptop_acer_nitro_5.glb             # Self-hosted 3D Acer Nitro 5 workstation model
+├── google11449e07c8989d48.html         # Google Search Console site verification file
+├── robots.txt                          # Crawler directives & XML sitemap pointer
+├── sitemap.xml                         # Search engine canonical URL sitemap
 ├── _headers                            # Cloudflare Workers / Netlify HTTP security & cache headers
 ├── vercel.json                         # Alternate Vercel header & caching configuration
 ├── .vercelignore                       # Excludes non-runtime tooling and config files
