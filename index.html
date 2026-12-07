@@ -22,6 +22,7 @@
   </script>
 </head>
 <body class="m-text">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <canvas id="sonar-grid-bg" class="sonar-grid-canvas" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
 
@@ -38,7 +39,10 @@
         <li style="--i: 4; --n: 5;"><a class="m-link-2" href="#journal"><svg class="nav__tab-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 10 6l4 .6-2.9 2.8.7 4-3.8-2-3.8 2 .7-4L2 6.6 6 6z"/></svg><span class="nav__tab-label">Credentials</span></a></li>
       </ul>
     </nav>
-    <a class="m-btn m-shiny-btn nav__cta" href="#contact"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Get in touch</span><svg class="m-shiny-btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
+    <div class="nav__actions">
+      <button class="m-shiny-btn nav__cmdk" id="nav-cmdk-btn" type="button" aria-label="Open quick command palette (Ctrl+K)"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label"><span class="nav__cmdk-label">Jump</span><kbd class="nav__kbd">⌘K</kbd></span></button>
+      <a class="m-btn m-shiny-btn nav__cta" href="#contact"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Get in touch</span><svg class="m-shiny-btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
+    </div>
     <button class="m-shiny-btn nav__menu" id="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Menu</span></button>
     <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
       <div class="menu__top">
@@ -183,21 +187,33 @@
         <div class="statement__widgets" id="statement-widgets">
           <!-- Animated Technical Note Card ("CURRENTLY BUILDING") -->
           <section class="ea-pad" id="ea-tech-note" aria-label="Currently building">
-            <p class="sr-only">Currently building: Grounded agentic workflows and LLM evaluation tooling at FlyRank AI.</p>
-            <div class="ea-pad-inner" aria-hidden="true" id="ea-note-inner">
+            <div class="ea-pad-inner" id="ea-note-inner">
               <div class="ea-letter-sheet" id="ea-note-sheet">
                 <div class="ea-note-head">
                   <p class="ea-letter-eyebrow">CURRENTLY BUILDING</p>
-                  <span class="ea-letter-stamp" id="ea-note-stamp">READY</span>
+                  <div class="ea-note-status">
+                    <button type="button" class="ea-note-pill" id="ea-note-pause" aria-pressed="false">Pause</button>
+                    <span class="ea-letter-stamp" id="ea-note-stamp">READY</span>
+                  </div>
                 </div>
                 <p class="ea-letter-greeting">// dev_focus.log</p>
                 <p class="ea-letter-field ea-letter-read">
-                  <span id="ea-note-text">Grounded agentic workflows and LLM evaluation tooling at FlyRank AI.</span><span class="ea-letter-caret" id="ea-note-caret"></span>
+                  <span id="ea-note-text">Grounded agentic workflows and LLM evaluation tooling at FlyRank AI.</span><span class="ea-letter-caret" id="ea-note-caret" aria-hidden="true"></span>
                 </p>
-                <p class="ea-letter-meta" id="ea-note-counter">NOTE 01 / 03</p>
+                <div class="ea-note-foot">
+                  <div class="ea-note-tabs" role="group" aria-label="Select build log entry">
+                    <button type="button" class="ea-note-tab is-active" data-note-idx="0" aria-pressed="true">01 · FlyRank AI</button>
+                    <button type="button" class="ea-note-tab" data-note-idx="1" aria-pressed="false">02 · Future Interns</button>
+                    <button type="button" class="ea-note-tab" data-note-idx="2" aria-pressed="false">03 · Academic OS</button>
+                  </div>
+                  <button type="button" class="ea-note-inspect" id="ea-note-inspect" data-project="exp-flyrank">Inspect <span aria-hidden="true">-></span></button>
+                </div>
               </div>
-              <div class="ea-letter-packet" id="ea-note-packet" hidden>
-                <p class="ea-letter-eyebrow">BUILD SPEC · <span id="ea-packet-tag">SMART CMS</span></p>
+              <div class="ea-letter-packet" id="ea-note-packet">
+                <div class="ea-packet-head">
+                  <p class="ea-letter-eyebrow">BUILD SPEC · <span id="ea-packet-tag">SMART CMS</span></p>
+                  <button type="button" class="ea-note-pill" id="ea-packet-back">Back to log</button>
+                </div>
                 <div class="ea-packet-card" id="ea-packet-card">
                   <img class="ea-packet-img" id="ea-packet-img" src="./assets/projects/smart-cms-dashboard.webp" width="1440" height="900" alt="Smart College CMS student dashboard build snapshot">
                   <div class="ea-packet-seal" id="ea-packet-seq">01</div>
@@ -397,6 +413,14 @@
             <h2 class="m-text-3" id="again-title" data-8b-motion="rise">Experience<span class="m-dot" aria-hidden="true"></span></h2>
           </div>
           <p class="m-text-5 again__lead">Internships, developer community membership, and engineering job simulations across AI and software teams.</p>
+          <div class="again__timeline" role="group" aria-label="Experience chronological quick inspect">
+            <button type="button" class="again__chip" data-project="exp-flyrank">FlyRank AI <span>Jul 2026+</span></button>
+            <button type="button" class="again__chip" data-project="exp-future">Future Interns <span>Oct 2026+</span></button>
+            <button type="button" class="again__chip" data-project="exp-gdg">GDG MJCET <span>Sep 2026+</span></button>
+            <button type="button" class="again__chip" data-project="exp-innomatics">Innomatics <span>2026</span></button>
+            <button type="button" class="again__chip" data-project="exp-forage-dev">Skyscanner &amp; EA <span>2025</span></button>
+            <button type="button" class="again__chip" data-project="exp-forage-aws">AWS APAC <span>2025</span></button>
+          </div>
         </div>
         <div class="again__swing">
           <ul class="again__wheel">
@@ -707,7 +731,7 @@
         <div class="journal__frame">
           <div class="journal__shot journal__plate" style="--i: 0; --n: 4;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-label="Oracle Agentic AI credential track: orchestration, retrieval, tool calls, and evaluation.">
-              <text class="wa-caption" x="30" y="42">CREDENTIAL 01 / ORACLE</text>
+              <text class="wa-caption" x="30" y="42">ORACLE</text>
               <text class="wa-heading" x="30" y="68">Agentic AI Foundations</text>
               <path class="wa-wire" d="M84 114v136"/>
               <rect class="wa-panel" x="48" y="96" width="264" height="44" rx="8"/>
@@ -724,7 +748,7 @@
           </div>
           <div class="journal__shot journal__plate" style="--i: 1; --n: 4;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-label="Anthropic Claude 101 and Claude AI Fluency dual track architecture.">
-              <text class="wa-caption" x="30" y="42">CREDENTIAL 02 / ANTHROPIC</text>
+              <text class="wa-caption" x="30" y="42">ANTHROPIC</text>
               <text class="wa-heading" x="30" y="68">Claude 101 &amp; AI Fluency</text>
               <path class="wa-wire" d="M180 120v120M76 164h208"/>
               <rect class="wa-paper" x="48" y="102" width="120" height="54" rx="8"/>
@@ -742,7 +766,7 @@
           </div>
           <div class="journal__shot journal__plate" style="--i: 2; --n: 4;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-label="IBM Enterprise Design Thinking paired with five completed DataCamp AI tracks.">
-              <text class="wa-caption" x="30" y="42">CREDENTIAL 03 / IBM &amp; DATACAMP</text>
+              <text class="wa-caption" x="30" y="42">IBM &amp; DATACAMP</text>
               <text class="wa-heading" x="30" y="68">Design Thinking + 5 AI Tracks</text>
               <rect class="wa-paper" x="42" y="96" width="276" height="48" rx="8"/>
               <text class="wa-heading" x="60" y="124">IBM Enterprise Design Thinking</text>
@@ -758,7 +782,7 @@
           </div>
           <div class="journal__shot journal__plate" style="--i: 3; --n: 4;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-label="HCL and GUVI credentials for Google AI Studio speech applications and ChatGPT fundamentals.">
-              <text class="wa-caption" x="30" y="42">CREDENTIAL 04 / HCL &amp; GUVI</text>
+              <text class="wa-caption" x="30" y="42">HCL &amp; GUVI</text>
               <text class="wa-heading" x="30" y="68">AI Studio &amp; Speech Apps</text>
               <rect class="wa-paper" x="42" y="98" width="276" height="68" rx="8"/>
               <text class="wa-heading" x="60" y="125">Google AI Studio + Speech App</text>
@@ -771,25 +795,29 @@
           </div>
         </div>
         <ol class="journal__list">
-          <li class="story" style="--i: 0; --n: 4;">
+          <li class="story is-selected" style="--i: 0; --n: 4;" data-cred-idx="0" tabindex="0" role="button" aria-pressed="true">
             <p class="m-text-6 story__meta"><span>Oracle</span> · Agentic AI Certification · Verified foundation</p>
             <h3 class="m-text-7">Oracle Certified Foundations Associate (Agentic AI)</h3>
             <p class="m-text story__text">Focused on agent orchestration patterns, grounded retrieval, tool-calling loops, and evaluation fundamentals.</p>
           </li>
-          <li class="story" style="--i: 1; --n: 4;">
+          <li class="story" style="--i: 1; --n: 4;" data-cred-idx="1" tabindex="0" role="button" aria-pressed="false">
             <p class="m-text-6 story__meta"><span>Anthropic</span> · Dual Track · Fluency &amp; Workflows</p>
             <h3 class="m-text-7">Claude 101 &amp; Claude AI Fluency for Students</h3>
             <p class="m-text story__text">Structured context design, prompt iteration, code collaboration, and disciplined reasoning workflows using Claude.</p>
           </li>
-          <li class="story" style="--i: 2; --n: 4;">
+          <li class="story" style="--i: 2; --n: 4;" data-cred-idx="2" tabindex="0" role="button" aria-pressed="false">
             <p class="m-text-6 story__meta"><span>IBM &amp; DataCamp</span> · 6 Combined Credentials · 2026</p>
             <h3 class="m-text-7">Enterprise Design Thinking &amp; Five AI Tracks</h3>
             <p class="m-text story__text">User-centered product discovery from IBM paired with five completed DataCamp tracks covering LLMs, ethics, and AI agents.</p>
           </li>
-          <li class="story" style="--i: 3; --n: 4;">
+          <li class="story" style="--i: 3; --n: 4;" data-cred-idx="3" tabindex="0" role="button" aria-pressed="false">
             <p class="m-text-6 story__meta"><span>HCL &amp; GUVI</span> · April 22, 2026 · Certificate Details Only</p>
             <h3 class="m-text-7">Google AI Studio Speech App &amp; ChatGPT Fundamentals</h3>
             <p class="m-text story__text">Completed Build &amp; Deploy Apps with Google AI Studio &amp; Multilingual AI Speech App with Vibe Coding (ID 7Jx71Gb08mw4868D64) and ChatGPT for Everyone (ID 757rrS174568TM5oVg).</p>
+            <div class="story__copy-row">
+              <button type="button" class="story__copy-btn" data-copy-text="7Jx71Gb08mw4868D64" data-copy-label="Copy AI Studio ID">Copy ID: 7Jx71Gb08mw4868D64</button>
+              <button type="button" class="story__copy-btn" data-copy-text="757rrS174568TM5oVg" data-copy-label="Copy ChatGPT ID">Copy ID: 757rrS174568TM5oVg</button>
+            </div>
           </li>
         </ol>
       </div>
@@ -802,23 +830,23 @@
       <div class="faq__list">
         <details class="faq__item" style="--i: 0; --n: 5;">
           <summary class="m-text-7">What roles are you currently looking for?<span class="faq__mark" aria-hidden="true"></span></summary>
-          <p class="m-text faq__answer">I am targeting Software Engineer and AI / ML Engineer internships and collaborative engineering projects where I can build backend APIs, full-stack interfaces, and agentic LLM tools.</p>
+          <div class="faq__panel"><p class="m-text faq__answer">I am targeting Software Engineer and AI / ML Engineer internships and collaborative engineering projects where I can build backend APIs, full-stack interfaces, and agentic LLM tools.</p></div>
         </details>
         <details class="faq__item" style="--i: 1; --n: 5;">
           <summary class="m-text-7">What technologies do you use day to day?<span class="faq__mark" aria-hidden="true"></span></summary>
-          <p class="m-text faq__answer">Python (Flask), modern JavaScript/React/Vite, HTML/CSS, Three.js, PostgreSQL, SQLite/IndexedDB, and applied LLM tooling with Gemini, Claude, and Ollama.</p>
+          <div class="faq__panel"><p class="m-text faq__answer">Python (Flask), modern JavaScript/React/Vite, HTML/CSS, Three.js, PostgreSQL, SQLite/IndexedDB, and applied LLM tooling with Gemini, Claude, and Ollama.</p></div>
         </details>
         <details class="faq__item" style="--i: 2; --n: 5;">
           <summary class="m-text-7">Are the projects shown here built from real source code?<span class="faq__mark" aria-hidden="true"></span></summary>
-          <p class="m-text faq__answer">Yes. Every interface preview and architecture diagram shown on this page reflects my public builds (QQGPT Smart CMS, Academic OS, Distributed Model Training, ECET Tracker, and my interactive 3D Acer Nitro 5 workstation study).</p>
+          <div class="faq__panel"><p class="m-text faq__answer">Yes. Every interface preview and architecture diagram shown on this page reflects my public builds (QQGPT Smart CMS, Academic OS, Distributed Model Training, ECET Tracker, and my interactive 3D Acer Nitro 5 workstation study).</p></div>
         </details>
         <details class="faq__item" style="--i: 3; --n: 5;">
           <summary class="m-text-7">How did you transition from a Diploma to B.E. CSE?<span class="faq__mark" aria-hidden="true"></span></summary>
-          <p class="m-text faq__answer">After completing my Diploma in Computer Science Engineering at QQGPT Polytechnic (2023 to 2026) and taking ECET, I entered Muffakham Jah College of Engineering &amp; Technology (MJCET) via lateral entry in 2026.</p>
+          <div class="faq__panel"><p class="m-text faq__answer">After completing my Diploma in Computer Science Engineering at QQGPT Polytechnic (2023 to 2026) and taking ECET, I entered Muffakham Jah College of Engineering &amp; Technology (MJCET) via lateral entry in 2026.</p></div>
         </details>
         <details class="faq__item" style="--i: 4; --n: 5;">
           <summary class="m-text-7">Where are you based and how do teams reach you?<span class="faq__mark" aria-hidden="true"></span></summary>
-          <p class="m-text faq__answer">I am based in Hyderabad, Telangana, India, available for local roles in Hyderabad as well as remote AI and software engineering internships.</p>
+          <div class="faq__panel"><p class="m-text faq__answer">I am based in Hyderabad, Telangana, India, available for local roles in Hyderabad as well as remote AI and software engineering internships.</p></div>
         </details>
       </div>
     </section>
@@ -830,7 +858,10 @@
       <div class="contact__grid">
         <div class="contact__info">
           <p class="m-text-5 contact__lead">Open to Software Engineering and AI/ML internships, applied LLM builds, and technical collaborations.</p>
-          <a class="contact__mail" href="mailto:syedmuzammilansar@gmail.com"><span>syedmuzammilansar@gmail.com</span></a>
+          <div class="contact__mail-row">
+            <a class="contact__mail" href="mailto:syedmuzammilansar@gmail.com"><span>syedmuzammilansar@gmail.com</span></a>
+            <button type="button" class="m-shiny-btn contact__copy-btn" id="contact-copy-btn" data-copy-text="syedmuzammilansar@gmail.com" data-copy-label="Copy email"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Copy email</span></button>
+          </div>
           <dl class="contact__places">
             <div>
               <dt class="m-text-7">Hyderabad</dt>
@@ -870,6 +901,7 @@
           </label>
           <div class="contact__actions">
             <button class="m-btn m-shiny-btn" type="submit"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Draft email message</span><svg class="m-shiny-btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+            <button class="m-shiny-btn contact__copy-msg" id="contact-copy-msg-btn" type="button"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Copy formatted draft</span></button>
             <p class="m-text contact__status" id="contact-status" role="status" aria-live="polite"></p>
           </div>
         </form>
@@ -902,16 +934,14 @@
         <a class="m-link-2" href="https://www.linkedin.com/in/syed-muzammil-ansar-0095022a7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="m-link-2" href="#faq">FAQ</a>
       </div>
-      <form class="footer__news" id="footer-ping-form" novalidate>
-        <label class="m-text-7" for="quick-email">Copy direct email or start a quick note<span class="m-dot" aria-hidden="true"></span></label>
-        <div class="footer__field">
-          <input class="m-field" id="quick-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Your email address" required>
-          <button class="m-icon" type="submit" aria-label="Send quick email ping">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-          </button>
+      <div class="footer__quick">
+        <p class="m-text-7">Reach out directly<span class="m-dot" aria-hidden="true"></span></p>
+        <div class="footer__quick-actions">
+          <button type="button" class="m-shiny-btn footer__copy-btn" id="footer-copy-email" data-copy-text="syedmuzammilansar@gmail.com" data-copy-label="Copy direct email"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Copy direct email</span></button>
+          <button type="button" class="m-shiny-btn footer__cmdk-btn" id="footer-cmdk-btn"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Command palette (⌘K)</span></button>
         </div>
         <p class="m-text-6 footer__note" id="footer-ping-status" role="status" aria-live="polite">Open to AI Engineering and Software Development internships in 2026.</p>
-      </form>
+      </div>
     </div>
     <div class="footer__legal m-text-6">
       <p>© 2026 Syed Muzammil Ansar</p>
@@ -926,7 +956,22 @@
     <div id="detail-body"></div>
     <div class="dialog-links">
       <a class="m-btn m-shiny-btn" href="https://github.com/Syedmuzzamilansar" target="_blank" rel="noopener noreferrer"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">View GitHub repositories</span><svg class="m-shiny-btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
+      <div class="dialog-step" aria-label="Browse items">
+        <button type="button" class="m-shiny-btn dialog-step__btn" id="detail-prev" aria-label="Previous item"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">← Prev</span></button>
+        <span class="dialog-step__count" id="detail-count">01 / 16</span>
+        <button type="button" class="m-shiny-btn dialog-step__btn" id="detail-next" aria-label="Next item"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Next →</span></button>
+      </div>
     </div>
+  </dialog>
+
+  <dialog id="cmdk-dialog" aria-labelledby="cmdk-title">
+    <h2 id="cmdk-title" class="sr-only">Quick navigation and actions</h2>
+    <div class="cmdk__head">
+      <svg class="cmdk__icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.3 3.3"/></svg>
+      <input class="cmdk__input" id="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to section, inspect project, or run action..." aria-label="Filter sections, projects, and actions">
+      <button type="button" class="cmdk__esc" id="cmdk-close" aria-label="Close command palette">ESC</button>
+    </div>
+    <ul class="cmdk__list" id="cmdk-list" role="listbox" aria-label="Quick navigation commands"></ul>
   </dialog>
 
   <script type="module">
@@ -1347,79 +1392,123 @@
     const dialog = document.getElementById('project-dialog');
     const dialogActionLink = dialog?.querySelector('.dialog-links a');
     const dialogActionLabel = dialogActionLink?.querySelector('.m-btn__label');
+    const dialogPrevBtn = document.getElementById('detail-prev');
+    const dialogNextBtn = document.getElementById('detail-next');
+    const dialogCountEl = document.getElementById('detail-count');
+    const detailKeys = Object.keys(projectDetails);
+    let currentDetailIdx = 0;
     let lastTrigger = null;
+
+    function openProjectDetail(key, triggerEl) {
+      if (!dialog) return;
+      const item = projectDetails[key];
+      if (!item) return;
+      currentDetailIdx = Math.max(0, detailKeys.indexOf(key));
+      if (triggerEl) lastTrigger = triggerEl;
+
+      document.getElementById('detail-cat').textContent = item.category;
+      document.getElementById('detail-title').textContent = item.title;
+      if (dialogCountEl) {
+        dialogCountEl.textContent = `${String(currentDetailIdx + 1).padStart(2, '0')} / ${String(detailKeys.length).padStart(2, '0')}`;
+      }
+      if (dialogActionLink && dialogActionLabel) {
+        const href = item.linkHref || 'https://github.com/Syedmuzzamilansar';
+        const isInternal = href.startsWith('#');
+        dialogActionLink.href = href;
+        dialogActionLabel.textContent = item.linkLabel || 'View GitHub repositories';
+        if (isInternal) {
+          dialogActionLink.removeAttribute('target');
+          dialogActionLink.removeAttribute('rel');
+        } else {
+          dialogActionLink.setAttribute('target', '_blank');
+          dialogActionLink.setAttribute('rel', 'noopener noreferrer');
+        }
+      }
+      const body = document.getElementById('detail-body');
+      body.replaceChildren();
+
+      if (Array.isArray(item.tags) && item.tags.length) {
+        const tagList = document.createElement('ul');
+        tagList.className = 'dialog-tags';
+        for (const t of item.tags) {
+          const li = document.createElement('li');
+          li.className = 'm-badge';
+          li.textContent = t;
+          tagList.append(li);
+        }
+        body.append(tagList);
+      }
+
+      if (item.preview?.src) {
+        const fig = document.createElement('figure');
+        fig.className = 'dialog-preview';
+        fig.title = 'Click to expand or shrink preview';
+        fig.tabIndex = 0;
+        fig.setAttribute('role', 'button');
+        fig.setAttribute('aria-pressed', 'false');
+        const img = document.createElement('img');
+        img.src = item.preview.src;
+        img.alt = item.preview.alt || item.title;
+        img.loading = 'eager';
+        fig.append(img);
+        const toggleZoom = () => {
+          const zoomed = fig.classList.toggle('is-zoomed');
+          fig.setAttribute('aria-pressed', String(zoomed));
+        };
+        fig.addEventListener('click', toggleZoom);
+        fig.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            toggleZoom();
+          }
+        });
+        body.append(fig);
+      }
+
+      if (Array.isArray(item.specs) && item.specs.length) {
+        const specGrid = document.createElement('dl');
+        specGrid.className = 'dialog-specs';
+        for (const row of item.specs) {
+          const cell = document.createElement('div');
+          cell.className = 'dialog-spec';
+          const dt = document.createElement('dt');
+          dt.textContent = row.label;
+          const dd = document.createElement('dd');
+          dd.textContent = row.value;
+          cell.append(dt, dd);
+          specGrid.append(cell);
+        }
+        body.append(specGrid);
+      }
+
+      for (const text of item.paragraphs) {
+        const p = document.createElement('p');
+        p.textContent = text;
+        body.append(p);
+      }
+      if (!dialog.open) {
+        dialog.showModal();
+        dialog.querySelector('.close')?.focus();
+      } else {
+        dialog.scrollTop = 0;
+      }
+    }
+    window.__openProjectDetail = openProjectDetail;
+
     if (dialog) {
       document.querySelectorAll('[data-project]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const item = projectDetails[btn.dataset.project];
-          if (!item) return;
-          lastTrigger = btn;
-          document.getElementById('detail-cat').textContent = item.category;
-          document.getElementById('detail-title').textContent = item.title;
-          if (dialogActionLink && dialogActionLabel) {
-            const href = item.linkHref || 'https://github.com/Syedmuzzamilansar';
-            const isInternal = href.startsWith('#');
-            dialogActionLink.href = href;
-            dialogActionLabel.textContent = item.linkLabel || 'View GitHub repositories';
-            if (isInternal) {
-              dialogActionLink.removeAttribute('target');
-              dialogActionLink.removeAttribute('rel');
-            } else {
-              dialogActionLink.setAttribute('target', '_blank');
-              dialogActionLink.setAttribute('rel', 'noopener noreferrer');
-            }
-          }
-          const body = document.getElementById('detail-body');
-          body.replaceChildren();
-
-          if (Array.isArray(item.tags) && item.tags.length) {
-            const tagList = document.createElement('ul');
-            tagList.className = 'dialog-tags';
-            for (const t of item.tags) {
-              const li = document.createElement('li');
-              li.className = 'm-badge';
-              li.textContent = t;
-              tagList.append(li);
-            }
-            body.append(tagList);
-          }
-
-          if (item.preview?.src) {
-            const fig = document.createElement('figure');
-            fig.className = 'dialog-preview';
-            const img = document.createElement('img');
-            img.src = item.preview.src;
-            img.alt = item.preview.alt || item.title;
-            img.loading = 'eager';
-            fig.append(img);
-            body.append(fig);
-          }
-
-          if (Array.isArray(item.specs) && item.specs.length) {
-            const specGrid = document.createElement('dl');
-            specGrid.className = 'dialog-specs';
-            for (const row of item.specs) {
-              const cell = document.createElement('div');
-              cell.className = 'dialog-spec';
-              const dt = document.createElement('dt');
-              dt.textContent = row.label;
-              const dd = document.createElement('dd');
-              dd.textContent = row.value;
-              cell.append(dt, dd);
-              specGrid.append(cell);
-            }
-            body.append(specGrid);
-          }
-
-          for (const text of item.paragraphs) {
-            const p = document.createElement('p');
-            p.textContent = text;
-            body.append(p);
-          }
-          dialog.showModal();
-          dialog.querySelector('.close')?.focus();
+          openProjectDetail(btn.dataset.project, btn);
         });
       });
+
+      const stepDetail = delta => {
+        if (!detailKeys.length) return;
+        const nextIdx = (currentDetailIdx + delta + detailKeys.length) % detailKeys.length;
+        openProjectDetail(detailKeys[nextIdx], lastTrigger);
+      };
+      dialogPrevBtn?.addEventListener('click', () => stepDetail(-1));
+      dialogNextBtn?.addEventListener('click', () => stepDetail(1));
 
       const closeDialog = () => {
         dialog.close();
@@ -1438,6 +1527,8 @@
       });
       dialog.addEventListener('keydown', e => {
         if (e.key === 'Escape') closeDialog();
+        else if (e.key === 'ArrowLeft' && !e.target.closest('a, button.dialog-preview')) stepDetail(-1);
+        else if (e.key === 'ArrowRight' && !e.target.closest('a, button.dialog-preview')) stepDetail(1);
       });
       dialog.addEventListener('click', e => {
         const b = dialog.getBoundingClientRect();
@@ -1447,7 +1538,7 @@
       });
     }
 
-    /* 7. Interactive Contact & Quick Ping Forms (Strict Input Boundary & Length Hardening) */
+    /* 7. Interactive Contact, Clipboard Copy & Draft Helpers */
     (() => {
       const stripCtrl = s => String(s || '').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/g, '');
       const cleanLine = (s, max = 120) => stripCtrl(s).replace(/[\r\n]+/g, ' ').trim().slice(0, max);
@@ -1457,59 +1548,101 @@
         'Project Collaboration',
         'General Inquiry'
       ]);
+
+      async function writeClipboard(text) {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        return false;
+      }
+      window.__copyPortfolioText = writeClipboard;
+
+      document.querySelectorAll('[data-copy-text]').forEach(btn => {
+        let resetTimer = 0;
+        btn.addEventListener('click', async e => {
+          e.stopPropagation();
+          const val = btn.dataset.copyText || '';
+          if (!val) return;
+          const labelNode = btn.querySelector('.m-btn__label') || btn;
+          const original = btn.dataset.origLabel || labelNode.textContent;
+          btn.dataset.origLabel = original;
+          try {
+            await writeClipboard(val);
+            btn.classList.add('is-copied');
+            labelNode.textContent = 'Copied!';
+            const footerStatus = document.getElementById('footer-ping-status');
+            if (btn.id === 'footer-copy-email' && footerStatus) {
+              footerStatus.textContent = `Copied ${val} to clipboard.`;
+            }
+          } catch {
+            labelNode.textContent = val;
+          }
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            btn.classList.remove('is-copied');
+            labelNode.textContent = original;
+          }, 1800);
+        });
+      });
+
       const form = document.getElementById('contact-form');
       const status = document.getElementById('contact-status');
+      const copyDraftBtn = document.getElementById('contact-copy-msg-btn');
+
+      function readValidatedContact() {
+        if (!form || !status) return null;
+        status.classList.remove('is-error');
+        const safeName = cleanLine(form.name.value, 80);
+        const safeEmail = cleanLine(form.email.value, 120);
+        const safeCompany = cleanLine(form.company.value, 80);
+        const rawTopic = cleanLine(form.topic.value, 60);
+        const safeTopic = ALLOWED_TOPICS.has(rawTopic) ? rawTopic : 'General Inquiry';
+        const safeMessage = stripCtrl(form.message.value).replace(/\r\n?/g, '\n').trim().slice(0, 1200);
+
+        if (!safeName || !safeEmail || !safeMessage) {
+          status.classList.add('is-error');
+          status.textContent = 'Please enter your name, email address, and a short message.';
+          return null;
+        }
+        if (!/^[^\s@]{1,64}@[^\s@]{1,120}\.[^\s@]{2,24}$/.test(safeEmail)) {
+          status.classList.add('is-error');
+          status.textContent = 'Please enter a valid email address so I can reply.';
+          return null;
+        }
+        const subjectText = `[Portfolio] ${safeTopic} from ${safeName}${safeCompany ? ' (' + safeCompany + ')' : ''}`;
+        const bodyText = `From: ${safeName} <${safeEmail}>\nOrganization: ${safeCompany || 'Not specified'}\nTopic: ${safeTopic}\n\n${safeMessage}`;
+        return { safeTopic, subjectText, bodyText };
+      }
+
       if (form && status) {
         form.addEventListener('submit', e => {
           e.preventDefault();
-          status.classList.remove('is-error');
-          const safeName = cleanLine(form.name.value, 80);
-          const safeEmail = cleanLine(form.email.value, 120);
-          const safeCompany = cleanLine(form.company.value, 80);
-          const rawTopic = cleanLine(form.topic.value, 60);
-          const safeTopic = ALLOWED_TOPICS.has(rawTopic) ? rawTopic : 'General Inquiry';
-          const safeMessage = stripCtrl(form.message.value).replace(/\r\n?/g, '\n').trim().slice(0, 1200);
-
-          if (!safeName || !safeEmail || !safeMessage) {
-            status.classList.add('is-error');
-            status.textContent = 'Please enter your name, email address, and a short message.';
-            return;
-          }
-          if (!/^[^\s@]{1,64}@[^\s@]{1,120}\.[^\s@]{2,24}$/.test(safeEmail)) {
-            status.classList.add('is-error');
-            status.textContent = 'Please enter a valid email address so I can reply.';
-            return;
-          }
-          const subject = encodeURIComponent(`[Portfolio] ${safeTopic} from ${safeName}${safeCompany ? ' (' + safeCompany + ')' : ''}`);
-          const body = encodeURIComponent(`From: ${safeName} <${safeEmail}>\nOrganization: ${safeCompany || 'Not specified'}\nTopic: ${safeTopic}\n\n${safeMessage}`);
-          const mailtoUrl = `mailto:syedmuzammilansar@gmail.com?subject=${subject}&body=${body}`;
+          const data = readValidatedContact();
+          if (!data) return;
+          const mailtoUrl = `mailto:syedmuzammilansar@gmail.com?subject=${encodeURIComponent(data.subjectText)}&body=${encodeURIComponent(data.bodyText)}`;
           if (mailtoUrl.length > 1850) {
             status.classList.add('is-error');
-            status.textContent = 'Draft message is too long for a single email link. Please shorten your note slightly.';
+            status.textContent = 'Draft message is too long for a single email link. Use "Copy formatted draft" or shorten your note slightly.';
             return;
           }
-          status.textContent = `Message prepared for syedmuzammilansar@gmail.com (${safeTopic}). Opening email client…`;
+          status.textContent = `Message prepared for syedmuzammilansar@gmail.com (${data.safeTopic}). Opening email client…`;
           window.location.href = mailtoUrl;
         });
       }
 
-      const pingForm = document.getElementById('footer-ping-form');
-      const pingStatus = document.getElementById('footer-ping-status');
-      if (pingForm && pingStatus) {
-        pingForm.addEventListener('submit', e => {
-          e.preventDefault();
-          pingStatus.classList.remove('is-error');
-          const safeVal = cleanLine(pingForm.email.value, 120);
-          if (!safeVal || !/^[^\s@]{1,64}@[^\s@]{1,120}\.[^\s@]{2,24}$/.test(safeVal)) {
-            pingStatus.classList.add('is-error');
-            pingStatus.textContent = 'Enter a valid email address to open a pre-addressed draft.';
-            return;
-          }
-          navigator.clipboard?.writeText('syedmuzammilansar@gmail.com').catch(() => {});
-          pingStatus.textContent = `Copied syedmuzammilansar@gmail.com and prepared quick intro for ${safeVal}.`;
-          window.location.href = `mailto:syedmuzammilansar@gmail.com?subject=${encodeURIComponent('Quick note from ' + safeVal)}`;
-        });
-      }
+      copyDraftBtn?.addEventListener('click', async () => {
+        const data = readValidatedContact();
+        if (!data || !status) return;
+        const formatted = `To: syedmuzammilansar@gmail.com\nSubject: ${data.subjectText}\n\n${data.bodyText}`;
+        try {
+          await writeClipboard(formatted);
+          status.textContent = 'Formatted draft copied — paste directly into Gmail or your email app.';
+        } catch {
+          status.classList.add('is-error');
+          status.textContent = 'Clipboard permission blocked; use Draft email message or copy syedmuzammilansar@gmail.com.';
+        }
+      });
     })();
 
     /* 8. Footer Aperture Fluid Cyan/Emerald Wave Visualizer */
@@ -2619,29 +2752,34 @@
         {
           text: 'Grounded agentic workflows and LLM evaluation tooling at FlyRank AI.',
           tag: 'SMART CMS',
+          detailKey: 'exp-flyrank',
           img: './assets/projects/smart-cms-dashboard.webp',
           alt: 'Smart College CMS student dashboard build snapshot'
         },
         {
           text: 'Designing structured model instructions and prompt workflows at Future Interns.',
           tag: 'PROMPT FLOW',
+          detailKey: 'exp-future',
           img: './assets/projects/smart-cms-submit.webp',
           alt: 'AI-assisted structured complaint drafting workflow snapshot'
         },
         {
           text: 'Studying CPU worker federation and offline-first React systems at MJCET.',
           tag: 'ACADEMIC OS',
+          detailKey: 'atracker',
           img: './assets/projects/atracker-analytics.webp',
           alt: 'Academic OS analytics and study tracking dashboard snapshot'
         }
       ];
       const noteMessages = noteItems.map(n => n.text);
+      const noteInnerEl = document.getElementById('ea-note-inner');
       const noteTextEl = document.getElementById('ea-note-text');
       const noteCaretEl = document.getElementById('ea-note-caret');
       const noteStampEl = document.getElementById('ea-note-stamp');
-      const noteCounterEl = document.getElementById('ea-note-counter');
-      const noteSheetEl = document.getElementById('ea-note-sheet');
-      const notePacketEl = document.getElementById('ea-note-packet');
+      const notePauseBtn = document.getElementById('ea-note-pause');
+      const noteInspectBtn = document.getElementById('ea-note-inspect');
+      const noteTabBtns = [...document.querySelectorAll('[data-note-idx]')];
+      const noteBackBtn = document.getElementById('ea-packet-back');
       const notePacketTagEl = document.getElementById('ea-packet-tag');
       const notePacketImgEl = document.getElementById('ea-packet-img');
       const noteSeqEl = document.getElementById('ea-packet-seq');
@@ -2650,38 +2788,42 @@
       let noteTyped = noteMessages[0].length;
       let noteStage = 'typing';
       let noteTimer = 0;
+      let notePaused = false;
 
       function syncNoteView() {
         const entry = noteItems[noteIdx];
         const msg = entry.text;
-        if (motionQuery.matches) {
-          if (noteTextEl) noteTextEl.textContent = noteMessages[0];
-          if (noteCounterEl) noteCounterEl.textContent = `NOTE 01 / 0${noteMessages.length}`;
-          if (noteStampEl) noteStampEl.className = 'ea-letter-stamp is-ready';
-          if (noteSheetEl) noteSheetEl.hidden = false;
-          if (notePacketEl) notePacketEl.hidden = true;
-          return;
-        }
-        if (noteTextEl) noteTextEl.textContent = msg.slice(0, noteTyped);
-        if (noteCounterEl) noteCounterEl.textContent = `NOTE 0${noteIdx + 1} / 0${noteMessages.length}`;
+        noteTabBtns.forEach((btn, i) => {
+          const active = i === noteIdx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        if (noteInspectBtn) noteInspectBtn.dataset.project = entry.detailKey;
         if (noteSeqEl) noteSeqEl.textContent = `0${noteIdx + 1}`;
         if (notePacketTagEl) notePacketTagEl.textContent = entry.tag;
         if (notePacketImgEl && notePacketImgEl.getAttribute('src') !== entry.img) {
           notePacketImgEl.src = entry.img;
           notePacketImgEl.alt = entry.alt;
         }
+        if (motionQuery.matches) {
+          if (noteTextEl) noteTextEl.textContent = msg;
+          if (noteStampEl) noteStampEl.className = 'ea-letter-stamp is-ready';
+          noteInnerEl?.classList.remove('is-sealing');
+          if (noteCaretEl) noteCaretEl.style.display = 'none';
+          return;
+        }
+        if (noteTextEl) noteTextEl.textContent = msg.slice(0, noteTyped);
         const finished = noteTyped >= msg.length;
         if (noteStampEl) {
           noteStampEl.className = 'ea-letter-stamp' + (finished ? ' is-ready' : '') + (noteStage === 'pressing' ? ' is-pressed' : '');
         }
-        if (noteCaretEl) noteCaretEl.style.display = noteStage === 'typing' ? 'inline-block' : 'none';
-        if (noteSheetEl) noteSheetEl.hidden = noteStage === 'sealing';
-        if (notePacketEl) notePacketEl.hidden = noteStage !== 'sealing';
+        if (noteCaretEl) noteCaretEl.style.display = !notePaused && noteStage === 'typing' ? 'inline-block' : 'none';
+        noteInnerEl?.classList.toggle('is-sealing', noteStage === 'sealing');
       }
 
       function tickNoteLoop() {
         if (noteTimer) window.clearTimeout(noteTimer);
-        if (!statementInView || motionQuery.matches || document.hidden) return;
+        if (!statementInView || notePaused || motionQuery.matches || document.hidden) return;
         const msg = noteMessages[noteIdx];
         let delayMs = EA_MOTION.letter.perCharacter * 1000;
         let nextFn;
@@ -2708,6 +2850,42 @@
         }
         noteTimer = window.setTimeout(nextFn, delayMs);
       }
+
+      noteTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = Number(btn.dataset.noteIdx);
+          if (Number.isNaN(next) || next < 0 || next >= noteItems.length) return;
+          if (noteTimer) window.clearTimeout(noteTimer);
+          noteIdx = next;
+          noteTyped = noteMessages[noteIdx].length;
+          noteStage = 'typing';
+          syncNoteView();
+          if (!notePaused) tickNoteLoop();
+        });
+      });
+
+      notePauseBtn?.addEventListener('click', () => {
+        notePaused = !notePaused;
+        notePauseBtn.setAttribute('aria-pressed', String(notePaused));
+        notePauseBtn.textContent = notePaused ? 'Resume' : 'Pause';
+        if (notePaused) {
+          if (noteTimer) window.clearTimeout(noteTimer);
+          noteTyped = noteMessages[noteIdx].length;
+          noteStage = 'typing';
+          syncNoteView();
+        } else {
+          syncNoteView();
+          tickNoteLoop();
+        }
+      });
+
+      noteBackBtn?.addEventListener('click', () => {
+        if (noteTimer) window.clearTimeout(noteTimer);
+        noteStage = 'typing';
+        noteTyped = noteMessages[noteIdx].length;
+        syncNoteView();
+        if (!notePaused) tickNoteLoop();
+      });
 
       function startInteractiveLoops() {
         if (motionQuery.matches) {
@@ -3629,6 +3807,27 @@
         scrollToTarget(targetY + delta);
       }, { passive: false });
 
+      const progressBar = document.getElementById('scroll-progress');
+      let progressRaf = 0;
+      function updateScrollProgress() {
+        progressRaf = 0;
+        if (!progressBar) return;
+        const total = maxScrollY();
+        const ratio = total > 0 ? clamp((window.scrollY || 0) / total, 0, 1) : 0;
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      function queueProgress() {
+        if (!progressRaf) progressRaf = requestAnimationFrame(updateScrollProgress);
+      }
+
+      window.__scrollToSection = hash => {
+        const target = hash ? document.getElementById(hash.replace(/^#/, '')) : null;
+        if (!target) return;
+        const top = target.getBoundingClientRect().top + (window.scrollY || 0);
+        history.pushState?.(null, '', '#' + target.id);
+        scrollToTarget(top);
+      };
+
       document.addEventListener('click', e => {
         const link = e.target.closest?.('a[href^="#"]');
         if (!link) return;
@@ -3637,20 +3836,224 @@
         const target = document.getElementById(hash.slice(1));
         if (!target) return;
         e.preventDefault();
-        const top = target.getBoundingClientRect().top + (window.scrollY || 0);
-        history.pushState?.(null, '', hash);
-        scrollToTarget(top);
+        window.__scrollToSection(hash);
       });
 
       addEventListener('scroll', () => {
+        queueProgress();
         if (!rafId) {
           curY = targetY = window.scrollY || 0;
         }
       }, { passive: true });
+      addEventListener('resize', queueProgress, { passive: true });
+      updateScrollProgress();
 
       addEventListener('pagehide', () => {
         if (rafId) cancelAnimationFrame(rafId);
+        if (progressRaf) cancelAnimationFrame(progressRaf);
         rafId = 0;
+      });
+    })();
+
+    /* 16. Smooth FAQ Accordion, Interactive Credentials Plates & Command Palette (Cmd+K) */
+    (() => {
+      /* 16a. Smooth WAAPI FAQ Accordion */
+      document.querySelectorAll('#faq details.faq__item').forEach(details => {
+        const summary = details.querySelector('summary');
+        const panel = details.querySelector('.faq__panel');
+        if (!summary || !panel) return;
+        let anim = null;
+        let closing = false;
+        let expanding = false;
+
+        summary.addEventListener('click', e => {
+          if (motionQuery.matches) return;
+          e.preventDefault();
+          details.style.overflow = 'hidden';
+          if (closing || !details.open) {
+            anim?.cancel();
+            closing = false;
+            expanding = true;
+            const startH = `${details.offsetHeight}px`;
+            details.open = true;
+            requestAnimationFrame(() => {
+              const endH = `${summary.offsetHeight + panel.scrollHeight}px`;
+              anim = details.animate({ height: [startH, endH] }, { duration: 280, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+              anim.onfinish = () => { expanding = false; details.style.height = ''; details.style.overflow = ''; anim = null; };
+              anim.oncancel = () => { expanding = false; };
+            });
+          } else if (expanding || details.open) {
+            anim?.cancel();
+            expanding = false;
+            closing = true;
+            const startH = `${details.offsetHeight}px`;
+            const endH = `${summary.offsetHeight}px`;
+            anim = details.animate({ height: [startH, endH] }, { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+            anim.onfinish = () => { details.open = false; closing = false; details.style.height = ''; details.style.overflow = ''; anim = null; };
+            anim.oncancel = () => { closing = false; };
+          }
+        });
+      });
+
+      /* 16b. Interactive Credential Plate Selector (#journal) */
+      const journalStories = [...document.querySelectorAll('#journal .story[data-cred-idx]')];
+      const journalPlates = [...document.querySelectorAll('#journal .journal__plate')];
+      function selectCredential(idx) {
+        journalStories.forEach((row, i) => {
+          const active = i === idx;
+          row.classList.toggle('is-selected', active);
+          row.setAttribute('aria-pressed', String(active));
+        });
+        journalPlates.forEach((plate, i) => {
+          plate.classList.toggle('is-active-plate', i === idx);
+        });
+      }
+      if (journalStories.length && journalPlates.length) {
+        selectCredential(0);
+        journalStories.forEach(row => {
+          const activate = () => selectCredential(Number(row.dataset.credIdx) || 0);
+          row.addEventListener('click', e => {
+            if (e.target.closest('button, a')) return;
+            activate();
+          });
+          row.addEventListener('keydown', e => {
+            if (e.target.closest('button, a')) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
+      }
+
+      /* 16c. Raycast-style Command Palette (Ctrl+K / Cmd+K) */
+      const cmdkDialog = document.getElementById('cmdk-dialog');
+      const cmdkInput = document.getElementById('cmdk-input');
+      const cmdkList = document.getElementById('cmdk-list');
+      const cmdkClose = document.getElementById('cmdk-close');
+      const navCmdkBtn = document.getElementById('nav-cmdk-btn');
+      const footerCmdkBtn = document.getElementById('footer-cmdk-btn');
+      if (!cmdkDialog || !cmdkInput || !cmdkList) return;
+
+      const cmdItems = [
+        { group: 'Sections', label: 'Hero & 3D Workstation', hint: '#hero', run: () => window.__scrollToSection?.('#hero') },
+        { group: 'Sections', label: 'Currently Building Log', hint: '#statement', run: () => window.__scrollToSection?.('#statement') },
+        { group: 'Sections', label: 'Selected Work Carousel', hint: '#work', run: () => window.__scrollToSection?.('#work') },
+        { group: 'Sections', label: 'Experience Timeline', hint: '#again', run: () => window.__scrollToSection?.('#again') },
+        { group: 'Sections', label: 'Capabilities & Stack', hint: '#capabilities', run: () => window.__scrollToSection?.('#capabilities') },
+        { group: 'Sections', label: 'How I Build (Process)', hint: '#method', run: () => window.__scrollToSection?.('#method') },
+        { group: 'Sections', label: 'Profile & Education', hint: '#studio', run: () => window.__scrollToSection?.('#studio') },
+        { group: 'Sections', label: 'Credentials & Certificates', hint: '#journal', run: () => window.__scrollToSection?.('#journal') },
+        { group: 'Sections', label: 'Fair Questions (FAQ)', hint: '#faq', run: () => window.__scrollToSection?.('#faq') },
+        { group: 'Sections', label: 'Contact & Draft Inquiry', hint: '#contact', run: () => window.__scrollToSection?.('#contact') },
+        { group: 'Inspect', label: 'Smart College Complaint System', hint: 'Flask · Gemini', run: () => window.__openProjectDetail?.('campus', navCmdkBtn) },
+        { group: 'Inspect', label: 'Distributed Model Training', hint: 'Python Workers', run: () => window.__openProjectDetail?.('training', navCmdkBtn) },
+        { group: 'Inspect', label: 'Academic OS · Semester Tracker', hint: 'Vite · IndexedDB', run: () => window.__openProjectDetail?.('atracker', navCmdkBtn) },
+        { group: 'Inspect', label: 'ECET Tracker', hint: 'GitHub · Vercel', run: () => window.__openProjectDetail?.('tracker', navCmdkBtn) },
+        { group: 'Inspect', label: 'AI Complaint Drafting Flow', hint: 'Prompting · UI', run: () => window.__openProjectDetail?.('drafting', navCmdkBtn) },
+        { group: 'Inspect', label: 'FlyRank AI · Machine Learning Intern', hint: 'Jul 2026+', run: () => window.__openProjectDetail?.('exp-flyrank', navCmdkBtn) },
+        { group: 'Inspect', label: 'Future Interns · Prompt Engineering', hint: 'Oct 2026+', run: () => window.__openProjectDetail?.('exp-future', navCmdkBtn) },
+        { group: 'Inspect', label: 'Innomatics Labs · Agentic AI Intern', hint: '2026', run: () => window.__openProjectDetail?.('exp-innomatics', navCmdkBtn) },
+        { group: 'Actions', label: 'Copy Email (syedmuzammilansar@gmail.com)', hint: 'Clipboard', run: () => window.__copyPortfolioText?.('syedmuzammilansar@gmail.com') },
+        { group: 'Actions', label: 'Open GitHub Profile', hint: 'External', run: () => window.open('https://github.com/Syedmuzzamilansar', '_blank', 'noopener,noreferrer') },
+        { group: 'Actions', label: 'Open LinkedIn Profile', hint: 'External', run: () => window.open('https://www.linkedin.com/in/syed-muzammil-ansar-0095022a7/', '_blank', 'noopener,noreferrer') }
+      ];
+
+      let filtered = cmdItems.slice();
+      let selectedIdx = 0;
+
+      function renderCmdList() {
+        const q = cmdkInput.value.trim().toLowerCase();
+        filtered = q
+          ? cmdItems.filter(it => it.label.toLowerCase().includes(q) || it.group.toLowerCase().includes(q) || it.hint.toLowerCase().includes(q))
+          : cmdItems.slice();
+        selectedIdx = Math.min(selectedIdx, Math.max(0, filtered.length - 1));
+        cmdkList.replaceChildren();
+        if (!filtered.length) {
+          const empty = document.createElement('li');
+          empty.className = 'cmdk__empty';
+          empty.textContent = 'No matching section, project, or action.';
+          cmdkList.append(empty);
+          return;
+        }
+        filtered.forEach((it, idx) => {
+          const li = document.createElement('li');
+          li.className = 'cmdk__item' + (idx === selectedIdx ? ' is-selected' : '');
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', String(idx === selectedIdx));
+          const left = document.createElement('span');
+          left.className = 'cmdk__left';
+          const grp = document.createElement('span');
+          grp.className = 'cmdk__group';
+          grp.textContent = it.group;
+          const lbl = document.createElement('span');
+          lbl.className = 'cmdk__label';
+          lbl.textContent = it.label;
+          left.append(grp, lbl);
+          const hint = document.createElement('span');
+          hint.className = 'cmdk__hint';
+          hint.textContent = it.hint;
+          li.append(left, hint);
+          li.addEventListener('pointerenter', () => {
+            selectedIdx = idx;
+            cmdkList.querySelectorAll('.cmdk__item').forEach((n, j) => {
+              n.classList.toggle('is-selected', j === selectedIdx);
+              n.setAttribute('aria-selected', String(j === selectedIdx));
+            });
+          });
+          li.addEventListener('click', () => runItem(it));
+          cmdkList.append(li);
+        });
+      }
+
+      function runItem(item) {
+        if (!item) return;
+        cmdkDialog.close();
+        requestAnimationFrame(() => item.run());
+      }
+
+      function openCmdk() {
+        cmdkInput.value = '';
+        selectedIdx = 0;
+        renderCmdList();
+        if (!cmdkDialog.open) cmdkDialog.showModal();
+        cmdkInput.focus();
+      }
+
+      navCmdkBtn?.addEventListener('click', openCmdk);
+      footerCmdkBtn?.addEventListener('click', openCmdk);
+      cmdkClose?.addEventListener('click', () => cmdkDialog.close());
+      cmdkInput.addEventListener('input', () => { selectedIdx = 0; renderCmdList(); });
+      cmdkInput.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (filtered.length) {
+            selectedIdx = (selectedIdx + 1) % filtered.length;
+            renderCmdList();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (filtered.length) {
+            selectedIdx = (selectedIdx - 1 + filtered.length) % filtered.length;
+            renderCmdList();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          runItem(filtered[selectedIdx]);
+        }
+      });
+      cmdkDialog.addEventListener('click', e => {
+        const b = cmdkDialog.getBoundingClientRect();
+        if (e.target === cmdkDialog && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) {
+          cmdkDialog.close();
+        }
+      });
+      addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cmdkDialog.open) cmdkDialog.close();
+          else openCmdk();
+        }
       });
     })();
   </script>
