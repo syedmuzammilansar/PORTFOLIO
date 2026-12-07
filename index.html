@@ -221,10 +221,10 @@
           <div>
             <h2 class="m-text-3" id="work-title" data-8b-motion="rise">Selected work<span class="m-dot" aria-hidden="true"></span></h2>
           </div>
-          <p class="m-text-5 work__lead">Full-stack software engineered with Python, Flask, PostgreSQL, and Gemini AI — built on GitHub and deployed live on Render.</p>
+          <p class="m-text-5 work__lead">Full-stack AI web software, machine learning inference APIs, and multithreaded backend systems built on GitHub.</p>
         </div>
-        <div class="work__coverflow work__coverflow--single" id="work-coverflow">
-          <div class="cf-stage" id="cf-stage" role="region" aria-label="Selected flagship project" tabindex="0">
+        <div class="work__coverflow" id="work-coverflow">
+          <div class="cf-stage" id="cf-stage" role="region" aria-roledescription="carousel" aria-label="Selected engineering projects carousel" tabindex="0">
             <ul class="cf-track" id="cf-track">
               <li class="case cf-card is-center" data-cf-index="0" data-repo="https://github.com/syedmuzammilansar/Smart-college-complaint-management-system" data-live="https://smart-college-complaint-management-system.onrender.com">
                 <div class="cf-spotlight-card">
@@ -243,16 +243,82 @@
                   </div>
                 </div>
               </li>
+
+              <li class="case cf-card" data-cf-index="1" data-repo="https://github.com/syedmuzammilansar/iris-fastapi">
+                <div class="cf-spotlight-card">
+                  <div class="cf-spot-border" aria-hidden="true"></div>
+                  <div class="cf-card-head">
+                    <span class="m-badge case__tag">FastAPI · ML API</span>
+                    <button class="m-shiny-btn case__trigger cf-inspect-btn" type="button" data-project="iris" aria-haspopup="dialog" aria-label="Open project details for Iris Classifier FastAPI"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                  </div>
+                  <div class="case__media">
+                    <div class="case__diagram">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 200" role="img" aria-label="Iris FastAPI pipeline: Pydantic schema validation, scikit-learn LogisticRegression inference, and /predict JSON output.">
+                        <path class="wa-wire" d="M108 100h34M224 72h-22q-10 0-10 10v36q0 10 10 10h22M142 100h50"/>
+                        <rect class="wa-panel" x="22" y="66" width="86" height="68" rx="6"/>
+                        <text class="wa-heading" x="65" y="92" text-anchor="middle">Input</text>
+                        <text class="wa-caption" x="65" y="110" text-anchor="middle">4 Features</text>
+                        <text class="wa-caption" x="65" y="124" text-anchor="middle">Pydantic</text>
+                        <circle class="wa-signal" cx="164" cy="100" r="3.5"/>
+                        <rect class="wa-paper" x="224" y="42" width="90" height="50" rx="6"/>
+                        <text class="wa-heading" x="269" y="65" text-anchor="middle">/predict</text>
+                        <text class="wa-caption" x="269" y="82" text-anchor="middle">LogReg ML</text>
+                        <rect class="wa-panel" x="224" y="108" width="90" height="50" rx="6"/>
+                        <text class="wa-heading" x="269" y="131" text-anchor="middle">Response</text>
+                        <text class="wa-caption" x="269" y="148" text-anchor="middle">Species JSON</text>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="case__text">
+                    <h3 class="m-text-4 case__name">Iris Classifier FastAPI</h3>
+                    <p class="m-text-5 case__line">REST prediction service pairing Pydantic validation and scikit-learn LogisticRegression with an HTML inference client.</p>
+                    <p class="cf-card-stack">Python · FastAPI · scikit-learn · Uvicorn</p>
+                  </div>
+                </div>
+              </li>
+
+              <li class="case cf-card" data-cf-index="2" data-repo="https://github.com/syedmuzammilansar/campus-placement-system">
+                <div class="cf-spotlight-card">
+                  <div class="cf-spot-border" aria-hidden="true"></div>
+                  <div class="cf-card-head">
+                    <span class="m-badge case__tag">Java 17 · SQLite</span>
+                    <button class="m-shiny-btn case__trigger cf-inspect-btn" type="button" data-project="placement" aria-haspopup="dialog" aria-label="Open project details for Campus Placement System"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                  </div>
+                  <div class="case__media">
+                    <div class="case__diagram">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 200" role="img" aria-label="Java Campus Placement architecture: Eligibility filtering, Stream CGPA merit ranking, Multithreaded alerts, and SQLite/CSV logging.">
+                        <path class="wa-wire" d="M108 100h34M224 72h-22q-10 0-10 10v36q0 10 10 10h22M142 100h50"/>
+                        <rect class="wa-panel" x="22" y="66" width="86" height="68" rx="6"/>
+                        <text class="wa-heading" x="65" y="92" text-anchor="middle">Students</text>
+                        <text class="wa-caption" x="65" y="110" text-anchor="middle">Streams API</text>
+                        <text class="wa-caption" x="65" y="124" text-anchor="middle">Eligibility</text>
+                        <circle class="wa-pending-lamp" cx="164" cy="100" r="3.5"/>
+                        <rect class="wa-paper" x="224" y="42" width="90" height="50" rx="6"/>
+                        <text class="wa-heading" x="269" y="65" text-anchor="middle">Threads</text>
+                        <text class="wa-caption" x="269" y="82" text-anchor="middle">Async Alerts</text>
+                        <rect class="wa-panel" x="224" y="108" width="90" height="50" rx="6"/>
+                        <text class="wa-heading" x="269" y="131" text-anchor="middle">SQLite</text>
+                        <text class="wa-caption" x="269" y="148" text-anchor="middle">JDBC + CSV</text>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="case__text">
+                    <h3 class="m-text-4 case__name">Campus Placement System</h3>
+                    <p class="m-text-5 case__line">Modular Java recruitment engine automating CGPA eligibility screening, merit ranking, threaded notifications, and SQLite/CSV logs.</p>
+                    <p class="cf-card-stack">Java 17 · SQLite JDBC · Multithreading · Maven</p>
+                  </div>
+                </div>
+              </li>
             </ul>
           </div>
 
-          <div class="cf-dock cf-dock--single" id="cf-dock">
-            <div class="cf-dock__nav" hidden>
+          <div class="cf-dock" id="cf-dock">
+            <div class="cf-dock__nav">
               <button type="button" class="m-shiny-btn cf-nav-btn" id="cf-prev" aria-label="Previous project">
                 <span class="m-shiny-btn__dots" aria-hidden="true"></span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
               </button>
-              <span class="cf-dock__count" id="cf-sync-index">01 / 01</span>
+              <span class="cf-dock__count" id="cf-sync-index">01 / 03</span>
               <button type="button" class="m-shiny-btn cf-nav-btn" id="cf-next" aria-label="Next project">
                 <span class="m-shiny-btn__dots" aria-hidden="true"></span>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8l-4.5 4.5"/></svg>
@@ -262,8 +328,10 @@
               <span class="cf-dock__title" id="cf-sync-title">Smart College Complaint System</span>
               <span class="cf-dock__meta" id="cf-sync-meta">Flask · Render Live</span>
             </div>
-            <div class="cf-dock__dots" id="cf-dots" role="tablist" aria-label="Choose project slide" hidden>
+            <div class="cf-dock__dots" id="cf-dots" role="tablist" aria-label="Choose project slide">
               <button type="button" class="cf-dot is-active" role="tab" data-cf-dot="0" aria-label="Select project 1: Smart College Complaint System" aria-selected="true"></button>
+              <button type="button" class="cf-dot" role="tab" data-cf-dot="1" aria-label="Select project 2: Iris Classifier FastAPI" aria-selected="false"></button>
+              <button type="button" class="cf-dot" role="tab" data-cf-dot="2" aria-label="Select project 3: Campus Placement System" aria-selected="false"></button>
             </div>
             <div class="cf-dock__actions">
               <button type="button" class="m-shiny-btn cf-dock__inspect" id="cf-dock-inspect"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
@@ -296,22 +364,15 @@
             <li class="partner" style="--i: 0; --n: 6;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-flyrank">
                 <span class="sp-spot-border" aria-hidden="true"></span>
-                <div class="partner__diagram">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" role="img" aria-label="FlyRank AI emblem and agentic workflow: Prompt -> Tools -> Verify.">
-                    <circle class="wa-paper" cx="140" cy="30" r="16"/>
-                    <path class="wa-txtline" d="M132 34 140 22l8 12M135 34h10"/>
-                    <text class="wa-caption" x="140" y="60" text-anchor="middle">FLYRANK.AI · AGENT PIPELINE</text>
-                    <path class="wa-wire" d="M80 96h120M140 96v32"/>
-                    <rect class="wa-panel" x="34" y="74" width="92" height="42" rx="6"/>
-                    <text class="wa-heading" x="80" y="100" text-anchor="middle">Prompt</text>
-                    <rect class="wa-panel" x="154" y="74" width="92" height="42" rx="6"/>
-                    <text class="wa-heading" x="200" y="100" text-anchor="middle">Tools</text>
-                    <rect class="wa-paper" x="92" y="128" width="96" height="42" rx="6"/>
-                    <text class="wa-heading" x="140" y="154" text-anchor="middle">Verify</text>
-                    <circle class="wa-signal" cx="140" cy="96" r="4"/>
-                  </svg>
+                <div class="partner__card-top">
+                  <span class="partner__domain">flyrank.ai</span>
+                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-flyrank" aria-label="Inspect FlyRank AI experience details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
                 </div>
-                <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-flyrank" aria-label="Inspect FlyRank AI experience details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                <div class="partner__brand">
+                  <div class="partner__logo-box partner__logo-box--dark">
+                    <img class="partner__logo" src="./assets/logos/flyrank.svg" width="962" height="317" alt="FlyRank AI official logo" loading="lazy">
+                  </div>
+                </div>
                 <div class="partner__text">
                   <span class="m-badge partner__year">Jul 2026 to present</span>
                   <h3 class="m-text-4 partner__name">FlyRank AI</h3>
@@ -322,23 +383,15 @@
             <li class="partner" style="--i: 1; --n: 6;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-future">
                 <span class="sp-spot-border" aria-hidden="true"></span>
-                <div class="partner__diagram">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" role="img" aria-label="Future Interns prompt engineering icon: System spec, JSON guardrail, and validated output.">
-                    <rect class="wa-paper" x="122" y="14" width="36" height="32" rx="7"/>
-                    <path class="wa-txtline" d="M132 34v-10h12M132 30h9"/>
-                    <circle class="wa-pending-lamp" cx="148" cy="24" r="2.5"/>
-                    <text class="wa-caption" x="140" y="60" text-anchor="middle">FUTUREINTERNS.COM · PROMPT SPEC</text>
-                    <rect class="wa-panel" x="40" y="74" width="200" height="94" rx="8"/>
-                    <path class="wa-rule" d="M56 106h168M56 136h168"/>
-                    <text class="wa-caption" x="56" y="96">01 SYSTEM</text>
-                    <text class="wa-heading" x="140" y="96">Constraints</text>
-                    <text class="wa-caption" x="56" y="126">02 SCHEMA</text>
-                    <text class="wa-heading" x="140" y="126">Strict JSON</text>
-                    <circle class="wa-signal" cx="62" cy="152" r="3.5"/>
-                    <text class="wa-heading" x="76" y="156">Validated Output</text>
-                  </svg>
+                <div class="partner__card-top">
+                  <span class="partner__domain">futureinterns.com</span>
+                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-future" aria-label="Inspect Future Interns experience details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
                 </div>
-                <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-future" aria-label="Inspect Future Interns experience details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                <div class="partner__brand">
+                  <div class="partner__logo-box partner__logo-box--light partner__logo-box--square">
+                    <img class="partner__logo" src="./assets/logos/future-interns.png" width="512" height="512" alt="Future Interns official logo" loading="lazy">
+                  </div>
+                </div>
                 <div class="partner__text">
                   <span class="m-badge partner__year">Oct 2026 to present</span>
                   <h3 class="m-text-4 partner__name">Future Interns</h3>
@@ -349,22 +402,16 @@
             <li class="partner" style="--i: 2; --n: 6;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-gdg">
                 <span class="sp-spot-border" aria-hidden="true"></span>
-                <div class="partner__diagram">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" role="img" aria-label="GDG On Campus developer bracket emblem and MJCET Web and AI tracks.">
-                    <path class="wa-binding" d="M122 20 106 31l16 11"/>
-                    <path class="wa-txtline" d="M158 20 174 31l-16 11"/>
-                    <path class="wa-wire" d="M145 17 135 45"/>
-                    <text class="wa-caption" x="140" y="60" text-anchor="middle">GDG ON CAMPUS · MJCET HYD</text>
-                    <rect class="wa-panel" x="34" y="76" width="98" height="44" rx="6"/>
-                    <text class="wa-heading" x="83" y="103" text-anchor="middle">Web Track</text>
-                    <rect class="wa-panel" x="148" y="76" width="98" height="44" rx="6"/>
-                    <text class="wa-heading" x="197" y="103" text-anchor="middle">Applied AI</text>
-                    <rect class="wa-paper" x="64" y="132" width="152" height="36" rx="6"/>
-                    <circle class="wa-signal" cx="84" cy="150" r="3.5"/>
-                    <text class="wa-heading" x="146" y="154" text-anchor="middle">Peer Workshops</text>
-                  </svg>
+                <div class="partner__card-top">
+                  <span class="partner__domain">developers.google.com</span>
+                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-gdg" aria-label="Inspect GDG On Campus experience details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
                 </div>
-                <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-gdg" aria-label="Inspect GDG On Campus experience details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                <div class="partner__brand">
+                  <div class="partner__logo-box partner__logo-box--dark partner__logo-box--stack">
+                    <img class="partner__logo partner__logo--bracket" src="./assets/logos/gdg-bracket.svg" width="128" height="68" alt="Google Developer Groups official emblem" loading="lazy">
+                    <span class="partner__logo-sub">GDG On Campus · MJCET</span>
+                  </div>
+                </div>
                 <div class="partner__text">
                   <span class="m-badge partner__year">Sep 2026 to present</span>
                   <h3 class="m-text-4 partner__name">GDG On Campus</h3>
@@ -375,24 +422,15 @@
             <li class="partner" style="--i: 3; --n: 6;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-innomatics">
                 <span class="sp-spot-border" aria-hidden="true"></span>
-                <div class="partner__diagram">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" role="img" aria-label="Innomatics Research Labs circular emblem and tool-use prototype flow.">
-                    <circle class="wa-panel" cx="140" cy="30" r="16"/>
-                    <circle class="wa-binding" cx="140" cy="30" r="8"/>
-                    <circle class="wa-signal" cx="140" cy="30" r="3"/>
-                    <text class="wa-caption" x="140" y="60" text-anchor="middle">INNOMATICS.IN · LABS</text>
-                    <path class="wa-wire" d="M62 118h156"/>
-                    <rect class="wa-panel" x="30" y="96" width="66" height="44" rx="6"/>
-                    <text class="wa-heading" x="63" y="122" text-anchor="middle">Task</text>
-                    <rect class="wa-paper" x="107" y="96" width="66" height="44" rx="6"/>
-                    <text class="wa-heading" x="140" y="122" text-anchor="middle">Agent</text>
-                    <rect class="wa-panel" x="184" y="96" width="66" height="44" rx="6"/>
-                    <text class="wa-heading" x="217" y="122" text-anchor="middle">API</text>
-                    <circle class="wa-pending-lamp" cx="100" cy="118" r="3"/>
-                    <circle class="wa-signal" cx="180" cy="118" r="3"/>
-                  </svg>
+                <div class="partner__card-top">
+                  <span class="partner__domain">innomatics.in</span>
+                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-innomatics" aria-label="Inspect Innomatics Labs experience details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
                 </div>
-                <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-innomatics" aria-label="Inspect Innomatics Labs experience details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                <div class="partner__brand">
+                  <div class="partner__logo-box partner__logo-box--light">
+                    <img class="partner__logo" src="./assets/logos/innomatics.webp" width="560" height="100" alt="Innomatics Research Labs official logo" loading="lazy">
+                  </div>
+                </div>
                 <div class="partner__text">
                   <span class="m-badge partner__year">Earlier in 2026</span>
                   <h3 class="m-text-4 partner__name">Innomatics Labs</h3>
@@ -403,21 +441,20 @@
             <li class="partner" style="--i: 4; --n: 6;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-forage-dev">
                 <span class="sp-spot-border" aria-hidden="true"></span>
-                <div class="partner__diagram">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" role="img" aria-label="Skyscanner React travel interface and EA C++ debugging simulation marks.">
-                    <path class="wa-binding" d="M124 38a16 16 0 0 1 32 0"/>
-                    <path class="wa-wire" d="M118 38h44"/>
-                    <circle class="wa-signal" cx="140" cy="24" r="3"/>
-                    <text class="wa-caption" x="140" y="60" text-anchor="middle">FORAGE · FRONT-END &amp; C++</text>
-                    <rect class="wa-panel" x="34" y="76" width="212" height="40" rx="6"/>
-                    <circle class="wa-signal" cx="54" cy="96" r="3.5"/>
-                    <text class="wa-heading" x="68" y="100">Skyscanner · React UI</text>
-                    <rect class="wa-paper" x="34" y="128" width="212" height="40" rx="6"/>
-                    <circle class="wa-pending-lamp" cx="54" cy="148" r="3.5"/>
-                    <text class="wa-heading" x="68" y="152">EA · C++ Patch &amp; Spec</text>
-                  </svg>
+                <div class="partner__card-top">
+                  <span class="partner__domain">forage · simulations</span>
+                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-forage-dev" aria-label="Inspect Skyscanner and EA Forage simulation details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
                 </div>
-                <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-forage-dev" aria-label="Inspect Skyscanner and EA Forage simulation details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                <div class="partner__brand">
+                  <div class="partner__brand-dual">
+                    <div class="partner__logo-box partner__logo-box--light partner__logo-box--compact">
+                      <img class="partner__logo" src="./assets/logos/skyscanner.svg" width="1100" height="335" alt="Skyscanner official logo" loading="lazy">
+                    </div>
+                    <div class="partner__logo-box partner__logo-box--dark partner__logo-box--compact">
+                      <img class="partner__logo" src="./assets/logos/ea.svg" width="2225" height="399" alt="Electronic Arts official logo" loading="lazy">
+                    </div>
+                  </div>
+                </div>
                 <div class="partner__text">
                   <span class="m-badge partner__year">Forage · 2025</span>
                   <h3 class="m-text-4 partner__name">Skyscanner &amp; EA</h3>
@@ -428,22 +465,15 @@
             <li class="partner" style="--i: 5; --n: 6;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-forage-aws">
                 <span class="sp-spot-border" aria-hidden="true"></span>
-                <div class="partner__diagram">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" role="img" aria-label="AWS APAC cloud scaling diagram: Load Balancer -> Elastic Beanstalk -> Cost Trade-Off.">
-                    <path class="wa-txtline" d="M122 28c6 6 28 6 36 0"/>
-                    <path class="wa-binding" d="M153 24l6 4-3 6"/>
-                    <text class="wa-caption" x="140" y="60" text-anchor="middle">AWS APAC · CLOUD ARCHITECTURE</text>
-                    <path class="wa-wire" d="M84 96h112M140 96v34"/>
-                    <rect class="wa-panel" x="36" y="76" width="84" height="40" rx="6"/>
-                    <text class="wa-heading" x="78" y="100" text-anchor="middle">Ingress</text>
-                    <rect class="wa-panel" x="160" y="76" width="84" height="40" rx="6"/>
-                    <text class="wa-heading" x="202" y="100" text-anchor="middle">Scale</text>
-                    <rect class="wa-paper" x="64" y="128" width="152" height="40" rx="6"/>
-                    <circle class="wa-signal" cx="84" cy="148" r="3.5"/>
-                    <text class="wa-heading" x="148" y="152" text-anchor="middle">Elastic Beanstalk</text>
-                  </svg>
+                <div class="partner__card-top">
+                  <span class="partner__domain">aws.amazon.com</span>
+                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-forage-aws" aria-label="Inspect AWS APAC Forage simulation details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
                 </div>
-                <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-forage-aws" aria-label="Inspect AWS APAC Forage simulation details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                <div class="partner__brand">
+                  <div class="partner__logo-box partner__logo-box--light partner__logo-box--aws">
+                    <img class="partner__logo" src="./assets/logos/aws.svg" width="304" height="182" alt="Amazon Web Services official logo" loading="lazy">
+                  </div>
+                </div>
                 <div class="partner__text">
                   <span class="m-badge partner__year">Forage · 2025</span>
                   <h3 class="m-text-4 partner__name">AWS APAC</h3>
@@ -788,7 +818,7 @@
         </details>
         <details class="faq__item" style="--i: 2; --n: 5;">
           <summary class="m-text-7">Are the projects shown here built from real source code?<span class="faq__mark" aria-hidden="true"></span></summary>
-          <div class="faq__panel"><p class="m-text faq__answer">Yes. Every interface screenshot shown on this page reflects my live GitHub build — QQGPT Smart College Complaint System (Flask, PostgreSQL, Gemini AI deployed on Render) alongside this interactive 3D Acer Nitro 5 portfolio.</p></div>
+          <div class="faq__panel"><p class="m-text faq__answer">Yes. Every project in Selected Work links directly to my public GitHub source — QQGPT Smart College Complaint System (live on Render), Iris Classifier FastAPI, and the Java/SQLite Campus Placement System — paired with this 3D Acer Nitro 5 portfolio.</p></div>
         </details>
         <details class="faq__item" style="--i: 3; --n: 5;">
           <summary class="m-text-7">How did you transition from a Diploma to B.E. CSE?<span class="faq__mark" aria-hidden="true"></span></summary>
@@ -909,7 +939,7 @@
       <a class="m-shiny-btn dialog-live-btn" id="detail-live-link" href="https://smart-college-complaint-management-system.onrender.com" target="_blank" rel="noopener noreferrer" hidden><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Open Live Demo</span><svg class="m-shiny-btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
       <div class="dialog-step" aria-label="Browse items">
         <button type="button" class="m-shiny-btn dialog-step__btn" id="detail-prev" aria-label="Previous item"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">← Prev</span></button>
-        <span class="dialog-step__count" id="detail-count">01 / 12</span>
+        <span class="dialog-step__count" id="detail-count">01 / 14</span>
         <button type="button" class="m-shiny-btn dialog-step__btn" id="detail-next" aria-label="Next item"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Next →</span></button>
       </div>
     </div>

@@ -180,6 +180,38 @@ const projectDetails = Object.assign(Object.create(null), {
     liveLabel: 'Open Live Demo',
     liveHref: 'https://smart-college-complaint-management-system.onrender.com'
   },
+  iris: {
+    category: 'FastAPI · scikit-learn · Pydantic · Uvicorn',
+    title: 'Iris Classifier FastAPI',
+    tags: ['Python', 'FastAPI', 'LogisticRegression', 'REST API'],
+    specs: [
+      { label: 'Model', value: 'scikit-learn LogisticRegression (80/20 split)' },
+      { label: 'Endpoint', value: 'POST /predict with Pydantic validation' },
+      { label: 'Interface', value: 'Embedded HTML client + Uvicorn Procfile' }
+    ],
+    paragraphs: [
+      'Trains a LogisticRegression classifier on the scikit-learn Iris dataset (random_state=42) and serves real-time flower species predictions over FastAPI.',
+      'Includes strict Pydantic schema validation across four numeric measurements (sepal and petal length/width) and an interactive HTML prediction frontend.'
+    ],
+    linkLabel: 'View repo on GitHub',
+    linkHref: 'https://github.com/syedmuzammilansar/iris-fastapi'
+  },
+  placement: {
+    category: 'Java 17 · SQLite JDBC · Multithreading · Maven',
+    title: 'Campus Placement System',
+    tags: ['Java 17 OOP', 'SQLite JDBC', 'Streams API', 'Multithreading'],
+    specs: [
+      { label: 'Screening', value: 'Lambda @FunctionalInterface eligibility checks' },
+      { label: 'Ranking', value: 'Comparable & Comparator merit sorting' },
+      { label: 'Concurrency', value: 'Synchronized multi-thread alerts + CSV log' }
+    ],
+    paragraphs: [
+      'Modular Java recruitment engine built to help college Training & Placement Officers filter student cohorts across branch, CGPA cutoff, and backlog limits.',
+      'Pairs custom domain exceptions (CutoffNotMetException, BacklogExceededException) with Java Streams grouping, SQLite JDBC persistence, and concurrent notification dispatch.'
+    ],
+    linkLabel: 'View repo on GitHub',
+    linkHref: 'https://github.com/syedmuzammilansar/campus-placement-system'
+  },
   'exp-flyrank': {
     category: 'Jul 2026 to present · Machine Learning Intern',
     title: 'FlyRank AI',
@@ -2059,7 +2091,7 @@ if (dialog) {
       ? clamp(w * 0.56, 150, 240)
       : twoCardCompact
         ? clamp(w * 0.25, 220, 310)
-        : clamp(w * 0.28, 220, 340);
+        : clamp(w * 0.27, 220, 325);
     const depthZ = w < 640 ? 95 : clamp(w * 0.14, 110, 170);
     const maxRot = w < 640 ? 40 : 48;
 
