@@ -3220,6 +3220,20 @@
     color: var(--accent-2);
   }
 
+  #journal .story__verify-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--accent-2);
+    border-color: color-mix(in srgb, var(--accent-2) 42%, var(--border));
+  }
+
+  #journal .story__verify-link:hover {
+    border-color: var(--accent-2);
+    color: var(--foreground);
+  }
+
   #journal .story__meta {
     color: var(--muted-2);
   }
@@ -4872,7 +4886,7 @@
     /* Journal sticky iris reveals (sticky frame only on 2-col desktop) */
     @media (min-width: 900px) {
       [data-8b-live] #journal {
-        timeline-scope: --journal-t2, --journal-t3, --journal-t4;
+        timeline-scope: --journal-t2, --journal-t3, --journal-t4, --journal-t5, --journal-t6;
       }
 
       [data-8b-live] #journal .journal__frame {
@@ -4907,7 +4921,15 @@
         view-timeline: --journal-item, --journal-t4;
       }
 
-      [data-8b-live] #journal .journal__frame > .journal__shot:is(:nth-child(2), :nth-child(3), :nth-child(4)) {
+      [data-8b-live] #journal .journal__list > li:nth-of-type(5) {
+        view-timeline: --journal-item, --journal-t5;
+      }
+
+      [data-8b-live] #journal .journal__list > li:nth-of-type(6) {
+        view-timeline: --journal-item, --journal-t6;
+      }
+
+      [data-8b-live] #journal .journal__frame > .journal__shot:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(5), :nth-child(6)) {
         animation-name: journal-iris;
         animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
         animation-fill-mode: both;
@@ -4925,6 +4947,16 @@
 
       [data-8b-live] #journal .journal__frame > .journal__shot:nth-child(4) {
         animation-timeline: --journal-t4;
+        animation-range: cover 16vh cover 50vh;
+      }
+
+      [data-8b-live] #journal .journal__frame > .journal__shot:nth-child(5) {
+        animation-timeline: --journal-t5;
+        animation-range: cover 16vh cover 50vh;
+      }
+
+      [data-8b-live] #journal .journal__frame > .journal__shot:nth-child(6) {
+        animation-timeline: --journal-t6;
         animation-range: cover 16vh cover 50vh;
       }
     }
