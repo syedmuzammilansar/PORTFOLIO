@@ -5,6 +5,16 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const isSafeHref = (raw, allowHash = false) => {
+  if (typeof raw !== 'string') return false;
+  const trimmed = raw.trim();
+  if (allowHash && /^#[a-zA-Z0-9_-]+$/.test(trimmed)) return true;
+  try {
+    return new URL(trimmed).protocol === 'https:';
+  } catch {
+    return false;
+  }
+};
 
 /* 1. Word-split statement reveal for Onda ink animation */
 (() => {
@@ -30,19 +40,23 @@ function measureScenes() {
 
   const againSection = document.getElementById('again');
   if (againSection) {
-    const radius = Math.max(960, vw * 0.96);
-    const step = clamp(24000 / radius, 15, 22);
+    const isCompact = vw < 900;
     const headEl = againSection.querySelector('.again__head');
     const headBottom = headEl ? Math.ceil(headEl.offsetTop + headEl.offsetHeight) : 0;
-    const availableH = Math.max(260, vh - headBottom - 44);
-    const maxCardWFromH = Math.floor((availableH * 0.82) / 1.25);
-    const cardW = Math.min(390, maxCardWFromH, Math.max(220, vw * 0.25));
-    const cardH = cardW * 1.25;
-    const arcTop = Math.max(headBottom + 24, Math.round(headBottom + (availableH - cardH) * 0.35));
+    const availableH = Math.max(220, vh - headBottom - (isCompact ? 20 : 44));
+    const radius = isCompact ? Math.max(520, vw * 1.45) : Math.max(960, vw * 0.96);
+    const cardW = isCompact
+      ? clamp(Math.floor(Math.min(280, availableH * 0.72, vw * 0.64)), 205, 280)
+      : Math.min(390, Math.floor((availableH * 0.82) / 1.25), Math.max(220, vw * 0.25));
+    const cardH = isCompact ? cardW * 1.08 : cardW * 1.25;
+    const step = isCompact
+      ? clamp(((cardW + 86) / radius) * (180 / Math.PI), 28, 38)
+      : clamp(24000 / radius, 15, 22);
+    const arcTop = Math.max(headBottom + (isCompact ? 14 : 24), Math.round(headBottom + (availableH - cardH) * 0.35));
     const count = againSection.querySelectorAll('.partner').length || 6;
-    const fromDeg = 9.5;
-    const toDeg = -(count - 1) * step + 6;
-    const spin = Math.round(Math.max(1500, vw * 1.45));
+    const fromDeg = isCompact ? 5 : 9.5;
+    const toDeg = -(count - 1) * step + (isCompact ? -4 : 6);
+    const spin = isCompact ? Math.round(Math.max(1100, count * 210)) : Math.round(Math.max(1500, vw * 1.45));
     againSection.style.setProperty('--card', cardW.toFixed(1) + 'px');
     againSection.style.setProperty('--radius', radius.toFixed(1) + 'px');
     againSection.style.setProperty('--step', step.toFixed(3) + 'deg');
@@ -50,8 +64,8 @@ function measureScenes() {
     againSection.style.setProperty('--spin', spin + 'px');
     againSection.style.setProperty('--again-from', fromDeg.toFixed(3) + 'deg');
     againSection.style.setProperty('--again-to', toDeg.toFixed(3) + 'deg');
-    againSection.style.setProperty('--again-swing-r', '9deg');
-    againSection.style.setProperty('--again-swing-y', '48px');
+    againSection.style.setProperty('--again-swing-r', isCompact ? '6deg' : '9deg');
+    againSection.style.setProperty('--again-swing-y', isCompact ? '28px' : '48px');
   }
 
   const footer = document.getElementById('footer');
@@ -85,7 +99,7 @@ if ('IntersectionObserver' in window) {
         }
       }
     },
-    { threshold: 0.08 }
+    { rootMargin: '80px 0px', threshold: 0.01 }
   );
   motionTargets.forEach(el => visObs.observe(el));
   addEventListener('pagehide', () => visObs.disconnect());
@@ -276,34 +290,50 @@ const projectDetails = Object.assign(Object.create(null), {
     linkLabel: 'View LinkedIn profile',
     linkHref: 'https://www.linkedin.com/in/syed-muzammil-ansar-0095022a7/'
   },
-  'exp-forage-dev': {
-    category: 'Forage · 2025 · Virtual Engineering Simulations',
-    title: 'Skyscanner & Electronic Arts',
-    tags: ['React UI', 'Backpack Components', 'C++ Debugging', 'Patch Specs'],
+  'exp-forage-skyscanner': {
+    category: 'JOB SIMULATIONS · Skyscanner via Forage · Dec 2025',
+    title: 'Front-End Software Engineering',
+    tags: ['HTML5 & CSS3', 'JavaScript', 'Backpack Design System', 'Responsive UI'],
     specs: [
-      { label: 'Skyscanner', value: 'Front-End React travel UI task' },
-      { label: 'Electronic Arts', value: 'C++ subsystem bugfix & feature spec' },
-      { label: 'Format', value: 'Self-paced Forage simulations' }
+      { label: 'Program', value: 'Skyscanner via Forage' },
+      { label: 'Date', value: 'Dec 2025' },
+      { label: 'Focus', value: 'Backpack UI components & responsive web' }
     ],
     paragraphs: [
-      'Completed Skyscanner\'s front-end engineering virtual task assembling accessible UI controls with React component libraries.',
-      'Also completed Electronic Arts\' Software Engineering simulation fixing C++ logic bugs and scoping a technical feature proposal.'
+      'Front-End Software Engineering | Skyscanner via Forage | Dec 2025',
+      'Practiced responsive web development with HTML, CSS and JavaScript, using reusable UI components from Skyscanner\'s Backpack design system.'
     ],
     linkLabel: 'View LinkedIn profile',
     linkHref: 'https://www.linkedin.com/in/syed-muzammil-ansar-0095022a7/'
   },
   'exp-forage-aws': {
-    category: 'Forage · 2025 · Cloud Architecture Simulation',
-    title: 'AWS APAC Solutions Architecture',
-    tags: ['AWS Elastic Beanstalk', 'Cost Trade-Offs', 'Scaling Architecture', 'System Proposals'],
+    category: 'JOB SIMULATIONS · AWS APAC via Forage · Dec 2025',
+    title: 'Solutions Architecture',
+    tags: ['AWS Architecture', 'Reliability', 'Cost Optimization', 'Cloud Design'],
     specs: [
-      { label: 'Platform', value: 'AWS Elastic Beanstalk' },
-      { label: 'Deliverable', value: 'Architecture & cost proposal' },
-      { label: 'Scope', value: 'Workload sizing & scaling review' }
+      { label: 'Program', value: 'AWS APAC via Forage' },
+      { label: 'Date', value: 'Dec 2025' },
+      { label: 'Focus', value: 'Reliability & cloud cost trade-offs' }
     ],
     paragraphs: [
-      'Analyzed hosting constraints in AWS APAC\'s Solutions Architecture virtual simulation to recommend an Elastic Beanstalk deployment setup.',
-      'Evaluated operational overhead, predictable baseline billing, and auto-scaling thresholds for client traffic bursts.'
+      'Solutions Architecture | AWS APAC via Forage | Dec 2025',
+      'Prepared a cloud architecture recommendation covering reliability and cost.'
+    ],
+    linkLabel: 'View LinkedIn profile',
+    linkHref: 'https://www.linkedin.com/in/syed-muzammil-ansar-0095022a7/'
+  },
+  'exp-forage-ea': {
+    category: 'JOB SIMULATIONS · Electronic Arts via Forage · Dec 2025',
+    title: 'Software Engineering',
+    tags: ['Object-Oriented Design', 'Debugging', 'Game Systems', 'C++ / OOP'],
+    specs: [
+      { label: 'Program', value: 'Electronic Arts via Forage' },
+      { label: 'Date', value: 'Dec 2025' },
+      { label: 'Focus', value: 'OOP game functionality & debugging' }
+    ],
+    paragraphs: [
+      'Software Engineering | Electronic Arts via Forage | Dec 2025',
+      'Practiced implementing object-oriented game functionality and debugging.'
     ],
     linkLabel: 'View LinkedIn profile',
     linkHref: 'https://www.linkedin.com/in/syed-muzammil-ansar-0095022a7/'
@@ -412,10 +442,11 @@ function openProjectDetail(key, triggerEl) {
     dialogCountEl.textContent = `${String(currentDetailIdx + 1).padStart(2, '0')} / ${String(detailKeys.length).padStart(2, '0')}`;
   }
   if (dialogActionLink && dialogActionLabel) {
-    if (item.linkHref) {
-      const isInternal = item.linkHref.startsWith('#');
+    if (isSafeHref(item.linkHref, true)) {
+      const safeHref = item.linkHref.trim();
+      const isInternal = safeHref.startsWith('#');
       dialogActionLink.hidden = false;
-      dialogActionLink.href = item.linkHref;
+      dialogActionLink.href = safeHref;
       dialogActionLabel.textContent = item.linkLabel || 'View repo on GitHub';
       if (isInternal) {
         dialogActionLink.removeAttribute('target');
@@ -430,9 +461,9 @@ function openProjectDetail(key, triggerEl) {
     }
   }
   if (dialogLiveLink && dialogLiveLabel) {
-    if (item.liveHref) {
+    if (isSafeHref(item.liveHref)) {
       dialogLiveLink.hidden = false;
-      dialogLiveLink.href = item.liveHref;
+      dialogLiveLink.href = item.liveHref.trim();
       dialogLiveLabel.textContent = item.liveLabel || 'Open Live Demo';
     } else {
       dialogLiveLink.hidden = true;
@@ -1099,11 +1130,12 @@ if (dialog) {
 
   function measureTabs() {
     const nr = nav.getBoundingClientRect();
+    const sx = nav.scrollLeft || 0;
     rects = tabs.map(a => {
       const r = a.getBoundingClientRect();
       return {
-        left: r.left - nr.left,
-        right: r.right - nr.left,
+        left: r.left - nr.left + sx,
+        right: r.right - nr.left + sx,
         width: r.width
       };
     });
@@ -1129,9 +1161,25 @@ if (dialog) {
       if (on) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    const nr = nav.getBoundingClientRect();
+    const sx = nav.scrollLeft || 0;
+    rects = tabs.map(a => {
+      const r = a.getBoundingClientRect();
+      return { left: r.left - nr.left + sx, right: r.right - nr.left + sx, width: r.width };
+    });
     if (rects[activeIdx]) {
       targetLeft = rects[activeIdx].left;
       targetRight = rects[activeIdx].right;
+      if (nav.scrollWidth > nav.clientWidth + 2) {
+        const targetScroll = Math.max(
+          0,
+          Math.min(
+            nav.scrollWidth - nav.clientWidth,
+            rects[activeIdx].left - (nav.clientWidth - rects[activeIdx].width) * 0.5
+          )
+        );
+        nav.scrollTo({ left: targetScroll, behavior: motionQuery.matches ? 'auto' : 'smooth' });
+      }
     }
   }
 
@@ -1247,6 +1295,7 @@ if (dialog) {
     });
     tab.addEventListener('click', () => {
       clickLockUntil = performance.now() + 1500;
+      sectionMap[idx]?.el?.querySelectorAll('[data-8b-motion]').forEach(el => el.classList.add('is-in'));
       setActiveTab(idx);
       ensureLoop();
     });
@@ -2032,8 +2081,8 @@ if (dialog) {
     if (syncMetaEl) syncMetaEl.textContent = cardMeta[i].meta;
     if (dockLiveBtn) {
       const live = cardMeta[i].live;
-      if (live) {
-        dockLiveBtn.href = live;
+      if (isSafeHref(live)) {
+        dockLiveBtn.href = live.trim();
         dockLiveBtn.hidden = false;
       } else {
         dockLiveBtn.hidden = true;
@@ -2042,8 +2091,8 @@ if (dialog) {
     }
     if (dockRepoBtn) {
       const repo = cardMeta[i].repo;
-      if (repo) {
-        dockRepoBtn.href = repo;
+      if (isSafeHref(repo)) {
+        dockRepoBtn.href = repo.trim();
         dockRepoBtn.hidden = false;
       } else {
         dockRepoBtn.hidden = true;

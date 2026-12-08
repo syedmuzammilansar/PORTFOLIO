@@ -38,7 +38,7 @@
       <span class="nav__spot-hover" id="spotlight-nav-hover" aria-hidden="true"></span>
       <span class="nav__spot-pill" id="spotlight-nav-pill" aria-hidden="true"></span>
       <ul>
-        <li style="--i: 0; --n: 5;"><a class="m-link-2 is-active" href="#work" aria-current="location"><svg class="nav__tab-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.5h12"/></svg><span class="nav__tab-label">Work</span></a></li>
+        <li style="--i: 0; --n: 5;"><a class="m-link-2 is-active" href="#work" aria-current="location"><svg class="nav__tab-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.5h12"/></svg><span class="nav__tab-label">Projects</span></a></li>
         <li style="--i: 1; --n: 5;"><a class="m-link-2" href="#again"><svg class="nav__tab-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.4"/></svg><span class="nav__tab-label">Experience</span></a></li>
         <li style="--i: 2; --n: 5;"><a class="m-link-2" href="#capabilities"><svg class="nav__tab-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3l-2 10"/></svg><span class="nav__tab-label">Skills</span></a></li>
         <li style="--i: 3; --n: 5;"><a class="m-link-2" href="#studio"><svg class="nav__tab-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.2 13.5c.8-2.4 2.5-3.5 4.8-3.5s4 1.1 4.8 3.5"/></svg><span class="nav__tab-label">Profile</span></a></li>
@@ -54,7 +54,7 @@
         </button>
       </div>
       <ul class="menu__list">
-        <li style="--i: 0; --n: 7;"><a href="#work">Work<span class="m-dot" aria-hidden="true"></span></a></li>
+        <li style="--i: 0; --n: 7;"><a href="#work">Projects<span class="m-dot" aria-hidden="true"></span></a></li>
         <li style="--i: 1; --n: 7;"><a href="#again">Experience<span class="m-dot" aria-hidden="true"></span></a></li>
         <li style="--i: 2; --n: 7;"><a href="#capabilities">Skills<span class="m-dot" aria-hidden="true"></span></a></li>
         <li style="--i: 3; --n: 7;"><a href="#method">Process<span class="m-dot" aria-hidden="true"></span></a></li>
@@ -151,7 +151,7 @@
             <div class="ea-intro-actions" id="ea-intro-actions">
               <a class="m-btn m-shiny-btn ea-hero-cta" href="#work">
                 <span class="m-shiny-btn__dots" aria-hidden="true"></span>
-                <span class="m-btn__label">See selected work</span>
+                <span class="m-btn__label">See projects</span>
                 <svg class="m-shiny-btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
               </a>
             </div>
@@ -223,7 +223,7 @@
       <div class="work__stage">
         <div class="work__head">
           <div>
-            <h2 class="m-text-3" id="work-title" data-8b-motion="rise">Selected work<span class="m-dot" aria-hidden="true"></span></h2>
+            <h2 class="m-text-3" id="work-title" data-8b-motion="rise">Projects<span class="m-dot" aria-hidden="true"></span></h2>
           </div>
           <p class="m-text-5 work__lead">Full-stack AI web software, machine learning inference APIs, and multithreaded backend systems built on GitHub.</p>
         </div>
@@ -353,19 +353,21 @@
           <div>
             <h2 class="m-text-3" id="again-title" data-8b-motion="rise">Experience<span class="m-dot" aria-hidden="true"></span></h2>
           </div>
-          <p class="m-text-5 again__lead">Internships, developer community membership, and engineering job simulations across AI and software teams.</p>
-          <div class="again__timeline" role="group" aria-label="Experience chronological quick inspect">
+          <p class="m-text-5 again__lead">Internships, developer community membership, and Forage job simulations across AI and software teams.</p>
+          <div class="again__timeline" role="group" aria-label="Experience and job simulations chronological quick inspect">
             <button type="button" class="again__chip" data-project="exp-flyrank">FlyRank AI <span>Jul 2026+</span></button>
             <button type="button" class="again__chip" data-project="exp-future">Future Interns <span>Oct 2026+</span></button>
             <button type="button" class="again__chip" data-project="exp-gdg">GDG MJCET <span>Sep 2026+</span></button>
             <button type="button" class="again__chip" data-project="exp-innomatics">Innomatics <span>2026</span></button>
-            <button type="button" class="again__chip" data-project="exp-forage-dev">Skyscanner &amp; EA <span>2025</span></button>
-            <button type="button" class="again__chip" data-project="exp-forage-aws">AWS APAC <span>2025</span></button>
+            <span class="again__group-label">JOB SIMULATIONS</span>
+            <button type="button" class="again__chip again__chip--sim" data-project="exp-forage-skyscanner">Skyscanner <span>Dec 2025</span></button>
+            <button type="button" class="again__chip again__chip--sim" data-project="exp-forage-aws">AWS APAC <span>Dec 2025</span></button>
+            <button type="button" class="again__chip again__chip--sim" data-project="exp-forage-ea">Electronic Arts <span>Dec 2025</span></button>
           </div>
         </div>
         <div class="again__swing">
           <ul class="again__wheel">
-            <li class="partner" style="--i: 0; --n: 6;">
+            <li class="partner" style="--i: 0; --n: 7;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-flyrank">
                 <span class="sp-spot-border" aria-hidden="true"></span>
                 <div class="partner__card-top">
@@ -384,7 +386,7 @@
                 </div>
               </div>
             </li>
-            <li class="partner" style="--i: 1; --n: 6;">
+            <li class="partner" style="--i: 1; --n: 7;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-future">
                 <span class="sp-spot-border" aria-hidden="true"></span>
                 <div class="partner__card-top">
@@ -403,7 +405,7 @@
                 </div>
               </div>
             </li>
-            <li class="partner" style="--i: 2; --n: 6;">
+            <li class="partner" style="--i: 2; --n: 7;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-gdg">
                 <span class="sp-spot-border" aria-hidden="true"></span>
                 <div class="partner__card-top">
@@ -423,7 +425,7 @@
                 </div>
               </div>
             </li>
-            <li class="partner" style="--i: 3; --n: 6;">
+            <li class="partner" style="--i: 3; --n: 7;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-innomatics">
                 <span class="sp-spot-border" aria-hidden="true"></span>
                 <div class="partner__card-top">
@@ -442,36 +444,31 @@
                 </div>
               </div>
             </li>
-            <li class="partner" style="--i: 4; --n: 6;">
-              <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-forage-dev">
+            <li class="partner" style="--i: 4; --n: 7;">
+              <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-forage-skyscanner">
                 <span class="sp-spot-border" aria-hidden="true"></span>
                 <div class="partner__card-top">
-                  <span class="partner__domain">forage · simulations</span>
-                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-forage-dev" aria-label="Inspect Skyscanner and EA Forage simulation details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                  <span class="partner__domain">JOB SIMULATIONS</span>
+                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-forage-skyscanner" aria-label="Inspect Skyscanner Front-End Software Engineering Forage simulation details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
                 </div>
                 <div class="partner__brand">
-                  <div class="partner__brand-dual">
-                    <div class="partner__logo-box partner__logo-box--light partner__logo-box--compact">
-                      <img class="partner__logo" src="./assets/logos/skyscanner.svg" width="1100" height="335" alt="Skyscanner official logo">
-                    </div>
-                    <div class="partner__logo-box partner__logo-box--dark partner__logo-box--compact">
-                      <img class="partner__logo" src="./assets/logos/ea.svg" width="2225" height="399" alt="Electronic Arts official logo">
-                    </div>
+                  <div class="partner__logo-box partner__logo-box--light">
+                    <img class="partner__logo" src="./assets/logos/skyscanner.svg" width="1100" height="335" alt="Skyscanner official logo">
                   </div>
                 </div>
                 <div class="partner__text">
-                  <span class="m-badge partner__year">Forage · 2025</span>
-                  <h3 class="m-text-4 partner__name">Skyscanner &amp; EA</h3>
-                  <p class="m-text partner__line">Front-End React libraries and C++ game system debugging.</p>
+                  <span class="m-badge partner__year">Forage · Dec 2025</span>
+                  <h3 class="m-text-4 partner__name">Front-End Software Engineering</h3>
+                  <p class="m-text partner__line">Skyscanner via Forage — Practiced responsive web development with HTML, CSS and JavaScript, using reusable UI components from Skyscanner's Backpack design system.</p>
                 </div>
               </div>
             </li>
-            <li class="partner" style="--i: 5; --n: 6;">
+            <li class="partner" style="--i: 5; --n: 7;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-forage-aws">
                 <span class="sp-spot-border" aria-hidden="true"></span>
                 <div class="partner__card-top">
-                  <span class="partner__domain">aws.amazon.com</span>
-                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-forage-aws" aria-label="Inspect AWS APAC Forage simulation details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                  <span class="partner__domain">JOB SIMULATIONS</span>
+                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-forage-aws" aria-label="Inspect AWS APAC Solutions Architecture Forage simulation details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
                 </div>
                 <div class="partner__brand">
                   <div class="partner__logo-box partner__logo-box--light partner__logo-box--aws">
@@ -479,9 +476,28 @@
                   </div>
                 </div>
                 <div class="partner__text">
-                  <span class="m-badge partner__year">Forage · 2025</span>
-                  <h3 class="m-text-4 partner__name">AWS APAC</h3>
-                  <p class="m-text partner__line">Solutions architecture simulation on Elastic Beanstalk cost trade-offs.</p>
+                  <span class="m-badge partner__year">Forage · Dec 2025</span>
+                  <h3 class="m-text-4 partner__name">Solutions Architecture</h3>
+                  <p class="m-text partner__line">AWS APAC via Forage — Prepared a cloud architecture recommendation covering reliability and cost.</p>
+                </div>
+              </div>
+            </li>
+            <li class="partner" style="--i: 6; --n: 7;">
+              <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-forage-ea">
+                <span class="sp-spot-border" aria-hidden="true"></span>
+                <div class="partner__card-top">
+                  <span class="partner__domain">JOB SIMULATIONS</span>
+                  <button type="button" class="m-shiny-btn cf-inspect-btn partner__inspect" data-project="exp-forage-ea" aria-label="Inspect Electronic Arts Software Engineering Forage simulation details"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Inspect +</span></button>
+                </div>
+                <div class="partner__brand">
+                  <div class="partner__logo-box partner__logo-box--dark partner__logo-box--ea">
+                    <img class="partner__logo" src="./assets/logos/ea.svg" width="2225" height="399" alt="Electronic Arts official logo">
+                  </div>
+                </div>
+                <div class="partner__text">
+                  <span class="m-badge partner__year">Forage · Dec 2025</span>
+                  <h3 class="m-text-4 partner__name">Software Engineering</h3>
+                  <p class="m-text partner__line">Electronic Arts via Forage — Practiced implementing object-oriented game functionality and debugging.</p>
                 </div>
               </div>
             </li>
@@ -699,10 +715,6 @@
             <li class="role"><span class="m-text-7">Associate's in CS</span><span class="m-text-6 role__place">UoPeople · In progress</span></li>
             <li class="role"><span class="m-text-7">Diploma in CS</span><span class="m-text-6 role__place">QQGPT · 2023 to 2026</span></li>
           </ul>
-          <a class="m-link" href="mailto:syedmuzammilansar@gmail.com">
-            <span class="m-link__label">syedmuzammilansar@gmail.com</span>
-            <svg class="m-link__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-          </a>
         </div>
       </div>
     </section>
@@ -896,7 +908,7 @@
     <div class="footer__grid">
       <nav class="footer__col" aria-label="Footer">
         <p class="m-text-6 footer__label">Explore</p>
-        <a class="m-link-2" href="#work">Selected work</a>
+        <a class="m-link-2" href="#work">Projects</a>
         <a class="m-link-2" href="#again">Experience</a>
         <a class="m-link-2" href="#capabilities">Capabilities</a>
         <a class="m-link-2" href="#studio">Profile</a>
@@ -939,7 +951,7 @@
       <a class="m-shiny-btn dialog-live-btn" id="detail-live-link" href="https://smart-college-complaint-management-system.onrender.com" target="_blank" rel="noopener noreferrer" hidden><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Open Live Demo</span><svg class="m-shiny-btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
       <div class="dialog-step" aria-label="Browse items">
         <button type="button" class="m-shiny-btn dialog-step__btn" id="detail-prev" aria-label="Previous item"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">← Prev</span></button>
-        <span class="dialog-step__count" id="detail-count">01 / 14</span>
+        <span class="dialog-step__count" id="detail-count">01 / 15</span>
         <button type="button" class="m-shiny-btn dialog-step__btn" id="detail-next" aria-label="Next item"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Next →</span></button>
       </div>
     </div>

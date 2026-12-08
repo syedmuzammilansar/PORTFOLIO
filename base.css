@@ -69,6 +69,12 @@ html {
   scrollbar-color: var(--border) var(--background);
 }
 
+@media (max-width: 899px) {
+  html {
+    scroll-padding-top: 126px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
