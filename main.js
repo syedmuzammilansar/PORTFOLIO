@@ -1469,7 +1469,6 @@ if (dialog) {
   /* Set initial pre-entrance hero states (skipped automatically if reduced motion) */
   const portraitWrap = document.getElementById('ea-portrait-wrap');
   const portraitParallax = document.getElementById('ea-portrait-parallax');
-  const introRoles = document.getElementById('ea-intro-roles');
   const introLines = [...document.querySelectorAll('#ea-intro-headline .ea-hl-line')];
   const introRule = document.getElementById('ea-intro-rule');
   const introDesc = document.getElementById('ea-intro-desc');
@@ -1481,7 +1480,6 @@ if (dialog) {
     if (immediate) {
       letterSpans.forEach(g => { g.style.transition = 'none'; g.style.transform = 'translateY(0%)'; });
       if (portraitWrap) { portraitWrap.style.transition = 'none'; portraitWrap.style.clipPath = 'inset(0% 0% 0% 0%)'; portraitWrap.style.transform = 'scale(1)'; }
-      introRoles && (introRoles.style.opacity = '1', introRoles.style.clipPath = 'none', introRoles.style.transform = 'none');
       introLines.forEach(l => { l.style.opacity = '1'; l.style.clipPath = 'none'; l.style.transform = 'none'; });
       introRule && (introRule.style.transform = 'scaleX(1)');
       introDesc && (introDesc.style.opacity = '1', introDesc.style.transform = 'none');
@@ -1499,7 +1497,6 @@ if (dialog) {
       el.style.transform = 'translateY(0.45em)';
       el.style.clipPath = 'inset(0% 0% 100% 0%)';
     };
-    setWrittenHidden(introRoles);
     introLines.forEach(setWrittenHidden);
     if (introRule) introRule.style.transform = 'scaleX(0)';
     if (introDesc) { introDesc.style.opacity = '0'; introDesc.style.transform = 'translateY(10px)'; }
@@ -1545,7 +1542,6 @@ if (dialog) {
       el.style.transform = 'translateY(0em)';
       el.style.clipPath = 'inset(-20% -5% -35% -5%)';
     };
-    revealWritten(introRoles, d.intro, 0.9);
     introLines.forEach((l, i) => revealWritten(l, d.intro + 0.1 + i * 0.09, 1));
 
     if (introRule) {
@@ -1826,7 +1822,6 @@ if (dialog) {
   const noteTextEl = document.getElementById('ea-note-text');
   const noteCaretEl = document.getElementById('ea-note-caret');
   const noteStampEl = document.getElementById('ea-note-stamp');
-  const notePauseBtn = document.getElementById('ea-note-pause');
   const noteInspectBtn = document.getElementById('ea-note-inspect');
   const noteTabBtns = [...document.querySelectorAll('[data-note-idx]')];
   const noteBackBtn = document.getElementById('ea-packet-back');
@@ -1838,7 +1833,6 @@ if (dialog) {
   let noteTyped = noteMessages[0].length;
   let noteStage = 'typing';
   let noteTimer = 0;
-  let notePaused = false;
 
   function syncNoteView() {
     const entry = noteItems[noteIdx];
@@ -1867,13 +1861,13 @@ if (dialog) {
     if (noteStampEl) {
       noteStampEl.className = 'ea-letter-stamp' + (finished ? ' is-ready' : '') + (noteStage === 'pressing' ? ' is-pressed' : '');
     }
-    if (noteCaretEl) noteCaretEl.style.display = !notePaused && noteStage === 'typing' ? 'inline-block' : 'none';
+    if (noteCaretEl) noteCaretEl.style.display = noteStage === 'typing' ? 'inline-block' : 'none';
     noteInnerEl?.classList.toggle('is-sealing', noteStage === 'sealing');
   }
 
   function tickNoteLoop() {
     if (noteTimer) window.clearTimeout(noteTimer);
-    if (!statementInView || notePaused || motionQuery.matches || document.hidden) return;
+    if (!statementInView || motionQuery.matches || document.hidden) return;
     const msg = noteMessages[noteIdx];
     let delayMs = EA_MOTION.letter.perCharacter * 1000;
     let nextFn;
@@ -1910,23 +1904,8 @@ if (dialog) {
       noteTyped = noteMessages[noteIdx].length;
       noteStage = 'typing';
       syncNoteView();
-      if (!notePaused) tickNoteLoop();
-    });
-  });
-
-  notePauseBtn?.addEventListener('click', () => {
-    notePaused = !notePaused;
-    notePauseBtn.setAttribute('aria-pressed', String(notePaused));
-    notePauseBtn.textContent = notePaused ? 'Resume' : 'Pause';
-    if (notePaused) {
-      if (noteTimer) window.clearTimeout(noteTimer);
-      noteTyped = noteMessages[noteIdx].length;
-      noteStage = 'typing';
-      syncNoteView();
-    } else {
-      syncNoteView();
       tickNoteLoop();
-    }
+    });
   });
 
   noteBackBtn?.addEventListener('click', () => {
@@ -1934,7 +1913,7 @@ if (dialog) {
     noteStage = 'typing';
     noteTyped = noteMessages[noteIdx].length;
     syncNoteView();
-    if (!notePaused) tickNoteLoop();
+    tickNoteLoop();
   });
 
   function startInteractiveLoops() {

@@ -123,7 +123,7 @@ Syed_Muzammil_Ansar_Portfolio/
 
 ### 3. Section Architecture (`main.js` Modules 1–16)
 - **Navigation & Mobile Drawer:** Sliding spotlight pill navigation on desktop (`#spotlight-nav`) plus an accessible mobile drawer (`#menu`) using `inert` background locking and a keyboard `Tab` focus trap.
-- **Build Log (`#ea-tech-note`):** Interactive cycling log highlighting active work (`FlyRank AI`, `Future Interns`, `Smart CMS`) with pause/resume controls and live snapshot switching.
+- **Build Log (`#ea-tech-note`):** Interactive cycling log highlighting active work (`FlyRank AI`, `Future Interns`, `Smart CMS`) with tab selection and live snapshot switching.
 - **Selected Work (`#work`):** 3D spring-physics Coverflow carousel (`01 / 03` – `03 / 03`) with synced keyboard/pointer drag and dynamic dock links (`Inspect +`, `Live Demo`, `GitHub`).
 - **Experience (`#again`):** Non-overlapping 3-row grid cards pairing fetched organization logos with chronological quick-inspect pills and modal deep dives.
 - **Capabilities (`#capabilities`) & Method (`#method`):** Sticky stacked capability cards and scroll-linked orbital methodology ring using CSS `@supports (animation-timeline: view())` progressive enhancement.
