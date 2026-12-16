@@ -122,10 +122,10 @@ Syed_Muzammil_Ansar_Portfolio/
 - **Intersection & Tab Awareness:** Pauses WebGL/Canvas animation loops via `IntersectionObserver` and `visibilitychange`, and cleans up observers and replaced materials on `pagehide`.
 
 ### 3. Section Architecture (`main.js` Modules 1–16)
-- **Navigation & Mobile Drawer:** Sliding spotlight pill navigation on desktop (`#spotlight-nav`) plus an accessible mobile drawer (`#menu`) using `inert` background locking and a keyboard `Tab` focus trap.
+- **Navigation Bar (`#navigation`):** Sliding spotlight pill navigation (`#spotlight-nav`) showing all 5 tabs and `Get in touch` across both mobile and desktop viewports.
 - **Build Log (`#ea-tech-note`):** Interactive cycling log highlighting active work (`FlyRank AI`, `Future Interns`, `Smart CMS`) with tab selection and live snapshot switching.
 - **Projects (`#work`):** 3D spring-physics Coverflow carousel (`01 / 03` – `03 / 03`) with synced keyboard/pointer drag and dynamic dock links (`Inspect +`, `Live Demo`, `GitHub`).
-- **Experience & Job Simulations (`#again`):** Non-overlapping 3-row grid cards pairing fetched organization logos with chronological internships and Forage `JOB SIMULATIONS` quick-inspect pills plus modal deep dives.
+- **Experience (`#again`):** Non-blocking interactive curved wheel (`01 / 07` – `07 / 07` with swipe/drag, arrows, and scroll-linked arc tilt) plus chronological quick-inspect pills and modal deep dives.
 - **Capabilities (`#capabilities`) & Method (`#method`):** Sticky stacked capability cards and scroll-linked orbital methodology ring using CSS `@supports (animation-timeline: view())` progressive enhancement.
 - **Profile (`#studio`), Credentials (`#journal`) & FAQ (`#faq`):** Live Render app collage, selectable credential badges with one-click certificate ID copy, and race-safe WAAPI `<details>` accordions.
 - **Project Dialog (`#project-dialog`) & Contact (`#contact`):** Null-prototype modal registry (`Object.create(null)` + `Object.hasOwn`) cycling `01 / 15` items with zoomable previews, paired with a client-side contact form that strips control/bidi characters, validates addresses, formats drafts, and builds length-capped `mailto:` URIs without XSS sinks.

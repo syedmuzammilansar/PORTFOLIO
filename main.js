@@ -41,31 +41,22 @@ function measureScenes() {
   const againSection = document.getElementById('again');
   if (againSection) {
     const isCompact = vw < 900;
-    const headEl = againSection.querySelector('.again__head');
-    const headBottom = headEl ? Math.ceil(headEl.offsetTop + headEl.offsetHeight) : 0;
-    const availableH = Math.max(220, vh - headBottom - (isCompact ? 20 : 44));
-    const radius = isCompact ? Math.max(520, vw * 1.45) : Math.max(960, vw * 0.96);
+    const radius = isCompact ? Math.max(540, vw * 1.45) : Math.max(1040, vw * 0.92);
     const cardW = isCompact
-      ? clamp(Math.floor(Math.min(280, availableH * 0.72, vw * 0.64)), 205, 280)
-      : Math.min(390, Math.floor((availableH * 0.82) / 1.25), Math.max(220, vw * 0.25));
-    const cardH = isCompact ? cardW * 1.08 : cardW * 1.25;
+      ? clamp(Math.floor(Math.min(268, vw * 0.66)), 210, 268)
+      : clamp(Math.floor(Math.min(350, vw * 0.25)), 260, 350);
     const step = isCompact
       ? clamp(((cardW + 86) / radius) * (180 / Math.PI), 28, 38)
-      : clamp(24000 / radius, 15, 22);
-    const arcTop = Math.max(headBottom + (isCompact ? 14 : 24), Math.round(headBottom + (availableH - cardH) * 0.35));
-    const count = againSection.querySelectorAll('.partner').length || 6;
-    const fromDeg = isCompact ? 5 : 9.5;
-    const toDeg = -(count - 1) * step + (isCompact ? -4 : 6);
-    const spin = isCompact ? Math.round(Math.max(1100, count * 210)) : Math.round(Math.max(1500, vw * 1.45));
+      : clamp(((cardW + 72) / radius) * (180 / Math.PI), 16, 24);
     againSection.style.setProperty('--card', cardW.toFixed(1) + 'px');
     againSection.style.setProperty('--radius', radius.toFixed(1) + 'px');
     againSection.style.setProperty('--step', step.toFixed(3) + 'deg');
-    againSection.style.setProperty('--arc-top', arcTop.toFixed(1) + 'px');
-    againSection.style.setProperty('--spin', spin + 'px');
-    againSection.style.setProperty('--again-from', fromDeg.toFixed(3) + 'deg');
-    againSection.style.setProperty('--again-to', toDeg.toFixed(3) + 'deg');
-    againSection.style.setProperty('--again-swing-r', isCompact ? '6deg' : '9deg');
-    againSection.style.setProperty('--again-swing-y', isCompact ? '28px' : '48px');
+    againSection.style.setProperty('--again-wheel-top', isCompact ? '14px' : '20px');
+    againSection.style.setProperty('--again-swing-r', isCompact ? '4.5deg' : '5deg');
+    const cardHeights = [...againSection.querySelectorAll('.partner__card')].map(el => el.offsetHeight || 0);
+    const maxCardH = Math.max(isCompact ? 240 : 340, ...cardHeights);
+    againSection.style.setProperty('--again-stage-h', Math.round(maxCardH + (isCompact ? 62 : 84)) + 'px');
+    againSection.dataset.stepDeg = step.toFixed(3);
   }
 
   const footer = document.getElementById('footer');
@@ -108,69 +99,208 @@ if ('IntersectionObserver' in window) {
   document.getElementById('work-title')?.classList.add('is-in');
 }
 
-/* 5. Mobile Menu Drawer */
+/* 5. Interactive Non-Blocking Experience Curved Wheel Controller */
 (() => {
-  const menuBtn = document.getElementById('nav-menu-btn');
-  const closeBtn = document.getElementById('menu-close');
-  const drawer = document.getElementById('menu');
-  const navEl = document.getElementById('navigation');
-  const mainEl = document.getElementById('main');
-  const footerEl = document.getElementById('footer');
-  if (!menuBtn || !closeBtn || !drawer) return;
+  const section = document.getElementById('again');
+  const swing = document.getElementById('again-swing');
+  const wheel = document.getElementById('again-wheel');
+  if (!section || !swing || !wheel) return;
 
-  function setBackgroundInert(on) {
-    if (mainEl) mainEl.inert = on;
-    if (footerEl) footerEl.inert = on;
-    if (navEl) {
-      for (const child of navEl.children) {
-        if (child !== drawer) child.inert = on;
-      }
+  const partners = [...wheel.querySelectorAll('.partner')];
+  if (!partners.length) return;
+  const prevBtn = document.getElementById('again-prev');
+  const nextBtn = document.getElementById('again-next');
+  const countEl = document.getElementById('again-sync-count');
+  const chips = [...section.querySelectorAll('.again__chip[data-project]')];
+
+  let activeIdx = 0;
+  let targetPos = 0;
+  let curPos = 0;
+  let vel = 0;
+  let rafId = 0;
+  let lastTs = 0;
+  let manualMode = false;
+  let ptrDown = false;
+  let isDragging = false;
+  let ptrId = -1;
+  let startX = 0;
+  let startY = 0;
+  let dragStartPos = 0;
+  let suppressClickUntil = 0;
+
+  function getStepDeg() {
+    return parseFloat(section.dataset.stepDeg) || (window.innerWidth < 900 ? 32 : 20);
+  }
+
+  function readVisualPos() {
+    const tf = getComputedStyle(wheel).transform;
+    if (!tf || tf === 'none') return curPos;
+    const m = tf.match(/^matrix\(([^,]+),([^,]+)/);
+    if (!m) return curPos;
+    const deg = Math.atan2(parseFloat(m[2]), parseFloat(m[1])) * (180 / Math.PI);
+    return clamp(-deg / Math.max(1, getStepDeg()), -0.25, partners.length - 0.75);
+  }
+
+  function ensureManual(syncFromVisual = true) {
+    if (manualMode) return;
+    if (syncFromVisual) {
+      curPos = readVisualPos();
+      targetPos = clamp(Math.round(curPos), 0, partners.length - 1);
+      applyWheelAngle();
     }
+    manualMode = true;
+    section.classList.add('is-manual');
   }
 
-  function getFocusable() {
-    return [...drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
-      .filter(el => el.offsetParent !== null);
+  function syncWheelUI(idx) {
+    activeIdx = clamp(Math.round(idx), 0, partners.length - 1);
+    partners.forEach((p, i) => p.classList.toggle('is-active', i === activeIdx));
+    if (countEl) countEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(partners.length).padStart(2, '0')}`;
+    if (prevBtn) prevBtn.disabled = activeIdx === 0;
+    if (nextBtn) nextBtn.disabled = activeIdx === partners.length - 1;
   }
 
-  function setOpen(open, restoreFocus = true) {
-    drawer.hidden = !open;
-    menuBtn.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-    setBackgroundInert(open);
-    if (open) closeBtn.focus();
-    else if (restoreFocus) menuBtn.focus();
+  function applyWheelAngle() {
+    const rot = -curPos * getStepDeg();
+    wheel.style.setProperty('--wheel-rot', rot.toFixed(3) + 'deg');
   }
 
-  menuBtn.addEventListener('click', () => setOpen(drawer.hidden));
-  closeBtn.addEventListener('click', () => setOpen(false));
-  drawer.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => setOpen(false, false));
-  });
-  addEventListener('resize', () => {
-    if (window.innerWidth >= 900 && !drawer.hidden) setOpen(false, false);
-  }, { passive: true });
-  addEventListener('keydown', e => {
-    if (drawer.hidden) return;
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      setOpen(false);
+  function tickWheel(now) {
+    const dt = lastTs ? Math.min(0.032, (now - lastTs) / 1000) : 0.016;
+    lastTs = now;
+    if (motionQuery.matches) {
+      curPos = targetPos;
+      vel = 0;
+      applyWheelAngle();
+      rafId = 0;
       return;
     }
-    if (e.key === 'Tab') {
-      const focusables = getFocusable();
-      if (!focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+    if (!isDragging) {
+      const force = (targetPos - curPos) * 195 - vel * 24;
+      vel += (force / 0.85) * dt;
+      curPos += vel * dt;
+    }
+    applyWheelAngle();
+    const settled = !isDragging && Math.abs(targetPos - curPos) < 0.002 && Math.abs(vel) < 0.006;
+    if (!settled) {
+      rafId = requestAnimationFrame(tickWheel);
+    } else {
+      curPos = targetPos;
+      vel = 0;
+      applyWheelAngle();
+      rafId = 0;
+    }
+  }
+
+  function ensureWheelLoop() {
+    if (motionQuery.matches) {
+      curPos = targetPos;
+      applyWheelAngle();
+    } else if (!rafId) {
+      lastTs = 0;
+      rafId = requestAnimationFrame(tickWheel);
+    }
+  }
+
+  function snapTo(idx) {
+    ensureManual(true);
+    targetPos = clamp(Math.round(idx), 0, partners.length - 1);
+    syncWheelUI(targetPos);
+    ensureWheelLoop();
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    const base = manualMode ? targetPos : Math.round(readVisualPos());
+    snapTo(base - 1);
+  });
+  nextBtn?.addEventListener('click', () => {
+    const base = manualMode ? targetPos : Math.round(readVisualPos());
+    snapTo(base + 1);
+  });
+
+  partners.forEach((p, idx) => {
+    const card = p.querySelector('.partner__card');
+    card?.addEventListener('click', e => {
+      if (performance.now() < suppressClickUntil) {
         e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+        e.stopPropagation();
+        return;
+      }
+      if (idx !== activeIdx && !e.target.closest('[data-project]')) {
+        e.stopImmediatePropagation();
+        snapTo(idx);
+      }
+    }, true);
+  });
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const idx = partners.findIndex(p => p.querySelector(`[data-project="${chip.dataset.project}"]`));
+      if (idx >= 0) snapTo(idx);
+    });
+  });
+
+  swing.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button, a')) return;
+    ptrDown = true;
+    isDragging = false;
+    ptrId = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
+    dragStartPos = manualMode ? curPos : readVisualPos();
+    vel = 0;
+  });
+
+  swing.addEventListener('pointermove', e => {
+    if (!ptrDown || e.pointerId !== ptrId) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (!isDragging) {
+      if (Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) {
+        isDragging = true;
+        ensureManual(false);
+        swing.classList.add('is-dragging');
+        try { swing.setPointerCapture(ptrId); } catch {}
+      } else if (Math.abs(dy) > 12) {
+        ptrDown = false;
+        return;
+      } else {
+        return;
       }
     }
+    const dragScale = clamp((swing.clientWidth || 360) * 0.42, 140, 290);
+    curPos = clamp(dragStartPos - dx / dragScale, -0.25, partners.length - 0.75);
+    applyWheelAngle();
   });
+
+  const endWheelDrag = e => {
+    if (!ptrDown || (e && e.pointerId !== ptrId)) return;
+    ptrDown = false;
+    if (isDragging) {
+      isDragging = false;
+      swing.classList.remove('is-dragging');
+      suppressClickUntil = performance.now() + 260;
+      try { swing.releasePointerCapture(ptrId); } catch {}
+      snapTo(Math.round(curPos));
+    }
+  };
+  swing.addEventListener('pointerup', endWheelDrag);
+  swing.addEventListener('pointercancel', endWheelDrag);
+
+  let wheelLock = 0;
+  swing.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now < wheelLock) return;
+    wheelLock = now + 260;
+    const base = manualMode ? targetPos : Math.round(readVisualPos());
+    snapTo(base + (e.deltaX > 0 ? 1 : -1));
+  }, { passive: false });
+
+  addEventListener('resize', applyWheelAngle, { passive: true });
+  syncWheelUI(0);
+  applyWheelAngle();
 })();
 
 /* 6. Project Detail Dialog Modal (Structured component schema, Public projects only) */

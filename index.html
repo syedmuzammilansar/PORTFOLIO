@@ -46,24 +46,6 @@
       </ul>
     </nav>
     <a class="m-btn m-shiny-btn nav__cta" href="#contact"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Get in touch</span><svg class="m-shiny-btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></a>
-    <button class="m-shiny-btn nav__menu" id="nav-menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="m-shiny-btn__dots" aria-hidden="true"></span><span class="m-btn__label">Menu</span></button>
-    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-      <div class="menu__top">
-        <button class="m-icon menu__close" id="menu-close" type="button" aria-label="Close the menu">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>
-        </button>
-      </div>
-      <ul class="menu__list">
-        <li style="--i: 0; --n: 7;"><a href="#work">Projects<span class="m-dot" aria-hidden="true"></span></a></li>
-        <li style="--i: 1; --n: 7;"><a href="#again">Experience<span class="m-dot" aria-hidden="true"></span></a></li>
-        <li style="--i: 2; --n: 7;"><a href="#capabilities">Skills<span class="m-dot" aria-hidden="true"></span></a></li>
-        <li style="--i: 3; --n: 7;"><a href="#method">Process<span class="m-dot" aria-hidden="true"></span></a></li>
-        <li style="--i: 4; --n: 7;"><a href="#studio">Profile<span class="m-dot" aria-hidden="true"></span></a></li>
-        <li style="--i: 5; --n: 7;"><a href="#journal">Credentials<span class="m-dot" aria-hidden="true"></span></a></li>
-        <li style="--i: 6; --n: 7;"><a href="#contact">Contact<span class="m-dot" aria-hidden="true"></span></a></li>
-      </ul>
-      <p class="m-text-6 menu__foot">syedmuzammilansar@gmail.com · Hyderabad, India</p>
-    </div>
   </header>
 
   <main id="main">
@@ -364,8 +346,8 @@
             <button type="button" class="again__chip again__chip--sim" data-project="exp-forage-ea">Electronic Arts <span>Dec 2025</span></button>
           </div>
         </div>
-        <div class="again__swing">
-          <ul class="again__wheel">
+        <div class="again__swing" id="again-swing">
+          <ul class="again__wheel" id="again-wheel">
             <li class="partner" style="--i: 0; --n: 7;">
               <div class="partner__card sp-card" data-spotlight-card data-detail-card="exp-flyrank">
                 <span class="sp-spot-border" aria-hidden="true"></span>
@@ -501,6 +483,20 @@
               </div>
             </li>
           </ul>
+        </div>
+        <div class="again__dock" id="again-dock">
+          <div class="again__dock-nav">
+            <button type="button" class="m-shiny-btn cf-nav-btn again__nav-btn" id="again-prev" aria-label="Previous experience card">
+              <span class="m-shiny-btn__dots" aria-hidden="true"></span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+            </button>
+            <span class="again__count" id="again-sync-count">01 / 07</span>
+            <button type="button" class="m-shiny-btn cf-nav-btn again__nav-btn" id="again-next" aria-label="Next experience card">
+              <span class="m-shiny-btn__dots" aria-hidden="true"></span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8l-4.5 4.5"/></svg>
+            </button>
+          </div>
+          <span class="again__hint">Swipe or drag arc · scroll down freely</span>
         </div>
       </div>
     </section>

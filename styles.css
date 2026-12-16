@@ -899,14 +899,17 @@
     }
 
     #navigation .nav__cta {
-      display: none;
+      display: inline-flex;
+      margin-left: auto;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      gap: 6px;
     }
 
-    #navigation .nav__menu {
-      display: inline-flex;
-      min-height: 44px;
-      padding: 0 14px;
-      font-size: 13.5px;
+    #navigation .nav__cta::before {
+      width: 6px;
+      height: 6px;
     }
 
     #navigation .nav__links {
@@ -2463,7 +2466,43 @@
   }
 
   #again .again__swing {
-    margin-top: clamp(40px, 7vh, 72px);
+    margin-top: clamp(28px, 5vh, 52px);
+  }
+
+  #again .again__dock {
+    position: relative;
+    z-index: 8;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-top: 26px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: rgba(17, 19, 23, 0.92);
+  }
+
+  #again .again__dock-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #again .again__count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-1);
+    min-width: 56px;
+    text-align: center;
+  }
+
+  #again .again__hint {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-2);
+    letter-spacing: 0.02em;
   }
 
   #again .again__wheel {
@@ -4432,6 +4471,18 @@
   100% { translate: 0; }
 }
 
+@keyframes again-scroll-tilt {
+  0% { translate: 0 32px; rotate: var(--again-swing-r, 5deg); }
+  50% { translate: 0 0; rotate: 0deg; }
+  100% { translate: 0 -10px; rotate: calc(var(--again-swing-r, 5deg) * -0.65); }
+}
+
+@keyframes again-wheel-slide {
+  0% { transform: rotate(8deg); }
+  28% { transform: rotate(0deg); }
+  100% { transform: rotate(calc(var(--step, 20deg) * -3)); }
+}
+
 @keyframes again-head-rise {
   0% { translate: 0 45%; }
   100% { translate: 0; }
@@ -4617,118 +4668,125 @@
       padding-bottom: clamp(48px, 8svh, 96px);
     }
 
-    /* Again spinning experience wheel (enabled across mobile, tablet & desktop) */
-    @media (min-height: 520px) {
-      [data-8b-live] #again {
-        height: calc(100svh + var(--spin, 0px));
-        view-timeline: --again-t1 0px;
-      }
+    /* Again non-blocking curved experience wheel (scroll passes freely, swipe/drag/arrows browse cards) */
+    [data-8b-live] #again {
+      height: auto;
+      view-timeline: --again-t1 0px;
+    }
 
+    [data-8b-live] #again .again__stage {
+      position: relative;
+      overflow: clip;
+      padding: max(88px, calc(var(--space-2) * 0.65)) var(--space-1) clamp(48px, 7svh, 76px);
+    }
+
+    @media (max-width: 899px) {
       [data-8b-live] #again .again__stage {
-        position: sticky;
-        top: 0;
-        height: 100svh;
-        min-height: 500px;
-        overflow: clip;
-        padding-top: 132px;
-      }
-
-      @media (max-width: 899px) {
-        [data-8b-live] #again .again__head {
-          gap: 8px 16px;
-        }
-
-        [data-8b-live] #again .again__lead {
-          font-size: 13.5px;
-          line-height: 1.35;
-        }
-
-        [data-8b-live] #again .again__timeline {
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          overflow-y: hidden;
-          max-width: 100%;
-          scrollbar-width: none;
-          -webkit-overflow-scrolling: touch;
-        }
-
-        [data-8b-live] #again .again__timeline::-webkit-scrollbar {
-          display: none;
-        }
-
-        [data-8b-live] #again .again__chip {
-          flex: 0 0 auto;
-        }
-      }
-
-      @media (min-width: 900px) {
-        [data-8b-live] #again .again__stage {
-          min-height: 640px;
-          padding-top: clamp(92px, 11svh, 112px);
-        }
-      }
-
-      [data-8b-live] #again .again__swing {
-        position: absolute;
-        left: 50%;
-        top: calc(var(--arc-top, 280px) + var(--radius, 1200px));
-        width: 0;
-        height: 0;
-        margin: 0;
-        animation-name: again-swing-turn, again-swing-rise;
-        animation-range: cover cover 70vh;
-        animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), cubic-bezier(0.3333, 0, 0.6667, 0);
-      }
-
-      [data-8b-live] #again .again__wheel {
-        position: absolute;
-        left: 0;
-        top: 0;
-        display: block;
-        width: 0;
-        height: 0;
-        animation-name: again-wheel-turn;
-        animation-range: cover 70vh cover calc(100% - 100vh);
-        animation-timing-function: linear;
+        padding: 48px var(--space-1) 48px;
       }
 
       [data-8b-live] #again .again__head {
-        animation-name: again-head-rise;
-        animation-range: cover cover 70vh;
-        animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1);
+        gap: 8px 16px;
       }
 
-      [data-8b-live] #again .again__wheel,
-      [data-8b-live] #again .again__swing,
-      [data-8b-live] #again .again__head {
-        animation-timeline: --again-t1;
-        animation-fill-mode: both;
+      [data-8b-live] #again .again__lead {
+        font-size: 13.5px;
+        line-height: 1.35;
       }
 
-      [data-8b-live] #again .partner {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 0;
-        height: 0;
-        rotate: calc(var(--i) * var(--step));
+      [data-8b-live] #again .again__timeline {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
       }
 
-      [data-8b-live] #again .partner__card {
-        position: absolute;
-        left: calc(var(--card) / -2);
-        top: calc(var(--radius) * -1);
-        width: var(--card);
+      [data-8b-live] #again .again__timeline::-webkit-scrollbar {
+        display: none;
+      }
+
+      [data-8b-live] #again .again__chip {
+        flex: 0 0 auto;
       }
     }
 
-    @media (max-height: 519px) {
-      [data-8b-live] #again .partner {
-        animation-name: partner-scroll-in;
-        animation-timeline: view();
-        animation-range: entry 0% cover 28%;
-        animation-fill-mode: both;
-      }
+    [data-8b-live] #again .again__swing {
+      position: relative;
+      width: 100%;
+      height: var(--again-stage-h, clamp(300px, 44svh, 420px));
+      margin-top: clamp(22px, 4vh, 40px);
+      overflow: visible;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      animation-name: again-scroll-tilt;
+      animation-timeline: --again-t1;
+      animation-range: entry 0% exit 100%;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    [data-8b-live] #again .again__swing.is-dragging {
+      cursor: grabbing;
+    }
+
+    [data-8b-live] #again .again__wheel {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--again-wheel-top, 16px) + var(--radius, 960px));
+      display: block;
+      width: 0;
+      height: 0;
+      rotate: var(--wheel-rot, 0deg);
+      will-change: transform, rotate;
+    }
+
+    [data-8b-live] #again:not(.is-manual) .again__wheel {
+      animation-name: again-wheel-slide;
+      animation-timeline: --again-t1;
+      animation-range: cover 0% cover 100%;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    [data-8b-live] #again.is-manual .again__wheel {
+      animation: none;
+    }
+
+    [data-8b-live] #again .again__head {
+      animation-name: again-head-rise;
+      animation-timeline: --again-t1;
+      animation-range: cover 0% cover 42vh;
+      animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1);
+      animation-fill-mode: both;
+    }
+
+    [data-8b-live] #again .partner {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      rotate: calc(var(--i) * var(--step));
+    }
+
+    [data-8b-live] #again .partner__card {
+      position: absolute;
+      left: calc(var(--card) / -2);
+      top: calc(var(--radius) * -1);
+      width: var(--card);
+    }
+
+    [data-8b-live] #again .partner.is-active .partner__card {
+      border-color: color-mix(in srgb, var(--accent-1) 46%, var(--border));
+      box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.88), 0 0 32px -18px rgba(34, 211, 238, 0.25);
+    }
+
+    [data-8b-live] #again .partner:not(.is-active) .partner__card {
+      opacity: 0.78;
     }
 
     /* Capabilities sticky stacking deck */
